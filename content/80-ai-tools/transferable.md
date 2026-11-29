@@ -90,7 +90,7 @@ Three tools that move and re-seat 3D objects each carried this line:
 MAX_HEIGHT = 256.0
 ```
 
-Heights are stored normalised from 0 to 1 and multiplied by the map's own
+Heights are stored normalized from 0 to 1 and multiplied by the map's own
 maximum elevation. Across the twelve maps on disk that value is 512 on five of
 them, 256 on exactly one, and 244, 200, 184 or 64 on the rest. So the ground was
 being evaluated at half its true elevation on the large maps and at four times
@@ -117,7 +117,7 @@ value will be correct on the map in front of it.
 
 ## Your libraries will quietly rewrite your data
 
-Python's `zipfile` normalises backslashes to forward slashes **when it reads an
+Python's `zipfile` normalizes backslashes to forward slashes **when it reads an
 archive**. On an untouched shipped map file, 19 of 31 member names come back
 different from the bytes on disk. Rebuild that archive by copying the names
 through and the game stops finding those members, and the map disappears from
@@ -130,7 +130,7 @@ else. A rule derived from the raw bytes reproduced 49 of 49 names across four
 shipped files. Any attempt to tidy it would have broken the map.
 
 **When you are matching a closed format, read the bytes, and copy the working
-spelling instead of normalising it.**
+spelling instead of normalizing it.**
 
 ## "Repeat until clean" is an assumption, not a method
 

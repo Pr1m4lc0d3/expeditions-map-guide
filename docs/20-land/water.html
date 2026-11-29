@@ -98,7 +98,7 @@
           <a href="../30-dressing/fence-lines.html">Breakable fences and guardrails from a line</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
-          <a href="../30-dressing/colour.html">Colour and textures</a>
+          <a href="../30-dressing/colour.html">Color and textures</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
           <a href="../30-dressing/sound.html">Music and sound</a>
@@ -184,7 +184,7 @@
           <a href="../65-vehicles/porting-a-truck.html">Porting a SnowRunner truck</a>
         </li>
         <li>
-          <a href="../65-vehicles/addons-and-wheels.html">Accessories and tyres</a>
+          <a href="../65-vehicles/addons-and-wheels.html">Accessories and tires</a>
         </li>
         <li>
           <a href="../65-vehicles/store-and-garage-images.html">Store and garage artwork</a>
@@ -196,7 +196,7 @@
           <a href="../65-vehicles/rock-lights.html">Rock lights on any truck</a>
         </li>
         <li>
-          <a href="../65-vehicles/license-plates.html">Custom licence plates</a>
+          <a href="../65-vehicles/license-plates.html">Custom license plates</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
           <a href="../65-vehicles/sticker-spots.html">Sticker spots on mod trucks</a>
@@ -375,15 +375,15 @@ direct children of <code>&lt;River&gt;</code>, with no <code>&lt;Curve&gt;</code
 </tr>
 <tr>
 <td><strong>Clean Type</strong></td>
-<td>the water&rsquo;s colour where it is clean</td>
+<td>the water&rsquo;s color where it is clean</td>
 </tr>
 <tr>
 <td><strong>Muddy Type</strong></td>
-<td>the colour where you paint it muddy with the WaterMud brush</td>
+<td>the color where you paint it muddy with the WaterMud brush</td>
 </tr>
 <tr>
 <td><strong>AboveReferences</strong></td>
-<td>keeps this river&rsquo;s colours from being overridden by imported references</td>
+<td>keeps this river&rsquo;s colors from being overridden by imported references</td>
 </tr>
 </tbody>
 </table></div>
@@ -392,7 +392,7 @@ direct children of <code>&lt;River&gt;</code>, with no <code>&lt;Curve&gt;</code
 <strong>River &hellip; Invert</strong>. <span class="prov prov-doc">documented</span> In the saved
 file, UseFlowMap appears as <code>NeedFlowMapLoading</code>.
 <span class="prov prov-unver">measured</span></p>
-<p>The colour types are classes in the game files, such as <code>emerald</code>,
+<p>The color types are classes in the game files, such as <code>emerald</code>,
 <code>emerald_deep</code>, <code>green</code>, <code>brown</code>, <code>clay-orange</code>, <code>clay-red</code>, <code>blue</code>,
 <code>blue_shallow</code>, <code>turquoise</code>, <code>dark</code> and <code>black</code>. They differ in how far down you
 can see: <code>emerald</code> shows about <code>1.9 m</code> deep, <code>green</code> about <code>0.3 m</code>.
@@ -402,7 +402,7 @@ can see: <code>emerald</code> shows about <code>1.9 m</code> deep, <code>green</
 <p>Two rivers inside one <code>24 m</code> terrain block must have the same settings. You
 cannot merge a river that uses a flow map with one that does not, and merged
 rivers need the same Clean and Muddy types. Otherwise one takes the other&rsquo;s
-colours and a hard colour edge appears at the block border.
+colors and a hard color edge appears at the block border.
 <span class="prov prov-doc">documented</span></p>
 </div>
 <h2 id="the-mistake-that-looks-wrong-immediately">The mistake that looks wrong immediately<a class="headerlink" href="#the-mistake-that-looks-wrong-immediately" title="Permanent link">#</a></h2>
@@ -464,7 +464,7 @@ channel. Otherwise use a clearly descriptive name such as
 <code>W01_R000_UnnamedDrainage_UpperChannel</code>. A named canyon nearby is not evidence that
 its stream has the same official name.</p>
 <p>The label is for people. The object ID is for the files. Keep both, and keep a
-small index linking labels, IDs, source files and upstream/downstream neighbours.</p>
+small index linking labels, IDs, source files and upstream/downstream neighbors.</p>
 <div class="admonition warning">
 <p class="admonition-title">A name in a spreadsheet is not a name in the editor</p>
 <p>Confirm that the editor displays your label and lets you select its nodes.
@@ -526,7 +526,7 @@ water surface past the edge of the map, for a coast or a lakeshore.
 <li>Keep the river&rsquo;s edge more than <code>64 m</code> from the map edge, or the player sees
    the &ldquo;No entry&rdquo; signs.</li>
 <li>Hide the corners, where the surface looks odd, behind rocks or terrain, or
-   enable the neighbouring edge too.</li>
+   enable the neighboring edge too.</li>
 </ol>
 <h2 id="when-the-channel-goes-under-a-road">When the channel goes under a road<a class="headerlink" href="#when-the-channel-goes-under-a-road" title="Permanent link">#</a></h2>
 <p>Mark a planned culvert explicitly. Do not let an automatic watershed tool treat
@@ -619,8 +619,8 @@ water you have already added. <span class="prov prov-doc">documented</span></p>
 </tr>
 </tbody>
 </table></div>
-<p>The <strong>WaterMud</strong> brush blends a river between its Clean and Muddy colours. It is
-colour only; it does not make anything muddy to drive.
+<p>The <strong>WaterMud</strong> brush blends a river between its Clean and Muddy colors. It is
+color only; it does not make anything muddy to drive.
 <span class="prov prov-doc">documented</span></p>
 <div class="admonition warning">
 <p class="admonition-title">Turn Autofade off for Flow</p>
@@ -685,7 +685,7 @@ junctions, naming and exporting a full network still need validation.
 <p class="admonition-title">Keep the change small enough to blame</p>
 <p>Build one reach. Check it. Save a known-good version. Add the next reach.
 If a build fails, undo that last isolated change before collecting more
-guesses. A crash at a step labelled plants does not, by itself, prove that
+guesses. A crash at a step labeled plants does not, by itself, prove that
 the plants caused it.</p>
 </div>
 <h2 id="not-yet-known">Not yet known<a class="headerlink" href="#not-yet-known" title="Permanent link">#</a></h2>

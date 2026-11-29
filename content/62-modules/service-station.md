@@ -191,7 +191,7 @@ and you can see it directly.
 
 !!! note "Composition"
     Vanilla rows are **left-anchored**, fill the row height, and clip
-    off the left edge. A centred picture with margins reads as too
+    off the left edge. A centered picture with margins reads as too
     small and floats. Match the framing, not just the pixel size.
 
 ## Building your own
@@ -199,7 +199,7 @@ and you can see it directly.
 Saber's documentation names **`ZonePropertyServiceStation`** for this module.
 A custom service station built on it works: trucks in its area can add armor up to +20%, the same as the vanilla module. Tested in game, October 2026.
 
-Copy the vanilla one's behaviour: `isInteractive` false and `isOnlyOneAvailableAtDeployZone` true. The card's description should say what the player does, since nothing on the module shows it: park in the area, open the vehicle status panel and spend spare parts on armor.
+Copy the vanilla one's behavior: `isInteractive` false and `isOnlyOneAvailableAtDeployZone` true. The card's description should say what the player does, since nothing on the module shows it: park in the area, open the vehicle status panel and spend spare parts on armor.
 
 Give it a `moduleId` **no other mod uses** — your own mod name works.
 

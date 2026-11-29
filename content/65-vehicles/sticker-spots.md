@@ -24,7 +24,7 @@ truck on your PC.
 ## What a sticker spot is
 
 A sticker in this game is not painted on the truck. It is a small add-on: a thin, flat piece of
-mesh that sits a few millimetres off the paint, with the sticker's picture as its texture. A
+mesh that sits a few millimeters off the paint, with the sticker's picture as its texture. A
 sticker spot is three things working together:
 
 1. **A slot on the truck.** The truck's class lists it under `AddonSockets`, like any other
@@ -95,7 +95,7 @@ take a few minutes. Every redraw after that takes a second or two.
 
 **3. Read the picture.** It shows the truck from the left, the top and the right, shaded by the
 angle of the surface. Door gaps, panel edges, badges, handles, vents and creases show as dark
-lines. The rulers are in metres. Each spot is a box: green when it sits on clear paint, amber
+lines. The rulers are in meters. Each spot is a box: green when it sits on clear paint, amber
 when something is under it. The tool prints a `LOOK:` note for every amber box, for example:
 
 ```
@@ -115,7 +115,7 @@ python sticker_spots.py drop --mod <id> --truck <name> --spot roof
 ```
 
 Each command redraws the picture. In the side views x runs along the truck (front is +x) and y
-is height. In the top view x runs along the truck and y across it. To centre a spot on a door,
+is height. In the top view x runs along the truck and y across it. To center a spot on a door,
 read the door's two edge lines off the ruler and take the middle. Mirror a door spot to the other
 side by giving it the same numbers.
 
@@ -159,6 +159,6 @@ the garage first.
 - **The spots exist only on your PC.** In co-op, a partner without the same spots sees no
   sticker there.
 - **Changing someone else's truck on your own PC is fine. Uploading it is not,** unless you made
-  it or its licence allows it.
+  it or its license allows it.
 - The trucks that came with the game already have their spots. This tool does not change them.
   For your own pictures on those, use Sticker Maker.

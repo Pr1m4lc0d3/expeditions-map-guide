@@ -116,7 +116,7 @@ All 34 authorable members of `BaseUpgradeDesc`, from the engine schema.
 | Field | Type | Default | What it is |
 |---|---|---|---|
 | `uiName` | string | — | the name in the list and on the card |
-| `uiDesc` | string | — | the flavour paragraph on the card |
+| `uiDesc` | string | — | the flavor paragraph on the card |
 | `uiDescTradeHeader` | string | — | heading on the trade panel |
 | `uiTradeDefaultDescText` | string | `UI_POPUP_TRADE_MODULE_DEFAULT_DESC` | fallback trade text |
 
@@ -127,7 +127,7 @@ All 34 authorable members of `BaseUpgradeDesc`, from the engine schema.
 | `cost` | int | `0` | build price |
 | `sellPrice` | int | `0` | refund when sold |
 
-### Behaviour
+### Behavior
 
 | Field | Type | Default | What it is |
 |---|---|---|---|
@@ -190,7 +190,7 @@ Every built-in module's own rows and card are on its page in
 
 !!! warning "Composition, not just size"
     The artwork is **left-anchored and fills the row height**, and it clips off
-    the left edge. A picture that is centred with margins reads as too small and
+    the left edge. A picture that is centered with margins reads as too small and
     floats in the middle of the row. Match the framing of the vanilla rows
     above, not just their pixel dimensions.
 
@@ -276,7 +276,7 @@ The engine knows 72 zone-property types. These are the ones a base module uses:
 | `slotsSettings` | ZoneItemSlot | — | explicit slot list |
 | `fuelSlotSettings` | mod | null | the fuel slot |
 | `repairsSlotSettings` | mod | null | repair points |
-| `wheelsSlotSettings` | mod | null | tyres |
+| `wheelsSlotSettings` | mod | null | tires |
 | `electroSlotSettings` | mod | null | electricity |
 | `expandedConsumablesCapacity` | float | `3` | |
 | `alwaysSpawn` | bool | `False` | every vanilla storage-type module sets `True` |
@@ -327,7 +327,7 @@ Before you deploy, check the things that fail quietly:
 - **Every level of detail, not just the full-detail mesh.** The game draws the
   reduced versions at normal viewing distance, and each one is simplified
   separately. A model whose texture looks right close up can be wrong a few
-  metres away, so look at it from a distance as well as up close.
+  meters away, so look at it from a distance as well as up close.
 
 !!! warning "A clean check is not proof"
     Every check above can pass on a module that still looks wrong in game. The

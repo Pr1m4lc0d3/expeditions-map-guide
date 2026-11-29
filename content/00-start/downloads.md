@@ -5,7 +5,7 @@ order: 140
 summary: Every tool, template and pack this guide mentions, in one place, with what each one is for and where to get it.
 ---
 
-Everything here is free. The tools are open source under the MIT licence; the packs are on
+Everything here is free. The tools are open source under the MIT license; the packs are on
 mod.io. Not affiliated with or endorsed by Saber Interactive.
 
 !!! note "Read a tool's README before you run it"
@@ -23,11 +23,11 @@ or `git clone`, and keep its folders side by side. Each folder's README says wha
 | **Map tools** | Building and fixing maps from the command line: objectives and story chains from one plan file, [earning a custom truck and its parts](../50-missions/vehicle-unlocks.html), [gateways and regions](../40-zones/gateways.html), the fix to run after every pack, packing checks, real-world terrain, roads, rivers and placed models | [map-tools](https://github.com/Pr1m4lc0d3/expeditions-tools/tree/main/map-tools) |
 | **Map model tools** | [Your own 3D models on a map](../30-dressing/making-models.html): one command from a `.glb` to a model you can place | [map-models](https://github.com/Pr1m4lc0d3/expeditions-tools/tree/main/map-models) |
 | **Overlay tools** | [Your own roads, fences and guardrails](../20-land/making-overlays.html): pictures for the editor's library, and the fix that lets the editor show them | [overlay-tools](https://github.com/Pr1m4lc0d3/expeditions-tools/tree/main/overlay-tools) |
-| **FOB module tools** | [Custom base modules](../60-custom/fob-modules.html): stats, recolours or your own building, with the descriptor, art and packing | [fob-modules](https://github.com/Pr1m4lc0d3/expeditions-tools/tree/main/fob-modules) |
-| **Rock lights** | [A five-colour rock-light kit on any truck](../65-vehicles/rock-lights.html): your own truck in Media, or on your own PC an installed truck mod. Places the pods on the truck's own frame | [rock-lights](https://github.com/Pr1m4lc0d3/expeditions-tools/tree/main/rock-lights) |
+| **FOB module tools** | [Custom base modules](../60-custom/fob-modules.html): stats, recolors or your own building, with the descriptor, art and packing | [fob-modules](https://github.com/Pr1m4lc0d3/expeditions-tools/tree/main/fob-modules) |
+| **Rock lights** | [A five-color rock-light kit on any truck](../65-vehicles/rock-lights.html): your own truck in Media, or on your own PC an installed truck mod. Places the pods on the truck's own frame | [rock-lights](https://github.com/Pr1m4lc0d3/expeditions-tools/tree/main/rock-lights) |
 | **Sticker spots** | [Sticker spots on a truck from a mod](../65-vehicles/sticker-spots.html): proposes spots from the truck's own body, draws them for you (or your AI assistant) to place by eye, then installs them so the garage's sticker menu works on that truck | [sticker-spots](https://github.com/Pr1m4lc0d3/expeditions-tools/tree/main/sticker-spots) |
 | **Engine ghost** | [Puts a truck's see-through start-up engine in its engine bay](../65-vehicles/engine-ghost.html): reads the truck's own mesh, finds the bay, draws a picture and writes the place into an installed mod or a Media project | [engine-ghost](https://github.com/Pr1m4lc0d3/expeditions-tools/tree/main/engine-ghost) |
-| **Vehicle importer** | [Porting SnowRunner trucks](../65-vehicles/porting-a-truck.html): textures, bumpers, tyres, artwork and sound. For your own game only | [expeditions-vehicle-importer](https://github.com/Pr1m4lc0d3/expeditions-vehicle-importer) |
+| **Vehicle importer** | [Porting SnowRunner trucks](../65-vehicles/porting-a-truck.html): textures, bumpers, tires, artwork and sound. For your own game only | [expeditions-vehicle-importer](https://github.com/Pr1m4lc0d3/expeditions-vehicle-importer) |
 | **Specialist builder** | [Custom specialists](../60-custom/specialists.html): portraits, abilities, balance and publishing | [expeditions-specialist](https://github.com/Pr1m4lc0d3/expeditions-specialist) |
 
 The [AI tools](../80-ai-tools/toolkit.html) page lists every command in these folders by task.
@@ -103,8 +103,8 @@ Mods for the expedition itself rather than the map, all on mod.io now.
 |---|---|
 | [Platt's Gate Works](https://mod.io/g/expeditions/m/platts-gate-works), [Treadwell Craftworks](https://mod.io/g/expeditions/m/treadwell-craftworks), [Chuck-It](https://mod.io/g/expeditions/m/chuck-it), [The Long Pull](https://mod.io/g/expeditions/m/the-long-pull), [Ohm Sweet Ohm](https://mod.io/g/expeditions/m/ohm-sweet-ohm), [The Crow's Nest](https://mod.io/g/expeditions/m/the-crows-nest) | Six custom base modules |
 | [Vera Platt](https://mod.io/g/expeditions/m/vera-platt), [Tuck Treadwell](https://mod.io/g/expeditions/m/tuck-treadwell), [Chuck Tydewell](https://mod.io/g/expeditions/m/chuck-tydewell), [Hank Winchcombe](https://mod.io/g/expeditions/m/hank-winchcombe), [Meg A. Watts](https://mod.io/g/expeditions/m/meg-a-watts), [Bonnie Sweete](https://mod.io/g/expeditions/m/bonnie-sweete) | Six custom specialists |
-| [Doc's Rocks Rock Lights](https://mod.io/g/expeditions/m/rock-lights) | Rock lights in five colours for every truck that came with the game, fitted in the garage. PC only, one installer. See [Rock lights on any truck](../65-vehicles/rock-lights.html) |
-| [Doc's Rocks Plate Maker](https://mod.io/g/expeditions/m/docs-rocks-plate-maker) | Your own licence plate from any US state's real designs, over the plate your trucks already carry. PC only, one installer. See [Custom licence plates](../65-vehicles/license-plates.html) |
+| [Doc's Rocks Rock Lights](https://mod.io/g/expeditions/m/rock-lights) | Rock lights in five colors for every truck that came with the game, fitted in the garage. PC only, one installer. See [Rock lights on any truck](../65-vehicles/rock-lights.html) |
+| [Doc's Rocks Plate Maker](https://mod.io/g/expeditions/m/docs-rocks-plate-maker) | Your own license plate from any US state's real designs, over the plate your trucks already carry. PC only, one installer. See [Custom license plates](../65-vehicles/license-plates.html) |
 | [Doc's Rocks Sticker Maker](https://mod.io/g/expeditions/m/docs-rocks-sticker-maker) | Your own pictures as stickers in ten slots, on every truck that came with the game, fitted in the garage. PC only, one installer. For trucks from mods, see [Sticker spots on mod trucks](../65-vehicles/sticker-spots.html) |
 | [Removable Anchors](https://mod.io/g/expeditions/m/removable-anchors) | Anchors you craft at a workshop in the field: set one down, winch off it, pick it back up |
 

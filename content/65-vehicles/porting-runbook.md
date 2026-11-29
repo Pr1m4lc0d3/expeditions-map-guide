@@ -34,13 +34,13 @@ is a separate read.
 "Needs the author's FBX" is wrong — a packed mod ports with re-encoded textures
 alone.
 
-## 1. Analyse before you build
+## 1. Analyze before you build
 
 ```
 python port_vehicle.py analyze <mod.zip|mod.pak>
 ```
 
-Reports the materials, which ones it has colours for, which ones the author
+Reports the materials, which ones it has colors for, which ones the author
 declared but never put in the mesh, and what artwork the mod ships. Read it
 before anything else.
 
@@ -88,22 +88,22 @@ If a class exists in neither game, `--synthesize` rebuilds it from the donor's
 template for that kind — **mesh-less addons only**, because cloning geometry
 between trucks bolts on the wrong part.
 
-## 4. Wheels: map dead tyre sets by SCALE
+## 4. Wheels: map dead tire sets by SCALE
 
 `<CompatibleWheels Type="...">` names a wheel class. SnowRunner's names do not
 exist in Expeditions, so the game logs `Unknown wheels type` for each one and the
-truck ends up with almost no tyres to buy — which also reads in game as
+truck ends up with almost no tires to buy — which also reads in game as
 *"There are no suitable devices for this truck"*.
 
 **Choose replacements on the scale the target game runs them at, not on how many
-tyres they carry.** A set stock trucks run at 0.55–0.66 will be visibly
+tires they carry.** A set stock trucks run at 0.55–0.66 will be visibly
 undersized on a truck scaled 0.43, and rescaling is inventing geometry rather
 than mapping.
 
 !!! warning "Keep the truck's own `OffsetZ`"
     Offset is hub geometry. Copying the donor truck's value pushes the wheels
     outside the arches. Reuse the value from the dead entry for the matching
-    tyre category on the **same truck**.
+    tire category on the **same truck**.
 
 ## 5. Textures: re-encode with the game's own converter
 
@@ -129,7 +129,7 @@ ResourceConverter.exe --all-pct -s -r <modRoot> -i textures/trucks/X.tga \
 
 !!! note "Source TGAs you may already have"
     SnowRunner's `mod.pak` ships the modding-template assets uncompressed — 49
-    real `.tga` files, including the shared scout rims and tyres. Better input
+    real `.tga` files, including the shared scout rims and tires. Better input
     than a DDS decode. Take DDS from `editor.pak`, never `.pct` from
     `shared_textures.pak`.
 
@@ -149,7 +149,7 @@ does this automatically and refuses to continue if it fails.
 The engine's `.tga` files store row 0 as the **bottom** row. Write them top-down
 and every texture is vertically flipped.
 
-That is **invisible** on a flat colour and on a tiled camo pattern, and it
+That is **invisible** on a flat color and on a tiled camo pattern, and it
 **completely scrambles a real UV atlas**. A generated-skin vehicle looks perfect
 and hides the bug until you port one with genuine artwork.
 
@@ -204,9 +204,9 @@ python restore_addons.py analyze <installed.pak> --pc <installed pc.pak>
 
 Then launch and check, in this order:
 
-1. the truck renders in colour, not black
+1. the truck renders in color, not black
 2. its bumpers, side steps and spare are on it
-3. the tyre list in Customize is populated
+3. the tire list in Customize is populated
 4. the store thumbnail and large preview are **this** truck
 5. the card in the truck list is zoomed like the stock ones
 6. the fleet tab at the top of truck selection is not empty
@@ -224,7 +224,7 @@ Then read `base\logs\LegacyLog.txt`. `Failed to load texture` should be zero, an
 **The logs are wiped at every launch.** So are the crash dumps. If something
 fails, **quit the game and do not relaunch** before looking.
 
-| artefact | what it is good for |
+| artifact | what it is good for |
 |---|---|
 | `base\ssl_crash_dump\ssl_dump_*.json` | `callstack[0]` names the exact script function, class and arguments. The `objects` section carries the game's **live loaded data**, which is the only readable copy of stock values that ship compiled. |
 | `base\logs\LegacyLog.txt` | often 0 bytes while running; written on exit |
@@ -233,7 +233,7 @@ fails, **quit the game and do not relaunch** before looking.
 A dump with **zero callstack frames** is a native crash, not a script one, and
 `dxdiag.txt` appearing beside it means the game's own reporter fired.
 
-!!! warning "Verify the artefact you are actually running"
+!!! warning "Verify the artifact you are actually running"
     Hash the installed pak against your build before reasoning about it. A
     conclusion drawn from a stale file is worse than no conclusion, and it has
     happened here more than once.

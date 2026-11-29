@@ -246,10 +246,10 @@ Move your text down one level, onto the target.
 
 ## Two objectives with the same name
 
-Odd, inconsistent behaviour with no obvious pattern.
+Odd, inconsistent behavior with no obvious pattern.
 
 **Objective names must be unique across expeditions, contracts and tasks.** A task and a
-contract sharing a name produces undefined behaviour rather than an error.
+contract sharing a name produces undefined behavior rather than an error.
 
 This happens most often after duplicating an objective to make a variant and forgetting
 to rename it.

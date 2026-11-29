@@ -98,7 +98,7 @@
           <a href="../30-dressing/fence-lines.html">Breakable fences and guardrails from a line</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
-          <a href="../30-dressing/colour.html">Colour and textures</a>
+          <a href="../30-dressing/colour.html">Color and textures</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
           <a href="../30-dressing/sound.html">Music and sound</a>
@@ -184,7 +184,7 @@
           <a href="../65-vehicles/porting-a-truck.html">Porting a SnowRunner truck</a>
         </li>
         <li>
-          <a href="../65-vehicles/addons-and-wheels.html">Accessories and tyres</a>
+          <a href="../65-vehicles/addons-and-wheels.html">Accessories and tires</a>
         </li>
         <li>
           <a href="../65-vehicles/store-and-garage-images.html">Store and garage artwork</a>
@@ -196,7 +196,7 @@
           <a href="../65-vehicles/rock-lights.html">Rock lights on any truck</a>
         </li>
         <li>
-          <a href="../65-vehicles/license-plates.html">Custom licence plates</a>
+          <a href="../65-vehicles/license-plates.html">Custom license plates</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
           <a href="../65-vehicles/sticker-spots.html">Sticker spots on mod trucks</a>
@@ -434,7 +434,7 @@ and they pass the test perfectly. <span class="prov prov-unver">measured</span><
 elevation only for height. Detecting benches is a way to find candidates,
 not a way to route.</p>
 </div>
-<p>Road centre lines as lines on a map are available from OpenStreetMap or the US
+<p>Road center lines as lines on a map are available from OpenStreetMap or the US
 National Map. The toolkit&rsquo;s <code>fetch_trails.py</code> pulls tracks from OpenStreetMap and
 lays them as <a href="roads.html">overlays</a>, with Flatten on and ApplyOffset off. The
 line comes from the mapping, and the height comes from the terrain, because an
@@ -510,7 +510,7 @@ not give you a riverbed or a lake bed.</p>
 bluffs. The water surface varied by <code>0.092 m</code> across a <code>35 x 36 m</code> patch: a
 plane, not a channel. <span class="prov prov-unver">measured</span></p>
 <p>For the water&rsquo;s <em>course</em>, the US <strong>National Hydrography Dataset (NHD)</strong> gives
-stream centre lines, flow direction, connections and lake outlines, which is what
+stream center lines, flow direction, connections and lake outlines, which is what
 a river object needs. It gives no depth.</p>
 <p>For the <em>bed</em>, sources exist but cover only some waters:</p>
 <ul>
@@ -523,8 +523,8 @@ a river object needs. It gives no depth.</p>
 </ul>
 <p>None of these has been imported into a map in this guide yet. See <a href="water.html">rivers, lakes
 and waterfalls</a> for building the water itself.</p>
-<h2 id="matching-the-colour-of-a-real-place">Matching the colour of a real place<a class="headerlink" href="#matching-the-colour-of-a-real-place" title="Permanent link">#</a></h2>
-<p>Satellite imagery providers disagree with each other, a lot, about colour. Over
+<h2 id="matching-the-color-of-a-real-place">Matching the color of a real place<a class="headerlink" href="#matching-the-color-of-a-real-place" title="Permanent link">#</a></h2>
+<p>Satellite imagery providers disagree with each other, a lot, about color. Over
 one desert map, four sources gave: <span class="prov prov-unver">measured</span></p>
 <div class="table-scroll"><table>
 <thead>
@@ -565,14 +565,14 @@ odd one out.</p>
 pipelines, and include photographs taken on the ground.</p>
 <p>Lightness and saturation were already right on that map; only the hue was off.
 The corrected textures were confirmed in the game files but have not yet been
-checked by eye in the editor. More on this in <a href="../30-dressing/colour.html">colour and
+checked by eye in the editor. More on this in <a href="../30-dressing/colour.html">color and
 textures</a>.</p>
 <h2 id="not-yet-known">Not yet known<a class="headerlink" href="#not-yet-known" title="Permanent link">#</a></h2>
 <ul>
 <li>The global terrain route outside the United States has not been used for a map
   here.</li>
 <li>No bed data has been imported for a lake or river yet.</li>
-<li>Whether the colour correction above looks right in the editor and in game.</li>
+<li>Whether the color correction above looks right in the editor and in game.</li>
 <li>Whether a map with Max height above <code>512</code> works.</li>
 </ul>
 <p>Read Saber&rsquo;s pages on terrain first:</p>
@@ -595,7 +595,7 @@ textures</a>.</p>
 <li><a href="#real-terrain-already-contains-its-roads">Real terrain already contains its roads</a></li>
 <li><a href="#getting-the-orientation-right">Getting the orientation right</a></li>
 <li><a href="#water-is-never-in-the-elevation-data">Water is never in the elevation data</a></li>
-<li><a href="#matching-the-colour-of-a-real-place">Matching the colour of a real place</a></li>
+<li><a href="#matching-the-color-of-a-real-place">Matching the color of a real place</a></li>
 <li><a href="#not-yet-known">Not yet known</a></li>
 </ul>
 </div>

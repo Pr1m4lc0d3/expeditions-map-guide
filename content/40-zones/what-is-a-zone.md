@@ -16,7 +16,7 @@ Saber's guides describe every zone as a **zone locator** plus its **props**.
 | Half | What it is | Where you edit it | Where it is saved |
 |---|---|---|---|
 | **The locator** | The shape: where the zone is, how big, which way it faces, what it is called on screen | The map editor itself, in the properties panel after selecting the zone | `_zones.xml` or `subgroups\Zone_<name>.xml` under `Media\prebuild\<level>\` |
-| **The props** | The behaviour: what the zone *does* | The **Zone Settings** plugin, opened from the editor's toolbar | `zone_settings.json` under `Media\levels\<level>\` |
+| **The props** | The behavior: what the zone *does* | The **Zone Settings** plugin, opened from the editor's toolbar | `zone_settings.json` under `Media\levels\<level>\` |
 
 A locator on its own does nothing in game. A zone with an empty props list is only
 a named area, and Saber notes it will not be visible in the game until something
@@ -61,7 +61,7 @@ The Zone Settings plugin lists your zones under **TERRAIN LOCATORS LIST** by the
 Id, and that is how it matches a set of props to a locator in the scene.
 <span class="prov prov-doc">documented</span> There is no other connection. If the
 two names differ by one character, the props belong to nothing, and the zone you
-placed has no behaviour.
+placed has no behavior.
 
 This is where most zone problems actually come from: a capital letter, a stray
 space, a rename on one side but not the other. When a zone "does nothing", compare
@@ -99,13 +99,13 @@ objective reward. See [Rewards](../50-missions/rewards.html).
 
 | Editor field | In the file | What it does |
 |---|---|---|
-| Org X, Org Z | `Org` | position on the map, in metres |
+| Org X, Org Z | `Org` | position on the map, in meters |
 | Dir | `Dir` | the direction the zone faces, drawn as a purple arrow |
 | Id | `Id` | the link to Zone Settings, see above |
 | Name | `UiName` | the name the player sees |
 | Is Visible On Minimap | `IsVisibleOnMinimap` | hides or shows the zone on the in-game map |
 | Shape Type | `ShapeType` | rectangle or circle |
-| Length or diameter, Width | `LengthDiameter`, `Width` | size in metres |
+| Length or diameter, Width | `LengthDiameter`, `Width` | size in meters |
 | Is Wall, Height | `IsWall`, `Height` | raise the zone above the surface instead of lying on it |
 | Icon 30x30, Icon 40x40 | `Icon30x30`, `Icon40x40` | leave empty, see below |
 | Distributions group name | `DistributionGroupName` | SnowRunner only. Not used in Expeditions |

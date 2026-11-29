@@ -41,13 +41,13 @@ parser fills from `<Sounds Origin>`.
 !!! warning "Two settings that look right and do nothing"
     **`<Steam Origin>`** places the radiator steam, not the ghost. Moving it left the ghost exactly
     where it was. Stock trucks put their steam all over the place: one stock truck's sits 6 cm behind
-    the truck's own origin, two metres from its engine.
+    the truck's own origin, two meters from its engine.
 
     **The engine `<DamageArea>`** is the box that takes engine damage in a crash. On every stock
     truck it sits on the engine, which makes it look like the answer. It is not: moving it did not
     move the ghost either.
 
-Coordinates are the truck's own space, in metres: **x forward, y up, z to the side**. `z` is not
+Coordinates are the truck's own space, in meters: **x forward, y up, z to the side**. `z` is not
 always 0 on a ported truck: one ported Jeep carried a sound origin of `(0.81; 0.779; -0.2)`, which
 is why its ghost sat 20 cm to one side.
 
@@ -59,7 +59,7 @@ brought in from SnowRunner can also carry a sound origin that was never meant fo
 
 ## The ghost models
 
-`EngineIconMesh` names a mesh in the game's `shared.pak`. Three are **generic**, modelled round
+`EngineIconMesh` names a mesh in the game's `shared.pak`. Three are **generic**, modeled round
 their own origin so they can go in any truck:
 
 | Mesh | Size at scale 1 (length x height x width) | Reaches, from the origin |
@@ -72,7 +72,7 @@ The origin is not the middle of the model. The default engine reaches almost twi
 as back and sits mostly below its origin, so placing the origin "in the middle of the bay" puts the
 engine too far forward.
 
-The other ghost meshes are named after stock trucks (`env/engine_<truck>`). Those are modelled in
+The other ghost meshes are named after stock trucks (`env/engine_<truck>`). Those are modeled in
 their own truck's space, already in place, so on another body they land wherever that truck's
 engine was. Use a generic one on anything you build.
 
@@ -95,7 +95,7 @@ python engine_ghost.py --mod "<...>/Mods/.modio/mods/<id>" --truck my_truck --pr
 ```
 
 It reports where the ghost is now and what is wrong with it ("pokes 0.04 m out of the nose", "sits
--0.13 m off the centre line"), suggests a `<Sounds Origin>`, and draws a side and plan picture with
+-0.13 m off the center line"), suggests a `<Sounds Origin>`, and draws a side and plan picture with
 the bay, the hood line, the ghost now and the ghost suggested. `--apply` writes it into the mod's
 pak (with the game closed), and `--raise`, `--lower` and `--forward` nudge it after you have looked.
 
@@ -103,7 +103,7 @@ How it finds the bay:
 
 - **Nose**: the front-most bodywork that reaches near hood height. Bumpers, winches and bull bars
   sit lower and further out, and a winch bumper once put one truck's "front" 18 cm ahead of its grille.
-- **Windshield base**: the front edge of the glass near the centre line, from just under the hood
+- **Windshield base**: the front edge of the glass near the center line, from just under the hood
   up. Headlight lenses are glass too, but they sit lower and further out.
 - **Bay**: from 10 cm ahead of the windshield base to 15 cm behind the nose.
 
@@ -114,7 +114,7 @@ the tool's height is only a starting point: check it in game and nudge.
 
 !!! tip "Converted meshes do not agree on where a part's vertices are"
     In some mod meshes a part's vertices are stored relative to its frame's whole parent chain (one
-    truck's body sat a metre too low read raw). In others they are already in truck space (another
+    truck's body sat a meter too low read raw). In others they are already in truck space (another
     truck's body landed 1.2 m outside its own mesh when the chain was applied). The tool takes,
     for each part, whichever reading keeps the most vertices inside the bounds in the mesh's own
     header, which is the box the game itself uses.

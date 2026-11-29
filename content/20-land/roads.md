@@ -34,7 +34,7 @@ ones such as `animal_tracks`, `cracked_mud` and `log_road`.
 3. To add points, select one, right-click it and choose **Add after** or **Add
    before**.
 4. Move a point with the arrows, or type its **Position X** and **Position Y**.
-5. Set the width at each point: drag sideways from the point's centre, or type a
+5. Set the width at each point: drag sideways from the point's center, or type a
    **Width**.
 6. Rebuild Terrain to see the final result. Parts of an overlay outside the
    camera's view may not update until you do.
@@ -68,7 +68,7 @@ Two details matter if you ever write one with a script:
   follows whatever ground is under it, which is the whole reason it is the right
   tool.
 
-Positions are in metres from the centre of the map, so on a full-size map they
+Positions are in meters from the center of the map, so on a full-size map they
 run from `-1008` to `+1008`. x runs along the heightmap's columns and z along its
 rows. <span class="prov prov-unver">measured</span>
 
@@ -96,7 +96,7 @@ Flatten removes **cross-slope**: no more road tilted from one edge to the other.
 It does **not** level the road along its length. Saber is explicit that the road
 may stay uneven lengthwise. <span class="prov prov-doc">documented</span>
 
-Flatten also does not change the heightmap. The levelling is applied when the
+Flatten also does not change the heightmap. The leveling is applied when the
 terrain is built, so your height tiles are untouched.
 <span class="prov prov-doc">documented</span>
 
@@ -133,8 +133,8 @@ neither setting was the cause. Measuring them found
 
 - **12 of 16 humps sat within 15 m of the end of an overlay**, six of them right
   on the end point.
-- The likely reason: Flatten levels each overlay to its own centre line. Where
-  two overlays meet, the two levelled surfaces are worked out separately, do not
+- The likely reason: Flatten levels each overlay to its own center line. Where
+  two overlays meet, the two leveled surfaces are worked out separately, do not
   agree, and the join is a step.
 
 That suggests drawing a continuous road as **one overlay where you can**, and
@@ -189,7 +189,7 @@ most precise.
 
 ## Measuring grade
 
-Measure grade over about `15 m` of road. Over half a metre, the height format's
+Measure grade over about `15 m` of road. Over half a meter, the height format's
 smallest step alone reads as a steep slope. <span class="prov prov-unver">measured</span>
 
 Hand-drawn alignments on invented terrain measured `101%` and `160%` grade at

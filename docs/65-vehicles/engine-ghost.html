@@ -98,7 +98,7 @@
           <a href="../30-dressing/fence-lines.html">Breakable fences and guardrails from a line</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
-          <a href="../30-dressing/colour.html">Colour and textures</a>
+          <a href="../30-dressing/colour.html">Color and textures</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
           <a href="../30-dressing/sound.html">Music and sound</a>
@@ -184,7 +184,7 @@
           <a href="../65-vehicles/porting-a-truck.html">Porting a SnowRunner truck</a>
         </li>
         <li>
-          <a href="../65-vehicles/addons-and-wheels.html">Accessories and tyres</a>
+          <a href="../65-vehicles/addons-and-wheels.html">Accessories and tires</a>
         </li>
         <li>
           <a href="../65-vehicles/store-and-garage-images.html">Store and garage artwork</a>
@@ -196,7 +196,7 @@
           <a href="../65-vehicles/rock-lights.html">Rock lights on any truck</a>
         </li>
         <li>
-          <a href="../65-vehicles/license-plates.html">Custom licence plates</a>
+          <a href="../65-vehicles/license-plates.html">Custom license plates</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
           <a href="../65-vehicles/sticker-spots.html">Sticker spots on mod trucks</a>
@@ -389,12 +389,12 @@ parser fills from <code>&lt;Sounds Origin&gt;</code>.</p>
 <p class="admonition-title">Two settings that look right and do nothing</p>
 <p><strong><code>&lt;Steam Origin&gt;</code></strong> places the radiator steam, not the ghost. Moving it left the ghost exactly
 where it was. Stock trucks put their steam all over the place: one stock truck&rsquo;s sits 6 cm behind
-the truck&rsquo;s own origin, two metres from its engine.</p>
+the truck&rsquo;s own origin, two meters from its engine.</p>
 <p><strong>The engine <code>&lt;DamageArea&gt;</code></strong> is the box that takes engine damage in a crash. On every stock
 truck it sits on the engine, which makes it look like the answer. It is not: moving it did not
 move the ghost either.</p>
 </div>
-<p>Coordinates are the truck&rsquo;s own space, in metres: <strong>x forward, y up, z to the side</strong>. <code>z</code> is not
+<p>Coordinates are the truck&rsquo;s own space, in meters: <strong>x forward, y up, z to the side</strong>. <code>z</code> is not
 always 0 on a ported truck: one ported Jeep carried a sound origin of <code>(0.81; 0.779; -0.2)</code>, which
 is why its ghost sat 20 cm to one side.</p>
 <h2 id="why-a-new-body-gets-it-wrong">Why a new body gets it wrong<a class="headerlink" href="#why-a-new-body-gets-it-wrong" title="Permanent link">#</a></h2>
@@ -402,7 +402,7 @@ is why its ghost sat 20 cm to one side.</p>
 further forward or higher than the new body&rsquo;s bay, the ghost follows the old engine. A truck
 brought in from SnowRunner can also carry a sound origin that was never meant for the ghost at all.</p>
 <h2 id="the-ghost-models">The ghost models<a class="headerlink" href="#the-ghost-models" title="Permanent link">#</a></h2>
-<p><code>EngineIconMesh</code> names a mesh in the game&rsquo;s <code>shared.pak</code>. Three are <strong>generic</strong>, modelled round
+<p><code>EngineIconMesh</code> names a mesh in the game&rsquo;s <code>shared.pak</code>. Three are <strong>generic</strong>, modeled round
 their own origin so they can go in any truck:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -433,7 +433,7 @@ their own origin so they can go in any truck:</p>
 <p>The origin is not the middle of the model. The default engine reaches almost twice as far forward
 as back and sits mostly below its origin, so placing the origin &ldquo;in the middle of the bay&rdquo; puts the
 engine too far forward.</p>
-<p>The other ghost meshes are named after stock trucks (<code>env/engine_&lt;truck&gt;</code>). Those are modelled in
+<p>The other ghost meshes are named after stock trucks (<code>env/engine_&lt;truck&gt;</code>). Those are modeled in
 their own truck&rsquo;s space, already in place, so on another body they land wherever that truck&rsquo;s
 engine was. Use a generic one on anything you build.</p>
 <div class="admonition note">
@@ -453,14 +453,14 @@ finds the engine bay, and fits the ghost in it:</p>
 </code></pre></div>
 
 <p>It reports where the ghost is now and what is wrong with it (&ldquo;pokes 0.04 m out of the nose&rdquo;, &ldquo;sits
--0.13 m off the centre line&rdquo;), suggests a <code>&lt;Sounds Origin&gt;</code>, and draws a side and plan picture with
+-0.13 m off the center line&rdquo;), suggests a <code>&lt;Sounds Origin&gt;</code>, and draws a side and plan picture with
 the bay, the hood line, the ghost now and the ghost suggested. <code>--apply</code> writes it into the mod&rsquo;s
 pak (with the game closed), and <code>--raise</code>, <code>--lower</code> and <code>--forward</code> nudge it after you have looked.</p>
 <p>How it finds the bay:</p>
 <ul>
 <li><strong>Nose</strong>: the front-most bodywork that reaches near hood height. Bumpers, winches and bull bars
   sit lower and further out, and a winch bumper once put one truck&rsquo;s &ldquo;front&rdquo; 18 cm ahead of its grille.</li>
-<li><strong>Windshield base</strong>: the front edge of the glass near the centre line, from just under the hood
+<li><strong>Windshield base</strong>: the front edge of the glass near the center line, from just under the hood
   up. Headlight lenses are glass too, but they sit lower and further out.</li>
 <li><strong>Bay</strong>: from 10 cm ahead of the windshield base to 15 cm behind the nose.</li>
 </ul>
@@ -471,7 +471,7 @@ the tool&rsquo;s height is only a starting point: check it in game and nudge.</p
 <div class="admonition tip">
 <p class="admonition-title">Converted meshes do not agree on where a part&rsquo;s vertices are</p>
 <p>In some mod meshes a part&rsquo;s vertices are stored relative to its frame&rsquo;s whole parent chain (one
-truck&rsquo;s body sat a metre too low read raw). In others they are already in truck space (another
+truck&rsquo;s body sat a meter too low read raw). In others they are already in truck space (another
 truck&rsquo;s body landed 1.2 m outside its own mesh when the chain was applied). The tool takes,
 for each part, whichever reading keeps the most vertices inside the bounds in the mesh&rsquo;s own
 header, which is the box the game itself uses.</p>

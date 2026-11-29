@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tube parts in code &middot; Expeditions Map Making</title>
-<meta name="description" content="Roof racks, roll cages, bumpers and tube fenders written as code from measured centre lines, with an AI assistant doing the writing. What to ask before drawing anything, and the checks that catch gaps, inside-out tubes and floating ends before anyone sees them."><link rel="preconnect" href="https://fonts.googleapis.com">
+<meta name="description" content="Roof racks, roll cages, bumpers and tube fenders written as code from measured center lines, with an AI assistant doing the writing. What to ask before drawing anything, and the checks that catch gaps, inside-out tubes and floating ends before anyone sees them."><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/guide.css">
@@ -98,7 +98,7 @@
           <a href="../30-dressing/fence-lines.html">Breakable fences and guardrails from a line</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
-          <a href="../30-dressing/colour.html">Colour and textures</a>
+          <a href="../30-dressing/colour.html">Color and textures</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
           <a href="../30-dressing/sound.html">Music and sound</a>
@@ -184,7 +184,7 @@
           <a href="../65-vehicles/porting-a-truck.html">Porting a SnowRunner truck</a>
         </li>
         <li>
-          <a href="../65-vehicles/addons-and-wheels.html">Accessories and tyres</a>
+          <a href="../65-vehicles/addons-and-wheels.html">Accessories and tires</a>
         </li>
         <li>
           <a href="../65-vehicles/store-and-garage-images.html">Store and garage artwork</a>
@@ -196,7 +196,7 @@
           <a href="../65-vehicles/rock-lights.html">Rock lights on any truck</a>
         </li>
         <li>
-          <a href="../65-vehicles/license-plates.html">Custom licence plates</a>
+          <a href="../65-vehicles/license-plates.html">Custom license plates</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
           <a href="../65-vehicles/sticker-spots.html">Sticker spots on mod trucks</a>
@@ -334,14 +334,14 @@
       <div class="page-head">
         <p class="eyebrow">Vehicles</p>
         <h1>Tube parts in code</h1>
-<p class="lede">Roof racks, roll cages, bumpers and tube fenders written as code from measured centre lines, with an AI assistant doing the writing. What to ask before drawing anything, and the checks that catch gaps, inside-out tubes and floating ends before anyone sees them.</p>      </div>
+<p class="lede">Roof racks, roll cages, bumpers and tube fenders written as code from measured center lines, with an AI assistant doing the writing. What to ask before drawing anything, and the checks that catch gaps, inside-out tubes and floating ends before anyone sees them.</p>      </div>
       <div class="banner">
         <strong>This page is draft.</strong>
         It may be incomplete or unverified. Anything marked <em>unverified</em> has not
         been proven in a running game.
       </div>
       <article class="prose"><h1 id="tube-parts-in-code">Tube parts in code<a class="headerlink" href="#tube-parts-in-code" title="Permanent link">#</a></h1>
-<p>A roof rack is a few dozen tubes. Each one is a centre line, a radius, and two ends that land on
+<p>A roof rack is a few dozen tubes. Each one is a center line, a radius, and two ends that land on
 something. Written as code (a list of points, bent with true arcs, swept into a tube), the rack
 comes out exact, symmetric and adjustable: move one number and the whole rack follows. An AI
 assistant can write that code well. It can also produce, very confidently, a rack whose legs stop
@@ -353,13 +353,13 @@ these, in one message, before any geometry:</p>
 <ol>
 <li><strong>Reference</strong>: a photo, an install drawing, or a sketch on the truck.</li>
 <li><strong>What each end lands on</strong>: a bumper top, the frame, a hinge, another tube.</li>
-<li><strong>Body cut</strong>: none unless asked. A fender flare sits on the panel; the panel is cut only for tyre room.</li>
-<li><strong>What it must clear</strong>: tyres at full steer, the hardtop, the tailgate, other add-ons.</li>
+<li><strong>Body cut</strong>: none unless asked. A fender flare sits on the panel; the panel is cut only for tire room.</li>
+<li><strong>What it must clear</strong>: tires at full steer, the hardtop, the tailgate, other add-ons.</li>
 <li><strong>Dimensions, angles and body lines</strong> it should follow.</li>
 <li><strong>Finish</strong>: paint, bare, chrome caps.</li>
 <li><strong>Game fit</strong>: which slot, what it carries, what it requires.</li>
 </ol>
-<p>Read sketches from a <strong>gridded side view</strong> (an orthographic render with a metre grid) and say the
+<p>Read sketches from a <strong>gridded side view</strong> (an orthographic render with a meter grid) and say the
 points back before building: &ldquo;the lower rail runs from x -0.95 to the rear leg at 1.57 m, dropping
 6 cm&rdquo;. A sketch read by eye from a perspective screenshot gets the slope and the end points wrong.</p>
 <p>Build what was drawn and nothing else. Extra trusses, gussets and brackets the sketch did not show
@@ -367,12 +367,12 @@ read as clutter, not care: one side frame went through four rounds because each 
 nobody had asked for.</p>
 <h2 id="the-geometry-rules">The geometry rules<a class="headerlink" href="#the-geometry-rules" title="Permanent link">#</a></h2>
 <ul>
-<li><strong>Centre to centre.</strong> A tube that meets another tube ends on the other&rsquo;s centre line, not on its
+<li><strong>Center to center.</strong> A tube that meets another tube ends on the other&rsquo;s center line, not on its
   surface. Nothing is cut off in mid-air.</li>
 <li><strong>Bends are true arcs</strong> with a real bend radius, and the tube&rsquo;s rings are dense in the bend (one
   every few degrees) with a frame that does not twist. Otherwise elbows come out faceted.</li>
 <li><strong>A tube ending on a flat surface is pushed past it</strong> far enough that its whole square-cut rim is
-  buried (radius x tan(lean), plus a few millimetres). A leaning leg stopped exactly at the plate
+  buried (radius x tan(lean), plus a few millimeters). A leaning leg stopped exactly at the plate
   leaves a wedge of daylight under its high side.</li>
 <li><strong>Weld beads follow the real joint.</strong> A bead is a small tube laid along the line where one tube&rsquo;s
   surface meets the other&rsquo;s. A plain ring square to the tube floats off one side whenever two tubes
@@ -406,18 +406,18 @@ believing one, run it on two cases where you already know the answer:</p>
 <li>the part against <strong>a copy moved 3 mm</strong>: the answer must be 3.0 mm.</li>
 </ul>
 <p>On this project a point-to-surface measurer read 3.8 mm for a part against itself. It only checked
-the few triangles whose centres were nearest each point; a large flat face (a sheet, a foot plate)
-has its centre far from points on its own edge, and dozens of tiny weld-bead faces crowded out the
+the few triangles whose centers were nearest each point; a large flat face (a sheet, a foot plate)
+has its center far from points on its own edge, and dozens of tiny weld-bead faces crowded out the
 right one. The fix was to split every face down to edges of 2 cm or less and check more candidates
 (128). The proof it worked was the two controls reading 0.00 and 3.00 mm, not the code looking
 right. A number from an untested measurer that &ldquo;passes&rdquo; proves nothing.</p>
 <h2 id="installing-over-a-mod-that-other-tools-have-patched">Installing over a mod that other tools have patched<a class="headerlink" href="#installing-over-a-mod-that-other-tools-have-patched" title="Permanent link">#</a></h2>
 <p>A truck mod is often changed after its own build: another tool adds custom wheels to its pak, a
-licence-plate tool adds plate parts, a paint tool swaps textures. Rebuild the truck and install the
+license-plate tool adds plate parts, a paint tool swaps textures. Rebuild the truck and install the
 result, and every one of those additions is gone, because the build never made them. A save that has
 one of those parts fitted then names a part that no longer exists.</p>
 <p>This happened here: a rebuilt pak was missing 59 files (a set of custom rims and their spares,
-several licence plates). It was caught only because the installer compared the old paks with the
+several license plates). It was caught only because the installer compared the old paks with the
 new ones. The install routine that came out of it:</p>
 <ol>
 <li><strong>Back up the installed paks</strong> before writing anything.</li>
@@ -432,7 +432,7 @@ new ones. The install routine that came out of it:</p>
 comparison then shows nothing lost and nothing added, they are safe to run after every build.</p>
 <h2 id="where-to-find-working-code">Where to find working code<a class="headerlink" href="#where-to-find-working-code" title="Permanent link">#</a></h2>
 <p>The truck-building code these rules came from is not public yet. Until it is, ask an assistant for
-the methods by name: arc fillets between straight runs, a rotation-minimising frame for the sweep,
+the methods by name: arc fillets between straight runs, a rotation-minimizing frame for the sweep,
 buried tube ends, beads traced on the intersection, faces flipped outward by signed volume.</p>
 <h2 id="what-has-been-checked">What has been checked<a class="headerlink" href="#what-has-been-checked" title="Permanent link">#</a></h2>
 <p>Racks, a roll cage, rear legs landing on a bumper, tube fenders and a side frame with recovery

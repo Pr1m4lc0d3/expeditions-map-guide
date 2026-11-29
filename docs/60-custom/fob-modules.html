@@ -98,7 +98,7 @@
           <a href="../30-dressing/fence-lines.html">Breakable fences and guardrails from a line</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
-          <a href="../30-dressing/colour.html">Colour and textures</a>
+          <a href="../30-dressing/colour.html">Color and textures</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
           <a href="../30-dressing/sound.html">Music and sound</a>
@@ -184,7 +184,7 @@
           <a href="../65-vehicles/porting-a-truck.html">Porting a SnowRunner truck</a>
         </li>
         <li>
-          <a href="../65-vehicles/addons-and-wheels.html">Accessories and tyres</a>
+          <a href="../65-vehicles/addons-and-wheels.html">Accessories and tires</a>
         </li>
         <li>
           <a href="../65-vehicles/store-and-garage-images.html">Store and garage artwork</a>
@@ -196,7 +196,7 @@
           <a href="../65-vehicles/rock-lights.html">Rock lights on any truck</a>
         </li>
         <li>
-          <a href="../65-vehicles/license-plates.html">Custom licence plates</a>
+          <a href="../65-vehicles/license-plates.html">Custom license plates</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
           <a href="../65-vehicles/sticker-spots.html">Sticker spots on mod trucks</a>
@@ -390,8 +390,8 @@ the choice decides what happens when a player sells the module.</p>
 <td><strong>yes</strong>, like any vanilla module</td>
 </tr>
 <tr>
-<td><strong>2. Vanilla, recoloured</strong></td>
-<td>the vanilla shape in another colour, shipped in your mod</td>
+<td><strong>2. Vanilla, recolored</strong></td>
+<td>the vanilla shape in another color, shipped in your mod</td>
 <td>one command</td>
 <td><strong>no</strong></td>
 </tr>
@@ -405,11 +405,11 @@ the choice decides what happens when a player sells the module.</p>
 </table></div>
 <div class="admonition warning">
 <p class="admonition-title">Only option 1 vanishes when sold</p>
-<p>A module whose model comes from your mod, recoloured or fully custom, leaves
+<p>A module whose model comes from your mod, recolored or fully custom, leaves
 that model standing on the map after the player sells it. The sale itself
 completes normally: the record is removed, the slot is freed and can be
 built on again, and the refund is paid. Only the model stays.</p>
-<p>This was tested with a recolour whose geometry is byte-identical to the
+<p>This was tested with a recolor whose geometry is byte-identical to the
 vanilla mesh, and the model still stayed, so it is not about how the model
 was built. Seven fixes were tried and none worked. Saber ended support for
 Expeditions in September 2026, so it will not be patched. Treat it as
@@ -468,7 +468,7 @@ short:</p>
 <p><strong>Start from a type that works, and copy the vanilla module you are imitating.</strong>
 Open its page in Appendix A and take its settings as they are, then change one
 value at a time. A module that is cloned from the wrong vanilla module carries
-the wrong behaviour with it.</p>
+the wrong behavior with it.</p>
 <div class="admonition warning">
 <p class="admonition-title">A repair-station-like module must copy the repair station, not the gas station</p>
 <p>A module cloned from the gas station keeps the fuel-pump icons and has no
@@ -477,7 +477,7 @@ wheels slot. Copy the vanilla repair station&rsquo;s settings instead:
 parts slot, a wheels slot, and the repair-station icons. The full table is on
 the <a href="../62-modules/repair-station.html#building-your-own">Repair station</a> page.</p>
 </div>
-<p>A few behaviours are fixed by the game and cannot be changed by a mod:</p>
+<p>A few behaviors are fixed by the game and cannot be changed by a mod:</p>
 <ul>
 <li><strong>The service station&rsquo;s +20% armor</strong> is a game-wide value compiled into the
   game. A custom service station can differ only in price, models and art. See
@@ -676,10 +676,10 @@ mod is the descriptor alone. For a workshop:</p>
 prefix for the outpost model, an <code>_objective</code> suffix for the build animation.
 The storage family has no small twin. Each module page lists its four models.</p>
 <p>This is the only option whose model disappears when the module is sold.</p>
-<h3 id="option-2-a-vanilla-model-in-another-colour">Option 2: a vanilla model in another colour<a class="headerlink" href="#option-2-a-vanilla-model-in-another-colour" title="Permanent link">#</a></h3>
-<p><code>recolor_fob.py</code> rebuilds a vanilla module in another colour. The geometry is
-copied byte for byte; only the textures change. The colour shift is calibrated
-against Saber&rsquo;s own red recolour of a module texture, so the result reads as a
+<h3 id="option-2-a-vanilla-model-in-another-color">Option 2: a vanilla model in another color<a class="headerlink" href="#option-2-a-vanilla-model-in-another-color" title="Permanent link">#</a></h3>
+<p><code>recolor_fob.py</code> rebuilds a vanilla module in another color. The geometry is
+copied byte for byte; only the textures change. The color shift is calibrated
+against Saber&rsquo;s own red recolor of a module texture, so the result reads as a
 different object, not as a photo filter.</p>
 <div class="hl"><pre><span></span><code>python recolor_fob.py sheet                       # see all 8 colours first
 python recolor_fob.py maps  &lt;module&gt;              # what that module paints with
@@ -687,13 +687,13 @@ python recolor_fob.py build &lt;module&gt; &lt;colour&gt; --out &lt;dir&gt; \
     --descriptor-from &lt;a working .pak&gt; --ui-name &quot;My Module&quot;
 </code></pre></div>
 
-<p>The colours are <code>red orange green blue purple black white grey</code>. <code>build</code> does
+<p>The colors are <code>red orange green blue purple black white grey</code>. <code>build</code> does
 the whole family, medium, small and both build animations, then runs the game&rsquo;s
 own texture converter and stops if a texture did not come out.</p>
 <div class="hl"><pre><span></span><code>python check_recolor.py --self-test
 </code></pre></div>
 
-<p>The recolour is mod-delivered, so it stays on the map when sold.</p>
+<p>The recolor is mod-delivered, so it stays on the map when sold.</p>
 <h3 id="option-3-your-own-3d-model">Option 3: your own 3D model<a class="headerlink" href="#option-3-your-own-3d-model" title="Permanent link">#</a></h3>
 <p>This is the recipe that works in game, at a main base and at an outpost. Each
 step is there because skipping it broke a real build. It needs a Meshy account
@@ -756,7 +756,7 @@ fix the model; never loosen the numbers.</p>
 <div class="admonition warning">
 <p class="admonition-title">The game reads .pct textures, never .tga</p>
 <p>Ship only source TGAs and every surface renders <strong>flat, detail-free red</strong>.
-It looks like a colour bug and is a missing file. <code>install_model_to_mod.py</code>
+It looks like a color bug and is a missing file. <code>install_model_to_mod.py</code>
 runs the game&rsquo;s converter to publish the <code>.pct</code> files and stops if any is
 missing.</p>
 </div>
@@ -980,7 +980,7 @@ workaround.</p>
 </li>
 <li><a href="#step-3-the-models">Step 3. The models</a><ul>
 <li><a href="#option-1-a-vanilla-model-as-is">Option 1: a vanilla model as is</a></li>
-<li><a href="#option-2-a-vanilla-model-in-another-colour">Option 2: a vanilla model in another colour</a></li>
+<li><a href="#option-2-a-vanilla-model-in-another-color">Option 2: a vanilla model in another color</a></li>
 <li><a href="#option-3-your-own-3d-model">Option 3: your own 3D model</a></li>
 </ul>
 </li>

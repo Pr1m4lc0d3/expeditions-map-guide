@@ -1,13 +1,13 @@
 ---
-title: Accessories and tyres
+title: Accessories and tires
 part: Vehicles
 order: 655
-summary: Bumpers, side steps, spare wheels and tyre sets are separate classes that often live in the donor game. A port loses them silently, and the truck still drives.
+summary: Bumpers, side steps, spare wheels and tire sets are separate classes that often live in the donor game. A port loses them silently, and the truck still drives.
 ---
 
-# Accessories and tyres
+# Accessories and tires
 
-A truck is not one object. Its bumpers, side steps, spare wheel and tyre sets are
+A truck is not one object. Its bumpers, side steps, spare wheel and tire sets are
 **separate classes**, referenced by name, and a port loses them in two different
 ways that look identical in game: the part is simply not there, and nothing is
 logged about it.
@@ -64,10 +64,10 @@ If a class exists in neither game, `--synthesize` rebuilds it from the donor's
 template for that kind. **Mesh-less addons only**: cloning geometry between
 trucks bolts the wrong part on, so the tool refuses.
 
-## Tyres
+## Tires
 
 `<CompatibleWheels Type="...">` names a wheel class, and each class holds the
-tyre variants the player can buy:
+tire variants the player can buy:
 
 ```xml
 <CompatibleWheels OffsetZ="0.10" Scale="0.43" Type="wheels_scout_mudtires" />
@@ -78,10 +78,10 @@ SnowRunner's names do not exist in Expeditions. The game logs
 buy — which reads in the garage as **"There are no suitable devices for this
 truck"**, a message that does not mention wheels at all.
 
-### Choose replacements on scale, not on tyre count
+### Choose replacements on scale, not on tire count
 
 <span class="prov prov-unver">measured</span>
-This is the part that is tempting to get wrong. The richest-looking tyre set is
+This is the part that is tempting to get wrong. The richest-looking tire set is
 not the right one; the right one is the one the target game runs **at the scale
 your truck is already built for**.
 
@@ -98,9 +98,9 @@ undersized. Rescaling to compensate is inventing new geometry, not mapping — a
 you will be eyeballing wheel diameter against an arch you cannot measure.
 
 !!! warning "Keep the truck's own `OffsetZ`"
-    Offset is **hub geometry**, not tyre geometry. Copy the donor truck's value
+    Offset is **hub geometry**, not tire geometry. Copy the donor truck's value
     and the wheels sit outside the arches. Reuse the value from the truck's own
-    dead entry for the matching tyre category.
+    dead entry for the matching tire category.
 
 ### Check before you look for a cause
 
@@ -110,5 +110,5 @@ Game| Unknown wheels type 'wheels_scout_mudtires'
 ```
 
 Those lines in `base\logs\LegacyLog.txt` are the whole diagnosis. A truck with
-no tyre options is nearly always this, and it is cheaper to read than to guess
+no tire options is nearly always this, and it is cheaper to read than to guess
 at.

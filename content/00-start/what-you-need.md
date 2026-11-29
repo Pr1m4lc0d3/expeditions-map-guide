@@ -72,7 +72,7 @@ scripting them is often faster and safer than clicking.
 object placement, textures and vegetation. These live in compiled scene data. You
 can automate what goes *into* the editor, but the placement itself happens there.
 
-This split is why a zone has two halves. The shape is editor work. The behaviour
+This split is why a zone has two halves. The shape is editor work. The behavior
 is a text file.
 
 ## A note on backups

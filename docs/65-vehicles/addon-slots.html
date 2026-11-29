@@ -98,7 +98,7 @@
           <a href="../30-dressing/fence-lines.html">Breakable fences and guardrails from a line</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
-          <a href="../30-dressing/colour.html">Colour and textures</a>
+          <a href="../30-dressing/colour.html">Color and textures</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
           <a href="../30-dressing/sound.html">Music and sound</a>
@@ -184,7 +184,7 @@
           <a href="../65-vehicles/porting-a-truck.html">Porting a SnowRunner truck</a>
         </li>
         <li>
-          <a href="../65-vehicles/addons-and-wheels.html">Accessories and tyres</a>
+          <a href="../65-vehicles/addons-and-wheels.html">Accessories and tires</a>
         </li>
         <li>
           <a href="../65-vehicles/store-and-garage-images.html">Store and garage artwork</a>
@@ -196,7 +196,7 @@
           <a href="../65-vehicles/rock-lights.html">Rock lights on any truck</a>
         </li>
         <li>
-          <a href="../65-vehicles/license-plates.html">Custom licence plates</a>
+          <a href="../65-vehicles/license-plates.html">Custom license plates</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
           <a href="../65-vehicles/sticker-spots.html">Sticker spots on mod trucks</a>
@@ -381,7 +381,7 @@ after each export, not just unlink them.</p>
   log, no crash dump, nothing in the script callstack. Removing only that class let it load. Copy the
   shape you need into your own mesh instead. A mod mesh may still <em>name</em> the game&rsquo;s own textures.</li>
 <li><strong>Add-on meshes are placed from the truck&rsquo;s zero</strong>, not from the socket&rsquo;s frame. One hardtop built
-  relative to the chassis bone drew a metre too low, inside the cab, and looked for a day as if it
+  relative to the chassis bone drew a meter too low, inside the cab, and looked for a day as if it
   did not draw at all.</li>
 <li><strong>Every add-on mesh needs the usual frames</strong>: a <code>RootNode</code>, a <code>cdt</code> collision frame, then the
   mesh. One roll cage listed in the garage with a price but could not be bought and did not draw;
@@ -390,8 +390,8 @@ after each export, not just unlink them.</p>
   a banner as a white strip.</li>
 <li><strong>Another mod&rsquo;s classes resolve only inside that mod.</strong> The game files every mod class under its
   mod&rsquo;s id, so a truck that names another mod&rsquo;s wheel set in <code>CompatibleWheels</code> never finds it. Copy
-  the wheel classes, meshes and textures into your own mod. Then keep each tyre&rsquo;s inner sidewall
-  where the truck&rsquo;s own tyre&rsquo;s is: borrowing another truck&rsquo;s wheel offset put one set of tyres
+  the wheel classes, meshes and textures into your own mod. Then keep each tire&rsquo;s inner sidewall
+  where the truck&rsquo;s own tire&rsquo;s is: borrowing another truck&rsquo;s wheel offset put one set of tires
   16 cm too far in, with the hubs through the wheel faces.</li>
 <li><strong>Engines, gearboxes and suspensions take no requirements.</strong> Only add-ons accept <code>RequiredAddon</code>
   or <code>RequiredSuspension</code>. &ldquo;This lift needs the V8&rdquo; cannot be enforced; the parts stay separate.</li>
@@ -418,10 +418,10 @@ the truck (<a href="engine-ghost.html">Placing the engine ghost</a>).</p>
   replacement can carry its own axles, drive shafts, engine ghost and wheel track. Stock
   replacements carry almost none of the base truck&rsquo;s add-on sockets, and they do not need to:
   add-on sockets come from the base truck.</li>
-<li><strong>Big tyres need the lift.</strong> <code>MaxWheelRadiusWithoutSuspension</code> on the truck&rsquo;s suspension socket
-  locks tyres above that radius behind any suspension set other than the default.</li>
-<li><strong>A spare cannot follow the fitted tyres.</strong> A spare-wheel add-on draws a fixed mesh, and
-  <code>RequiredAddon</code> resolves only against add-ons, not wheels. Offer one spare per tyre size and let
+<li><strong>Big tires need the lift.</strong> <code>MaxWheelRadiusWithoutSuspension</code> on the truck&rsquo;s suspension socket
+  locks tires above that radius behind any suspension set other than the default.</li>
+<li><strong>A spare cannot follow the fitted tires.</strong> A spare-wheel add-on draws a fixed mesh, and
+  <code>RequiredAddon</code> resolves only against add-ons, not wheels. Offer one spare per tire size and let
   the player pick.</li>
 </ul>
 <h2 id="never-pull-a-class-a-save-is-using">Never pull a class a save is using<a class="headerlink" href="#never-pull-a-class-a-save-is-using" title="Permanent link">#</a></h2>
@@ -431,7 +431,7 @@ save names something that no longer exists. Before a rebuild drops any add-on cl
 part off in the garage.</p>
 <h2 id="what-has-been-checked">What has been checked<a class="headerlink" href="#what-has-been-checked" title="Permanent link">#</a></h2>
 <p>Confirmed in game on a built truck or a port: the socket offset, requirements, supply capacities,
-the per-size spares, the loading-screen freeze and its fix, the hardtop drawn a metre low, and other
+the per-size spares, the loading-screen freeze and its fix, the hardtop drawn a meter low, and other
 mods&rsquo; wheel sets once copied in. The <code>TruckData</code> field list was read from the game&rsquo;s executable. The
 frame-name fault was found by reading the converted meshes; the parts drew once the names matched,
 but that fix was not checked on its own. Not yet confirmed: that the missing frames alone stopped the

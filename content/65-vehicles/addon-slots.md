@@ -52,7 +52,7 @@ These each cost a round trip into the game, and none of them reports an error.
   log, no crash dump, nothing in the script callstack. Removing only that class let it load. Copy the
   shape you need into your own mesh instead. A mod mesh may still *name* the game's own textures.
 - **Add-on meshes are placed from the truck's zero**, not from the socket's frame. One hardtop built
-  relative to the chassis bone drew a metre too low, inside the cab, and looked for a day as if it
+  relative to the chassis bone drew a meter too low, inside the cab, and looked for a day as if it
   did not draw at all.
 - **Every add-on mesh needs the usual frames**: a `RootNode`, a `cdt` collision frame, then the
   mesh. One roll cage listed in the garage with a price but could not be bought and did not draw;
@@ -61,8 +61,8 @@ These each cost a round trip into the game, and none of them reports an error.
   a banner as a white strip.
 - **Another mod's classes resolve only inside that mod.** The game files every mod class under its
   mod's id, so a truck that names another mod's wheel set in `CompatibleWheels` never finds it. Copy
-  the wheel classes, meshes and textures into your own mod. Then keep each tyre's inner sidewall
-  where the truck's own tyre's is: borrowing another truck's wheel offset put one set of tyres
+  the wheel classes, meshes and textures into your own mod. Then keep each tire's inner sidewall
+  where the truck's own tire's is: borrowing another truck's wheel offset put one set of tires
   16 cm too far in, with the hubs through the wheel faces.
 - **Engines, gearboxes and suspensions take no requirements.** Only add-ons accept `RequiredAddon`
   or `RequiredSuspension`. "This lift needs the V8" cannot be enforced; the parts stay separate.
@@ -94,10 +94,10 @@ Gear that is used up (`IsConsumable="true"`) can hide its mesh as it empties, wi
   replacement can carry its own axles, drive shafts, engine ghost and wheel track. Stock
   replacements carry almost none of the base truck's add-on sockets, and they do not need to:
   add-on sockets come from the base truck.
-- **Big tyres need the lift.** `MaxWheelRadiusWithoutSuspension` on the truck's suspension socket
-  locks tyres above that radius behind any suspension set other than the default.
-- **A spare cannot follow the fitted tyres.** A spare-wheel add-on draws a fixed mesh, and
-  `RequiredAddon` resolves only against add-ons, not wheels. Offer one spare per tyre size and let
+- **Big tires need the lift.** `MaxWheelRadiusWithoutSuspension` on the truck's suspension socket
+  locks tires above that radius behind any suspension set other than the default.
+- **A spare cannot follow the fitted tires.** A spare-wheel add-on draws a fixed mesh, and
+  `RequiredAddon` resolves only against add-ons, not wheels. Offer one spare per tire size and let
   the player pick.
 
 ## Never pull a class a save is using
@@ -110,7 +110,7 @@ part off in the garage.
 ## What has been checked
 
 Confirmed in game on a built truck or a port: the socket offset, requirements, supply capacities,
-the per-size spares, the loading-screen freeze and its fix, the hardtop drawn a metre low, and other
+the per-size spares, the loading-screen freeze and its fix, the hardtop drawn a meter low, and other
 mods' wheel sets once copied in. The `TruckData` field list was read from the game's executable. The
 frame-name fault was found by reading the converted meshes; the parts drew once the names matched,
 but that fix was not checked on its own. Not yet confirmed: that the missing frames alone stopped the

@@ -266,7 +266,7 @@ real names, and a correctly spelled field is ignored. In the JSON the type is
   shrinks the radius by half. Saber adds that this "does not work for all
   parameters with ...Reduced in their names" and does not say which ones.
   <span class="prov prov-doc">documented</span> Custom specialists with negative
-  values have shipped and play as handicaps, but which `...Reduced` fields honour a
+  values have shipped and play as handicaps, but which `...Reduced` fields honor a
   negative has not been checked field by field.
 - **Truck damage reduction stops at 100%** per part, however many specialists
   stack it. <span class="prov prov-doc">documented</span>
@@ -304,7 +304,7 @@ fields and **no** `ArmorRestoreEverywhere`:
 The 25 shipped specialists are stored as plain text in `initial.cache_block`
 inside `preload/paks/client/initial.pak`. They are **not** in
 `initial_release.sslbundle`, which is where people look and give up. Their names
-are localisation keys (`MECHANIC_05_UI_NAME`), resolved through
+are localization keys (`MECHANIC_05_UI_NAME`), resolved through
 `[strings]/strings_english.str` in the same pak, UTF-16LE.
 
 The highest value any shipped specialist uses, for the common fields:
@@ -438,7 +438,7 @@ Each specialist needs three PNG images, all with transparency, all in
 
 An opaque image renders as a solid photo block filling the slot.
 
-Save as 32-bit RGBA even when the art has few colours. Across the mods on the
+Save as 32-bit RGBA even when the art has few colors. Across the mods on the
 test install, every image confirmed showing in game (34 of them, every specialist
 portrait and item icon among them) is RGBA, and the images that never appeared
 were 8-bit palettised. <span class="prov prov-unver">unverified</span> That is a
@@ -497,8 +497,8 @@ restrained lighting. What was learned getting there with an image generator:
   clothing of image 3. Long descriptions drown the references.
 - **Say what you want, never what you don't.** There is no negative channel;
   naming a thing tends to draw it.
-- **Generate on a flat pale grey backdrop**, then cut it out. Cutting off a dark
-  backdrop drags its colour into the hair edges and leaves grey hair muddy.
+- **Generate on a flat pale gray backdrop**, then cut it out. Cutting off a dark
+  backdrop drags its color into the hair edges and leaves gray hair muddy.
 - **Ban lettering several ways.** Caps, patches and hi-vis are where text sneaks
   in.
 - **Do not reuse a visual shorthand** (the same grease smear, the same prop) across

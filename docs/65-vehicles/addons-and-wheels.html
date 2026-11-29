@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Accessories and tyres &middot; Expeditions Map Making</title>
-<meta name="description" content="Bumpers, side steps, spare wheels and tyre sets are separate classes that often live in the donor game. A port loses them silently, and the truck still drives."><link rel="preconnect" href="https://fonts.googleapis.com">
+<title>Accessories and tires &middot; Expeditions Map Making</title>
+<meta name="description" content="Bumpers, side steps, spare wheels and tire sets are separate classes that often live in the donor game. A port loses them silently, and the truck still drives."><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/guide.css">
@@ -98,7 +98,7 @@
           <a href="../30-dressing/fence-lines.html">Breakable fences and guardrails from a line</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
-          <a href="../30-dressing/colour.html">Colour and textures</a>
+          <a href="../30-dressing/colour.html">Color and textures</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
           <a href="../30-dressing/sound.html">Music and sound</a>
@@ -184,7 +184,7 @@
           <a href="../65-vehicles/porting-a-truck.html">Porting a SnowRunner truck</a>
         </li>
         <li>
-          <a href="../65-vehicles/addons-and-wheels.html" aria-current="page">Accessories and tyres</a>
+          <a href="../65-vehicles/addons-and-wheels.html" aria-current="page">Accessories and tires</a>
         </li>
         <li>
           <a href="../65-vehicles/store-and-garage-images.html">Store and garage artwork</a>
@@ -196,7 +196,7 @@
           <a href="../65-vehicles/rock-lights.html">Rock lights on any truck</a>
         </li>
         <li>
-          <a href="../65-vehicles/license-plates.html">Custom licence plates</a>
+          <a href="../65-vehicles/license-plates.html">Custom license plates</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
           <a href="../65-vehicles/sticker-spots.html">Sticker spots on mod trucks</a>
@@ -333,10 +333,10 @@
   <main id="main">
       <div class="page-head">
         <p class="eyebrow">Vehicles</p>
-        <h1>Accessories and tyres</h1>
-<p class="lede">Bumpers, side steps, spare wheels and tyre sets are separate classes that often live in the donor game. A port loses them silently, and the truck still drives.</p>      </div>
-      <article class="prose"><h1 id="accessories-and-tyres">Accessories and tyres<a class="headerlink" href="#accessories-and-tyres" title="Permanent link">#</a></h1>
-<p>A truck is not one object. Its bumpers, side steps, spare wheel and tyre sets are
+        <h1>Accessories and tires</h1>
+<p class="lede">Bumpers, side steps, spare wheels and tire sets are separate classes that often live in the donor game. A port loses them silently, and the truck still drives.</p>      </div>
+      <article class="prose"><h1 id="accessories-and-tires">Accessories and tires<a class="headerlink" href="#accessories-and-tires" title="Permanent link">#</a></h1>
+<p>A truck is not one object. Its bumpers, side steps, spare wheel and tire sets are
 <strong>separate classes</strong>, referenced by name, and a port loses them in two different
 ways that look identical in game: the part is simply not there, and nothing is
 logged about it.</p>
@@ -382,9 +382,9 @@ resolve — and the save records it too. Fix it rather than shipping it.</p>
 <p>If a class exists in neither game, <code>--synthesize</code> rebuilds it from the donor&rsquo;s
 template for that kind. <strong>Mesh-less addons only</strong>: cloning geometry between
 trucks bolts the wrong part on, so the tool refuses.</p>
-<h2 id="tyres">Tyres<a class="headerlink" href="#tyres" title="Permanent link">#</a></h2>
+<h2 id="tires">Tires<a class="headerlink" href="#tires" title="Permanent link">#</a></h2>
 <p><code>&lt;CompatibleWheels Type="..."&gt;</code> names a wheel class, and each class holds the
-tyre variants the player can buy:</p>
+tire variants the player can buy:</p>
 <div class="hl"><pre><span></span><code><span class="nt">&lt;CompatibleWheels</span><span class="w"> </span><span class="na">OffsetZ=</span><span class="s">&quot;0.10&quot;</span><span class="w"> </span><span class="na">Scale=</span><span class="s">&quot;0.43&quot;</span><span class="w"> </span><span class="na">Type=</span><span class="s">&quot;wheels_scout_mudtires&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
 </code></pre></div>
 
@@ -392,9 +392,9 @@ tyre variants the player can buy:</p>
 <code>Unknown wheels type</code> for each one and the truck ends up with almost nothing to
 buy — which reads in the garage as <strong>&ldquo;There are no suitable devices for this
 truck&rdquo;</strong>, a message that does not mention wheels at all.</p>
-<h3 id="choose-replacements-on-scale-not-on-tyre-count">Choose replacements on scale, not on tyre count<a class="headerlink" href="#choose-replacements-on-scale-not-on-tyre-count" title="Permanent link">#</a></h3>
+<h3 id="choose-replacements-on-scale-not-on-tire-count">Choose replacements on scale, not on tire count<a class="headerlink" href="#choose-replacements-on-scale-not-on-tire-count" title="Permanent link">#</a></h3>
 <p><span class="prov prov-unver">measured</span>
-This is the part that is tempting to get wrong. The richest-looking tyre set is
+This is the part that is tempting to get wrong. The richest-looking tire set is
 not the right one; the right one is the one the target game runs <strong>at the scale
 your truck is already built for</strong>.</p>
 <div class="table-scroll"><table>
@@ -432,9 +432,9 @@ undersized. Rescaling to compensate is inventing new geometry, not mapping — a
 you will be eyeballing wheel diameter against an arch you cannot measure.</p>
 <div class="admonition warning">
 <p class="admonition-title">Keep the truck&rsquo;s own <code>OffsetZ</code></p>
-<p>Offset is <strong>hub geometry</strong>, not tyre geometry. Copy the donor truck&rsquo;s value
+<p>Offset is <strong>hub geometry</strong>, not tire geometry. Copy the donor truck&rsquo;s value
 and the wheels sit outside the arches. Reuse the value from the truck&rsquo;s own
-dead entry for the matching tyre category.</p>
+dead entry for the matching tire category.</p>
 </div>
 <h3 id="check-before-you-look-for-a-cause">Check before you look for a cause<a class="headerlink" href="#check-before-you-look-for-a-cause" title="Permanent link">#</a></h3>
 <div class="hl"><pre><span></span><code>Game| Unknown wheels type &#39;wheels_scout_offroad&#39;
@@ -442,7 +442,7 @@ Game| Unknown wheels type &#39;wheels_scout_mudtires&#39;
 </code></pre></div>
 
 <p>Those lines in <code>base\logs\LegacyLog.txt</code> are the whole diagnosis. A truck with
-no tyre options is nearly always this, and it is cheaper to read than to guess
+no tire options is nearly always this, and it is cheaper to read than to guess
 at.</p></article>
 
       <nav class="seq" aria-label="Previous and next page">
@@ -458,8 +458,8 @@ at.</p></article>
 <li><a href="#the-mod-dropped-the-default">The mod dropped the default</a></li>
 </ul>
 </li>
-<li><a href="#tyres">Tyres</a><ul>
-<li><a href="#choose-replacements-on-scale-not-on-tyre-count">Choose replacements on scale, not on tyre count</a></li>
+<li><a href="#tires">Tires</a><ul>
+<li><a href="#choose-replacements-on-scale-not-on-tire-count">Choose replacements on scale, not on tire count</a></li>
 <li><a href="#check-before-you-look-for-a-cause">Check before you look for a cause</a></li>
 </ul>
 </li>

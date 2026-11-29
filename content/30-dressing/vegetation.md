@@ -88,7 +88,7 @@ The brush has three modes. <span class="prov prov-doc">documented</span>
     <span class="prov prov-doc">documented</span>
 
 Other brush settings are **Size**, **Value**, **Falloff** (how softly the strength
-drops off from the centre), **Autofade**, **Randomize** (plants unevenly) and
+drops off from the center), **Autofade**, **Randomize** (plants unevenly) and
 **Update Material**, which Saber says not to use for distributions.
 
 ### Saber's recommended values
@@ -194,7 +194,7 @@ Three things here mislead people:
 
 A brush entry looks like this. `PlantsPerBlock` is the count per 24 m block at full
 density, and `MinSize`/`MaxSize` **multiply** the plant's own size, they do not
-normalise it:
+normalize it:
 
 ```xml
 <DistributionBrushes>

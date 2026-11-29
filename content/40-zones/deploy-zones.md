@@ -15,7 +15,7 @@ of zones.
     [Make a map that loads](../00-start/map-that-loads.html), is proven: maps built
     that way load and deploy. The Base module, Store, FOB module zones, Recovery and
     outposts are described from Saber's guides and from the settings of working
-    maps, and are labelled where they have not been checked in game by this guide.
+    maps, and are labeled where they have not been checked in game by this guide.
 
 ## The deploy property
 

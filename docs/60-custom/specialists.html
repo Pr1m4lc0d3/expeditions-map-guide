@@ -98,7 +98,7 @@
           <a href="../30-dressing/fence-lines.html">Breakable fences and guardrails from a line</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
-          <a href="../30-dressing/colour.html">Colour and textures</a>
+          <a href="../30-dressing/colour.html">Color and textures</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
           <a href="../30-dressing/sound.html">Music and sound</a>
@@ -184,7 +184,7 @@
           <a href="../65-vehicles/porting-a-truck.html">Porting a SnowRunner truck</a>
         </li>
         <li>
-          <a href="../65-vehicles/addons-and-wheels.html">Accessories and tyres</a>
+          <a href="../65-vehicles/addons-and-wheels.html">Accessories and tires</a>
         </li>
         <li>
           <a href="../65-vehicles/store-and-garage-images.html">Store and garage artwork</a>
@@ -196,7 +196,7 @@
           <a href="../65-vehicles/rock-lights.html">Rock lights on any truck</a>
         </li>
         <li>
-          <a href="../65-vehicles/license-plates.html">Custom licence plates</a>
+          <a href="../65-vehicles/license-plates.html">Custom license plates</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
           <a href="../65-vehicles/sticker-spots.html">Sticker spots on mod trucks</a>
@@ -864,7 +864,7 @@ schema is what the game reads; use its names.</p>
   shrinks the radius by half. Saber adds that this &ldquo;does not work for all
   parameters with &hellip;Reduced in their names&rdquo; and does not say which ones.
   <span class="prov prov-doc">documented</span> Custom specialists with negative
-  values have shipped and play as handicaps, but which <code>...Reduced</code> fields honour a
+  values have shipped and play as handicaps, but which <code>...Reduced</code> fields honor a
   negative has not been checked field by field.</li>
 <li><strong>Truck damage reduction stops at 100%</strong> per part, however many specialists
   stack it. <span class="prov prov-doc">documented</span></li>
@@ -912,7 +912,7 @@ added anywhere without it; only the station&rsquo;s own +20% needed the station.
 <p>The 25 shipped specialists are stored as plain text in <code>initial.cache_block</code>
 inside <code>preload/paks/client/initial.pak</code>. They are <strong>not</strong> in
 <code>initial_release.sslbundle</code>, which is where people look and give up. Their names
-are localisation keys (<code>MECHANIC_05_UI_NAME</code>), resolved through
+are localization keys (<code>MECHANIC_05_UI_NAME</code>), resolved through
 <code>[strings]/strings_english.str</code> in the same pak, UTF-16LE.</p>
 <p>The highest value any shipped specialist uses, for the common fields:</p>
 <div class="table-scroll"><table>
@@ -1158,7 +1158,7 @@ framing. It is the wrong canvas. Make it 364 x 364 and it fills the slot.</p>
 <p><code>bg</code> at 380 x 92 and <code>bgSmall</code> at 124 x 52 are correct as documented.</p>
 <h3 id="all-three-need-alpha">All three need alpha<a class="headerlink" href="#all-three-need-alpha" title="Permanent link">#</a></h3>
 <p>An opaque image renders as a solid photo block filling the slot.</p>
-<p>Save as 32-bit RGBA even when the art has few colours. Across the mods on the
+<p>Save as 32-bit RGBA even when the art has few colors. Across the mods on the
 test install, every image confirmed showing in game (34 of them, every specialist
 portrait and item icon among them) is RGBA, and the images that never appeared
 were 8-bit palettised. <span class="prov prov-unver">unverified</span> That is a
@@ -1227,8 +1227,8 @@ restrained lighting. What was learned getting there with an image generator:</p>
   clothing of image 3. Long descriptions drown the references.</li>
 <li><strong>Say what you want, never what you don&rsquo;t.</strong> There is no negative channel;
   naming a thing tends to draw it.</li>
-<li><strong>Generate on a flat pale grey backdrop</strong>, then cut it out. Cutting off a dark
-  backdrop drags its colour into the hair edges and leaves grey hair muddy.</li>
+<li><strong>Generate on a flat pale gray backdrop</strong>, then cut it out. Cutting off a dark
+  backdrop drags its color into the hair edges and leaves gray hair muddy.</li>
 <li><strong>Ban lettering several ways.</strong> Caps, patches and hi-vis are where text sneaks
   in.</li>
 <li><strong>Do not reuse a visual shorthand</strong> (the same grease smear, the same prop) across

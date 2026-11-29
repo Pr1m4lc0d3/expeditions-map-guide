@@ -78,28 +78,28 @@ This is a working two-lane highway's class, as shipped:
 
 The paths in `Texture` and `TextureRelief` are relative to `Media\textures`; the one in
 `HeightmapOffset` is a file in `Media\prebuild\common`. `DefaultWidth` is the width in
-metres the road is drawn at. The rest were copied from the game's own road classes:
+meters the road is drawn at. The rest were copied from the game's own road classes:
 `IsAsphalt`, `GenerateDust` and `IsExtrudable` (a road that can sink into mud) set what
-the surface is like, `LandmarkColor` is its colour on the navigation map, and `Layer`
+the surface is like, `LandmarkColor` is its color on the navigation map, and `Layer`
 decides which road draws on top where two cross. What each value does in detail has not
 been measured. <span class="prov prov-unver">unverified</span>
 
 To paint with **one of the game's own road textures**, point `Texture` at it, for example
 `overlays/dirt_road_pbr__d_a.tga`, and ship only your relief and shape. The game supplies
-the colour.
+the color.
 
 ### The textures
 
 Measured on the game's own roads: <span class="prov prov-unver">measured</span>
 
-- **Colour** (`__d_a`) and **relief** (`_relief__d_a`): `2048 x 1024` TGA. The long side
+- **Color** (`__d_a`) and **relief** (`_relief__d_a`): `2048 x 1024` TGA. The long side
   (columns) runs **along** the road and repeats; the short side (rows) runs **across** it,
   from one edge to the other.
 - The **alpha of the relief** is the coverage: `255` draws the road, `0` shows the map's
   own ground. Fade it at the edges, or leave a grass strip down the middle of a two-track.
 - **Ground shape** (`__s`, optional): `256 x 128`, 24-bit TGA, rows across the road again.
-  Grey `128` leaves the ground alone; each grey level up or down moves it about `1.5 cm`,
-  in a straight line (grey `12` dug `1.65 m`, grey `192` raised `0.96 m`, on a map with
+  Gray `128` leaves the ground alone; each gray level up or down moves it about `1.5 cm`,
+  in a straight line (gray `12` dug `1.65 m`, gray `192` raised `0.96 m`, on a map with
   MaxHeight `64`). A crown is lighter in the middle; ruts are two darker bands. It is
   applied on top of Flatten only when the overlay's **Apply Offset** is on.
 
@@ -111,7 +111,7 @@ stop responding for a minute while it does; leave it.
 ### The mesh
 
 Model **one section**, such as one fence bay, running along Blender's **+Y** from its start,
-centred on `x = 0`. The editor repeats it along your line and bends it to the ground. Saber's
+centered on `x = 0`. The editor repeats it along your line and bends it to the ground. Saber's
 guidance asks for a section symmetrical about X. <span class="prov prov-doc">documented</span>
 Let nothing pass the section's two ends: a post that sits wholly past an end shows up twice
 at every join, so put half a post at each end and the two halves meet.
@@ -151,7 +151,7 @@ and how to swap a line for sections that do.
 ## A picture in the editor's library
 
 Without a picture, the editor draws its own: a painted road shows its texture, and a
-geometric overlay shows an empty grey square. You can give it a picture, but the editor
+geometric overlay shows an empty gray square. You can give it a picture, but the editor
 needs a fix first.
 
 ### Why your picture never shows
@@ -182,18 +182,18 @@ page installs it as an app. A placed model's picture works the same way, under t
 ### The picture file
 
 `128 x 128`, uncompressed 32-bit `A8R8G8B8` DDS, with a see-through background, the same
-as the game's own pictures. **The library ignores the alpha and shows the colour under it.**
-The game's pictures are light grey `(200, 200, 200)` where they are see-through; a picture
+as the game's own pictures. **The library ignores the alpha and shows the color under it.**
+The game's pictures are light gray `(200, 200, 200)` where they are see-through; a picture
 with black there shows as a black square. <span class="prov prov-unver">measured</span>
 
-`make_icon.py` (same folder) writes one from any image, over the right grey:
+`make_icon.py` (same folder) writes one from any image, over the right gray:
 
 ```
 python make_icon.py overlays my_gravel_road my_gravel_road__d_a.tga --square
 python make_icon.py overlays my_fence_line my_fence_render.png
 ```
 
-For a road, `--square` takes the middle of its own colour texture, as the game's roads do.
+For a road, `--square` takes the middle of its own color texture, as the game's roads do.
 For a fence, render one section at three-quarter view on a transparent background.
 
 The editor reads library pictures **the first time a list is opened** in a session. To see a
@@ -201,7 +201,7 @@ new picture, restart the editor.
 
 ## After every Pack terrain
 
-A packed map draws a custom road as bare, levelled ground with no surface, for the same
+A packed map draws a custom road as bare, leveled ground with no surface, for the same
 reason a custom model drops a packed map to the main menu: the game registers it under one
 name and looks it up under another. Run the after-pack fix after **every** pack, as
 described in [Making your own models](../30-dressing/making-models.html#after-every-pack-terrain).

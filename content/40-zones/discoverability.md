@@ -129,7 +129,7 @@ said to add a `ZonePropertyHiddenHint` with discovery switched off, and that is 
 longer needed. <span class="prov prov-doc">documented</span>
 
 The catch Saber points out: do not use the same zone in another objective that could
-make it visible, or the hidden centre of the search area appears on the map. Give a
+make it visible, or the hidden center of the search area appears on the map. Give a
 scouting target its own zone. The assignment itself is covered on
 [The assignment types](../50-missions/assignment-types.html#scoutinginfo).
 

@@ -94,7 +94,7 @@ deliberately. <span class="prov prov-doc">documented</span>
 
 **Resets:**
 
-- air drop locations and contents are randomised again
+- air drop locations and contents are randomized again
 - FOB module stock, fuel and supplies refresh
 
 **The one exception:** items the player put in the Warehouse, the `EXTRA_STORAGE`

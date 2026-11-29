@@ -77,7 +77,7 @@ useful. You do not need to decode anything — you re-encode instead.
 
 Not every mod you download is SnowRunner-encoded. Some are already Expeditions
 mods, and some have been converted before you got them — and re-encoding one of
-those from generated flat colours would **destroy the artist's livery** to fix a
+those from generated flat colors would **destroy the artist's livery** to fix a
 problem it does not have.
 
 <span class="prov prov-unver">measured</span>
@@ -122,7 +122,7 @@ python port_vehicle.py analyze <mod.zip>
 python port_vehicle.py port <mod.zip> --id <modid> --name "My Truck"
 ```
 
-Run `analyze` first. It tells you how many materials it has a colour for, which
+Run `analyze` first. It tells you how many materials it has a color for, which
 ones it does not, and which materials the mod's author declared but never
 actually put in the mesh.
 
@@ -162,7 +162,7 @@ install three files to `.modio\mods\<id>\`: `<Name>.pak`, a file named literally
     descriptor's origin bit is clear. Write them top-down and every texture is
     vertically flipped.
 
-    That is **invisible** on a flat colour and on a tiled camo pattern, and it
+    That is **invisible** on a flat color and on a tiled camo pattern, and it
     **completely scrambles a real UV atlas**: the wrong region of the image
     lands on every panel. So a generated-skin vehicle looks perfect and hides
     the bug until you port one with genuine artwork.
@@ -195,8 +195,8 @@ fails.
 Re-encoding fixes the *encoding*. It does not recover the original artist's work,
 because that art only exists inside the undecodable `.pct` files.
 
-If you generate flat colours from material names, you get a clean, correctly
-coloured vehicle with working paint, glass and lights — not the author's livery,
+If you generate flat colors from material names, you get a clean, correctly
+colored vehicle with working paint, glass and lights — not the author's livery,
 logos or panel wear. If you want the real appearance, ask the mod's author for
 their source `.tga` files and pass them with `--donor`.
 
@@ -220,7 +220,7 @@ are different sizes:
 |---|---|---|
 | `UiIcon328x458` | 328x458 | the small list thumbnail |
 | `UiIcon576x640` | 576x640 | the large store preview |
-| `uiIcon576x640Bw` | 576x640 | greyscale variant |
+| `uiIcon576x640Bw` | 576x640 | grayscale variant |
 | `UiIconLogo` | 80x80 | manufacturer badge |
 
 <span class="prov prov-unver">measured</span>
@@ -251,7 +251,7 @@ HUD, and fit it to a dark canvas at each size.
 
 ## Adding skins: camo, chrome, a livery
 
-A colour preset does not only carry three colours. It names a **MaterialOverride**,
+A color preset does not only carry three colors. It names a **MaterialOverride**,
 and an override can replace the albedo outright, which is how a truck offers a
 wrap rather than just a repaint.
 

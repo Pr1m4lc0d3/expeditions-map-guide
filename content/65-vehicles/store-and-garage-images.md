@@ -22,7 +22,7 @@ store and look.
 | `TruckImageSmall` | 124×52 | **cut-out, RGBA** | compact list variant | 1 / 44 |
 | `UiIcon328x458` | 328×458 | scene photo | store list thumbnail | 42 / 44 |
 | `UiIcon576x640` | 576×640 | scene photo | large store preview | 43 / 44 |
-| `uiIcon576x640Bw` | 576×640 | scene photo, greyscale | greyscale variant | 1 / 44 |
+| `uiIcon576x640Bw` | 576×640 | scene photo, grayscale | grayscale variant | 1 / 44 |
 | `UiIconLogo` | 80×80 | badge | manufacturer badge | 42 / 44 |
 | `UiIcon40x40` | — | **shared glyph** | fleet tab, top of truck selection | 44 / 44 |
 | `UiIcon30x30` | — | **shared glyph** | fleet tab, small | 44 / 44 |
@@ -75,7 +75,7 @@ like every stock truck's.
 !!! danger "Never point `UiIcon40x40` / `UiIcon30x30` at a per-vehicle image"
     All 44 stock trucks point these at a **shared category glyph** —
     `scoutVehicleImg` ×27, `offroadVehicleImg` ×13, `heavyVehicleImg` ×2 — and so
-    does every working mod. Those names resolve and draw the little grey truck
+    does every working mod. Those names resolve and draw the little gray truck
     icon you see in the tabs.
 
     Repointing them at a unique name and shipping the PNG produces an **empty
@@ -143,8 +143,8 @@ width and overflowing the frame vertically rather than being fitted inside it.
 Two things follow, and the second one is easy to get wrong in the other
 direction.
 
-**Draw the vehicle about 1.4 frame-heights tall, anchored TOP.** Not centred.
-Centring splits the overflow and crops the windscreen off the top, which looks
+**Draw the vehicle about 1.4 frame-heights tall, anchored TOP.** Not centered.
+Centering splits the overflow and crops the windscreen off the top, which looks
 wrong no matter how good the zoom is. Anchoring the top keeps the roof,
 windscreen and grille and drops the whole overflow off the bottom, so the cut
 lands at the bumper. `cutout(..., fill=1.4)` is the knob.

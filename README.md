@@ -2,7 +2,7 @@
 
 A plain-language guide to building custom maps for *Expeditions: A MudRunner Game*.
 
-Saber's official guides are accurate and organised field by field, in the order the
+Saber's official guides are accurate and organized field by field, in the order the
 software stores things. This guide explains what a thing is and what it is for
 before it tells you which boxes to fill in.
 
@@ -53,7 +53,7 @@ python build.py
 git add -A && git commit -m "..." && git push
 ```
 
-## How claims are labelled
+## How claims are labeled
 
 Modding an engine you did not write means some things are documented, some are
 discovered by reading the shipped files, and some are still inference. Pages label

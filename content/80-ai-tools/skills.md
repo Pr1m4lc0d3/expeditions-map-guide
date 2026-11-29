@@ -55,7 +55,7 @@ Custom specialists: the persona definitions and the packing rules for them.
 
 The useful shape, learned from the ones above:
 
-**Lead with the fact that changes behaviour.** Not background. The vehicle skill
+**Lead with the fact that changes behavior.** Not background. The vehicle skill
 opens with "meshes port, textures do not" because everything else follows from
 it.
 

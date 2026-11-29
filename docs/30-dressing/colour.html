@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Colour and textures &middot; Expeditions Map Making</title>
-<meta name="description" content="Terrain texture layers, tint maps, and getting the colour of a real place right."><link rel="preconnect" href="https://fonts.googleapis.com">
+<title>Color and textures &middot; Expeditions Map Making</title>
+<meta name="description" content="Terrain texture layers, tint maps, and getting the color of a real place right."><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/guide.css">
@@ -98,7 +98,7 @@
           <a href="../30-dressing/fence-lines.html">Breakable fences and guardrails from a line</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
-          <a href="../30-dressing/colour.html" aria-current="page">Colour and textures</a>
+          <a href="../30-dressing/colour.html" aria-current="page">Color and textures</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
           <a href="../30-dressing/sound.html">Music and sound</a>
@@ -184,7 +184,7 @@
           <a href="../65-vehicles/porting-a-truck.html">Porting a SnowRunner truck</a>
         </li>
         <li>
-          <a href="../65-vehicles/addons-and-wheels.html">Accessories and tyres</a>
+          <a href="../65-vehicles/addons-and-wheels.html">Accessories and tires</a>
         </li>
         <li>
           <a href="../65-vehicles/store-and-garage-images.html">Store and garage artwork</a>
@@ -196,7 +196,7 @@
           <a href="../65-vehicles/rock-lights.html">Rock lights on any truck</a>
         </li>
         <li>
-          <a href="../65-vehicles/license-plates.html">Custom licence plates</a>
+          <a href="../65-vehicles/license-plates.html">Custom license plates</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
           <a href="../65-vehicles/sticker-spots.html">Sticker spots on mod trucks</a>
@@ -333,14 +333,14 @@
   <main id="main">
       <div class="page-head">
         <p class="eyebrow">Dressing the map</p>
-        <h1>Colour and textures</h1>
-<p class="lede">Terrain texture layers, tint maps, and getting the colour of a real place right.</p>      </div>
+        <h1>Color and textures</h1>
+<p class="lede">Terrain texture layers, tint maps, and getting the color of a real place right.</p>      </div>
       <div class="banner">
         <strong>This page is draft.</strong>
         It may be incomplete or unverified. Anything marked <em>unverified</em> has not
         been proven in a running game.
       </div>
-      <article class="prose"><p>The colour of a map comes from three separate systems, and it helps to know which one
+      <article class="prose"><p>The color of a map comes from three separate systems, and it helps to know which one
 you are looking at before trying to change it:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -357,7 +357,7 @@ you are looking at before trying to change it:</p>
 <td>the PbrMaterials brush</td>
 </tr>
 <tr>
-<td>a colour cast over that texture</td>
+<td>a color cast over that texture</td>
 <td><strong>tint</strong></td>
 <td>the Colorization brush</td>
 </tr>
@@ -368,14 +368,14 @@ you are looking at before trying to change it:</p>
 </tr>
 </tbody>
 </table></div>
-<p>Water colour is a fourth, set per river. See
+<p>Water color is a fourth, set per river. See
 <a href="../20-land/water.html">Rivers, lakes and waterfalls</a>.</p>
 <div class="admonition note">
 <p class="admonition-title">How much of this is tested</p>
 <p>Materials, layers, the Colorization brush and the overlay limit are from Saber&rsquo;s
-guides. The tint file layout and the colour derivation come from work on a real
+guides. The tint file layout and the color derivation come from work on a real
 map. Custom ground textures have been worked out from the shipped files but not
-built as a finished workflow, and are labelled.</p>
+built as a finished workflow, and are labeled.</p>
 </div>
 <h2 id="terrain-texture-layers">Terrain texture layers<a class="headerlink" href="#terrain-texture-layers" title="Permanent link">#</a></h2>
 <p>Ground textures are painted with <strong>PBR materials</strong>. <span class="prov prov-doc">documented</span></p>
@@ -435,7 +435,7 @@ painting is predictable and boundaries do not jump. <span class="prov prov-doc">
 </table></div>
 <p>On snowy maps the third layer should always be <code>snow_layer</code>, and materials ending
 <code>_snowy</code> are made for winter.</p>
-<h3 id="what-a-ground-layer-carries-besides-colour">What a ground layer carries besides colour<a class="headerlink" href="#what-a-ground-layer-carries-besides-colour" title="Permanent link">#</a></h3>
+<h3 id="what-a-ground-layer-carries-besides-color">What a ground layer carries besides color<a class="headerlink" href="#what-a-ground-layer-carries-besides-color" title="Permanent link">#</a></h3>
 <p>Each layer texture is backed by a class under <code>classes\terrain_layers\</code>, and that
 class does more than look like gravel. The shipped <code>arizona_gravel</code> names the grass
 brush that grows on it, its driving sound, its impact and skid sounds, and whether it
@@ -451,9 +451,9 @@ appears in the layer&rsquo;s file picker with a <code>\Media</code> suffix.
 <code>Media\classes\terrain_layers\&lt;name&gt;.xml</code>, and a layer entry in the map&rsquo;s
 <code>PbrMaterial</code>. <span class="prov prov-unver">unverified</span> as a finished workflow.</p>
 <h2 id="tint">Tint<a class="headerlink" href="#tint" title="Permanent link">#</a></h2>
-<p>The <strong>Colorization</strong> brush (under Geometry) paints a colour cast onto the terrain.
-Pick the colour with <strong>Set</strong>; the slider sets the strength. Right of centre paints,
-left of centre erases, dead centre does nothing. <span class="prov prov-doc">documented</span></p>
+<p>The <strong>Colorization</strong> brush (under Geometry) paints a color cast onto the terrain.
+Pick the color with <strong>Set</strong>; the slider sets the strength. Right of center paints,
+left of center erases, dead center does nothing. <span class="prov prov-doc">documented</span></p>
 <p>On disk, tint lives in each terrain tile as two images that work together:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -469,30 +469,30 @@ left of centre erases, dead centre does nothing. <span class="prov prov-doc">doc
 </tr>
 <tr>
 <td><code>_base_tints.tga</code></td>
-<td>the <strong>colour</strong> applied at that strength, as RGB</td>
+<td>the <strong>color</strong> applied at that strength, as RGB</td>
 </tr>
 </tbody>
 </table></div>
 <p>That the Colorization brush writes these two files is
 <span class="prov prov-unver">unverified</span>, though it is the only tint brush.</p>
-<h3 id="colour-and-lightness-are-separate">Colour and lightness are separate<a class="headerlink" href="#colour-and-lightness-are-separate" title="Permanent link">#</a></h3>
-<p>A tint is a colour, and colour has two parts: how light it is, and how much hue it
-carries (its <strong>chroma</strong>). Brightness alone only makes the same colour lighter or
+<h3 id="color-and-lightness-are-separate">Color and lightness are separate<a class="headerlink" href="#color-and-lightness-are-separate" title="Permanent link">#</a></h3>
+<p>A tint is a color, and color has two parts: how light it is, and how much hue it
+carries (its <strong>chroma</strong>). Brightness alone only makes the same color lighter or
 darker.</p>
 <p>That matters when you derive a tint from imagery. On one map, a pasture tint made by
-subtracting the image&rsquo;s <strong>average</strong> came out a neutral grey, (153, 155, 146), because
+subtracting the image&rsquo;s <strong>average</strong> came out a neutral gray, (153, 155, 146), because
 removing the average removed the hue along with the lightness. Subtracting each
-pixel&rsquo;s own lightness instead, keeping the direction of its colour, and re-centring
+pixel&rsquo;s own lightness instead, keeping the direction of its color, and re-centering
 on 128 gave (121, 170, 92), which reads as grass.</p>
-<p>So when a tint looks washed out or grey, check that the hue survived, not just the
+<p>So when a tint looks washed out or gray, check that the hue survived, not just the
 brightness.</p>
-<h2 id="road-overlays-carry-their-own-colour">Road overlays carry their own colour<a class="headerlink" href="#road-overlays-carry-their-own-colour" title="Permanent link">#</a></h2>
+<h2 id="road-overlays-carry-their-own-color">Road overlays carry their own color<a class="headerlink" href="#road-overlays-carry-their-own-color" title="Permanent link">#</a></h2>
 <p>A road is an <strong>Overlay</strong> object laid along a curve, not a change to the terrain&rsquo;s
 layers. Its look comes from its own texture, so repainting the ground under a road
 does not change the road. <span class="prov prov-doc">documented</span></p>
-<p><strong>Seen on a real map:</strong> the ground here went black during a colour pass, and every road
-overlay kept its own grey or dirt colour.</p>
-<p><img alt="Terrain rendered black in the editor while the asphalt and dirt road overlays keep their colours" src="../assets/dressing/road-overlays-keep-colour-on-black-ground.jpg" /></p>
+<p><strong>Seen on a real map:</strong> the ground here went black during a color pass, and every road
+overlay kept its own gray or dirt color.</p>
+<p><img alt="Terrain rendered black in the editor while the asphalt and dirt road overlays keep their colors" src="../assets/dressing/road-overlays-keep-colour-on-black-ground.jpg" /></p>
 <p>Saber notes that Expeditions uses ordinary road overlays much less than SnowRunner,
 and has its own: <code>animal_tracks</code>, <code>cracked_mud</code> and <code>log_road</code>.</p>
 <div class="admonition warning">
@@ -528,15 +528,15 @@ than guessed at:</p>
 <li><a href="#terrain-texture-layers">Terrain texture layers</a><ul>
 <li><a href="#two-levels-of-painting">Two levels of painting</a></li>
 <li><a href="#settings">Settings</a></li>
-<li><a href="#what-a-ground-layer-carries-besides-colour">What a ground layer carries besides colour</a></li>
+<li><a href="#what-a-ground-layer-carries-besides-color">What a ground layer carries besides color</a></li>
 <li><a href="#your-own-ground-textures">Your own ground textures</a></li>
 </ul>
 </li>
 <li><a href="#tint">Tint</a><ul>
-<li><a href="#colour-and-lightness-are-separate">Colour and lightness are separate</a></li>
+<li><a href="#color-and-lightness-are-separate">Color and lightness are separate</a></li>
 </ul>
 </li>
-<li><a href="#road-overlays-carry-their-own-colour">Road overlays carry their own colour</a></li>
+<li><a href="#road-overlays-carry-their-own-color">Road overlays carry their own color</a></li>
 <li><a href="#what-is-not-written-yet">What is not written yet</a></li>
 </ul>
 </div>

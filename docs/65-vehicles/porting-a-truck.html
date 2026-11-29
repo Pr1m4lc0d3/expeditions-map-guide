@@ -98,7 +98,7 @@
           <a href="../30-dressing/fence-lines.html">Breakable fences and guardrails from a line</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
-          <a href="../30-dressing/colour.html">Colour and textures</a>
+          <a href="../30-dressing/colour.html">Color and textures</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
           <a href="../30-dressing/sound.html">Music and sound</a>
@@ -184,7 +184,7 @@
           <a href="../65-vehicles/porting-a-truck.html" aria-current="page">Porting a SnowRunner truck</a>
         </li>
         <li>
-          <a href="../65-vehicles/addons-and-wheels.html">Accessories and tyres</a>
+          <a href="../65-vehicles/addons-and-wheels.html">Accessories and tires</a>
         </li>
         <li>
           <a href="../65-vehicles/store-and-garage-images.html">Store and garage artwork</a>
@@ -196,7 +196,7 @@
           <a href="../65-vehicles/rock-lights.html">Rock lights on any truck</a>
         </li>
         <li>
-          <a href="../65-vehicles/license-plates.html">Custom licence plates</a>
+          <a href="../65-vehicles/license-plates.html">Custom license plates</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
           <a href="../65-vehicles/sticker-spots.html">Sticker spots on mod trucks</a>
@@ -389,7 +389,7 @@ useful. You do not need to decode anything — you re-encode instead.</p>
 <h2 id="first-check-whether-you-need-to-re-encode-at-all">First check whether you need to re-encode at all<a class="headerlink" href="#first-check-whether-you-need-to-re-encode-at-all" title="Permanent link">#</a></h2>
 <p>Not every mod you download is SnowRunner-encoded. Some are already Expeditions
 mods, and some have been converted before you got them — and re-encoding one of
-those from generated flat colours would <strong>destroy the artist&rsquo;s livery</strong> to fix a
+those from generated flat colors would <strong>destroy the artist&rsquo;s livery</strong> to fix a
 problem it does not have.</p>
 <p><span class="prov prov-unver">measured</span>
 You can tell without launching anything, because <strong>the two encoders differ by a
@@ -442,7 +442,7 @@ game&rsquo;s own converter.</strong></p>
 python port_vehicle.py port &lt;mod.zip&gt; --id &lt;modid&gt; --name &quot;My Truck&quot;
 </code></pre></div>
 
-<p>Run <code>analyze</code> first. It tells you how many materials it has a colour for, which
+<p>Run <code>analyze</code> first. It tells you how many materials it has a color for, which
 ones it does not, and which materials the mod&rsquo;s author declared but never
 actually put in the mesh.</p>
 <p><code>port</code> then does the rest and installs to <code>.modio\mods\&lt;id&gt;\</code>. See
@@ -478,7 +478,7 @@ inflating every member afterwards.</p>
 <p>The engine&rsquo;s <code>.tga</code> files store pixel row 0 as the <strong>bottom</strong> row — the
 descriptor&rsquo;s origin bit is clear. Write them top-down and every texture is
 vertically flipped.</p>
-<p>That is <strong>invisible</strong> on a flat colour and on a tiled camo pattern, and it
+<p>That is <strong>invisible</strong> on a flat color and on a tiled camo pattern, and it
 <strong>completely scrambles a real UV atlas</strong>: the wrong region of the image
 lands on every panel. So a generated-skin vehicle looks perfect and hides
 the bug until you port one with genuine artwork.</p>
@@ -500,8 +500,8 @@ fails.</p>
 <h2 id="what-you-will-and-will-not-get">What you will and will not get<a class="headerlink" href="#what-you-will-and-will-not-get" title="Permanent link">#</a></h2>
 <p>Re-encoding fixes the <em>encoding</em>. It does not recover the original artist&rsquo;s work,
 because that art only exists inside the undecodable <code>.pct</code> files.</p>
-<p>If you generate flat colours from material names, you get a clean, correctly
-coloured vehicle with working paint, glass and lights — not the author&rsquo;s livery,
+<p>If you generate flat colors from material names, you get a clean, correctly
+colored vehicle with working paint, glass and lights — not the author&rsquo;s livery,
 logos or panel wear. If you want the real appearance, ask the mod&rsquo;s author for
 their source <code>.tga</code> files and pass them with <code>--donor</code>.</p>
 <h2 id="the-store-and-garage-artwork-which-survives-a-successful-port">The store and garage artwork, which survives a successful port<a class="headerlink" href="#the-store-and-garage-artwork-which-survives-a-successful-port" title="Permanent link">#</a></h2>
@@ -538,7 +538,7 @@ are different sizes:</p>
 <tr>
 <td><code>uiIcon576x640Bw</code></td>
 <td>576x640</td>
-<td>greyscale variant</td>
+<td>grayscale variant</td>
 </tr>
 <tr>
 <td><code>UiIconLogo</code></td>
@@ -569,7 +569,7 @@ Giving a vehicle its own empties the fleet tab.</p>
 <code>python vehicle_ui.py --howto</code>.</p>
 </div>
 <h2 id="adding-skins-camo-chrome-a-livery">Adding skins: camo, chrome, a livery<a class="headerlink" href="#adding-skins-camo-chrome-a-livery" title="Permanent link">#</a></h2>
-<p>A colour preset does not only carry three colours. It names a <strong>MaterialOverride</strong>,
+<p>A color preset does not only carry three colors. It names a <strong>MaterialOverride</strong>,
 and an override can replace the albedo outright, which is how a truck offers a
 wrap rather than just a repaint.</p>
 <p>That, tint masks, chrome via the shading map, and turning a photographed
@@ -597,7 +597,7 @@ loaded it, and its silence then means nothing.</p>
 </div></article>
 
       <nav class="seq" aria-label="Previous and next page">
-<a class="seq-prev" href="../65-vehicles/porting-runbook.html"><span>Previous</span>Porting runbook, start to finish</a><a class="seq-next" href="../65-vehicles/addons-and-wheels.html"><span>Next</span>Accessories and tyres</a>      </nav>
+<a class="seq-prev" href="../65-vehicles/porting-runbook.html"><span>Previous</span>Porting runbook, start to finish</a><a class="seq-next" href="../65-vehicles/addons-and-wheels.html"><span>Next</span>Accessories and tires</a>      </nav>
   </main>
 
   <aside class="onthispage" aria-label="On this page">

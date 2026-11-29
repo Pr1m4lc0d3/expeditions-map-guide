@@ -98,7 +98,7 @@
           <a href="../30-dressing/fence-lines.html">Breakable fences and guardrails from a line</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
-          <a href="../30-dressing/colour.html">Colour and textures</a>
+          <a href="../30-dressing/colour.html">Color and textures</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
           <a href="../30-dressing/sound.html">Music and sound</a>
@@ -184,7 +184,7 @@
           <a href="../65-vehicles/porting-a-truck.html">Porting a SnowRunner truck</a>
         </li>
         <li>
-          <a href="../65-vehicles/addons-and-wheels.html">Accessories and tyres</a>
+          <a href="../65-vehicles/addons-and-wheels.html">Accessories and tires</a>
         </li>
         <li>
           <a href="../65-vehicles/store-and-garage-images.html">Store and garage artwork</a>
@@ -196,7 +196,7 @@
           <a href="../65-vehicles/rock-lights.html">Rock lights on any truck</a>
         </li>
         <li>
-          <a href="../65-vehicles/license-plates.html">Custom licence plates</a>
+          <a href="../65-vehicles/license-plates.html">Custom license plates</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
           <a href="../65-vehicles/sticker-spots.html">Sticker spots on mod trucks</a>
@@ -361,7 +361,7 @@ sign. Saber says these are broken and will be removed. Do not use them.
 <span class="prov prov-doc">documented</span></p>
 </div>
 <p>Move and rotate with the arrows and circles drawn around the model. To scale, drag
-the yellow rhomb at the centre of its axes. The same values can be typed into
+the yellow rhomb at the center of its axes. The same values can be typed into
 <strong>Position</strong>, <strong>Rotation</strong> and <strong>Scale</strong> at the bottom of the Scene View panel.</p>
 <p><strong>Local transform</strong> mode lines the gizmo up with the model&rsquo;s own axes; turn it off
 and the axes follow the map&rsquo;s grid. <span class="prov prov-doc">documented</span></p>
@@ -399,14 +399,14 @@ would not highlight, and snapping that seemed broken, so it presented as a
 selection bug, not as a stray file. Keep backups outside the map&rsquo;s folders.</p>
 </div>
 <h2 id="the-three-physics-types">The three physics types<a class="headerlink" href="#the-three-physics-types" title="Permanent link">#</a></h2>
-<p>Every model is labelled with its collision type in the Select Asset window and in
+<p>Every model is labeled with its collision type in the Select Asset window and in
 its properties. <span class="prov prov-doc">documented</span></p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
 <th>Label</th>
 <th>Type</th>
-<th>Behaviour</th>
+<th>Behavior</th>
 </tr>
 </thead>
 <tbody>
@@ -433,7 +433,7 @@ or overlapping another model, can leap up the moment a truck touches it.</p>
 <p><strong>Freeze Physics</strong> makes a dynamic or destructible model behave as static. Trucks
 still collide with it but cannot move it, and it never disappears. Use it for any
 dynamic model you placed only for its looks, such as part of a composed scene.
-Frozen models are drawn with a black box instead of a grey one.</p>
+Frozen models are drawn with a black box instead of a gray one.</p>
 <p><strong>Collision Notification</strong> on the toolbar highlights bad placements: a <strong>violet</strong>
 box where a dynamic model or hand-placed plant cuts into terrain, snow or mud, and a
 <strong>red</strong> box where it cuts into another model. <span class="prov prov-doc">documented</span></p>
@@ -442,7 +442,7 @@ box where a dynamic model or hand-placed plant cuts into terrain, snow or mud, a
 should be the surface normal</strong>. Placed with a straight-up <code>Up</code>, a rock keeps its flat
 base level while the ground falls away beneath it, so its downhill edge lifts and its
 underside shows. Measured on one map before fixing it: at the median slope of 26
-degrees, 46% of rocks showed more than half a metre of underside. Tilt it to the
+degrees, 46% of rocks showed more than half a meter of underside. Tilt it to the
 ground and settle it in by about half the fall across its footprint.</p>
 <p>Living things are the opposite. A tree grows straight up on a hillside, so give
 trees and plants a vertical <code>Up</code>.</p>
@@ -467,7 +467,7 @@ the cliff.</p>
 <li><strong>Scale means nothing without the mesh.</strong> A scale of 3 on one rock and on another
   can give wildly different sizes. Copying a set of scale values onto a different mix
   of rocks once turned a 6.84 m boulder into a 227 m lump stuck to a cliff. Know each
-  model&rsquo;s real size in metres before choosing a scale.</li>
+  model&rsquo;s real size in meters before choosing a scale.</li>
 <li><strong>Steep walls want faceted rock, not boulders.</strong> A hand-built reference wall used
   mostly one sandstone face piece, and placed no rounded rock or rock pile on ground
   steeper than 55 degrees.</li>
@@ -571,7 +571,7 @@ searching for the suffixed name finds nothing.</p>
   Turn the camera: a flaw that stays fixed on the model from every angle is geometry,
   not shading. Compare against the original file before trying texture fixes.</li>
 <li><strong>Imported models arrive at any scale.</strong> One downloaded plant measured 0.05 m tall,
-  another 8.16 m wide. Set the real height in metres when converting.</li>
+  another 8.16 m wide. Set the real height in meters when converting.</li>
 </ul>
 <p><strong>A custom model shows pure white in the editor until the editor has converted it
 itself.</strong> This cabin was white with every file in place. Click <strong>Rebuild terrain</strong> and it
@@ -651,7 +651,7 @@ map never got past the loading screen.</p>
 <p><img alt="Saber's sample oil pump standing textured on a test map in a running game" src="../assets/models/custom-model-in-game_sample.jpg" /></p>
 <p><strong>Seven custom log buildings on one map, in a running game.</strong> None of them carries
 <code>NeedPreload</code>. Every texture loaded, from the map&rsquo;s own pak.</p>
-<p><img alt="Custom two-storey cabin, woodshed and workshop in a running game" src="../assets/models/custom-models-in-game_cabins-1.jpg" /></p>
+<p><img alt="Custom two-story cabin, woodshed and workshop in a running game" src="../assets/models/custom-models-in-game_cabins-1.jpg" /></p>
 <p><img alt="Three weathered custom cabins in a running game" src="../assets/models/custom-models-in-game_cabins-2.jpg" /></p>
 <p><img alt="Custom cabins seen from the workshop in a running game" src="../assets/models/custom-models-in-game_cabins-3.jpg" /></p>
 <div class="admonition warning">
@@ -666,7 +666,7 @@ map never got past the loading screen.</p>
 </ul>
 </div>
 <div class="admonition warning">
-<p class="admonition-title">Licences travel with the model</p>
+<p class="admonition-title">Licenses travel with the model</p>
 <p>Use only CC0 or CC BY models. CC BY requires the credit to go wherever the model
 goes, so a map that ships one needs its credits shipped too. Avoid CC BY-SA,
 which would attach its terms to everything around it, and NonCommercial.</p>

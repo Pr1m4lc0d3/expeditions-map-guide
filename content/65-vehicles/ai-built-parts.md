@@ -17,7 +17,7 @@ There are two ways to make a part, and choosing the wrong one is the most expens
 
 | The part is | Make it | Because |
 |---|---|---|
-| tube and plate: a rack, a cage, a bumper frame, sliders, tube fenders | **in code**, from measured centre lines | tube must be round, straight, welded and exactly where the body is. A generator gives you a lumpy approximation of all three |
+| tube and plate: a rack, a cage, a bumper frame, sliders, tube fenders | **in code**, from measured center lines | tube must be round, straight, welded and exactly where the body is. A generator gives you a lumpy approximation of all three |
 | a manufactured object: a case, a fuel can, a tent, a winch, an axle housing, recovery boards | **with a 3D generator**, from a real photo | the shape is the whole point, and nobody wants to model a can's ribs by hand |
 
 [Tube parts in code](tube-parts.html) covers the first. This page covers the second, then fitting
@@ -41,7 +41,7 @@ Generators build from one or a few images, and they build **everything** in the 
 background, the reflection on the paint, the strap hanging off the side, the logo.
 
 - Cut the object out of the photo with a hand-checked mask. Look at the cut-out at full size, not as
-  a thumbnail. A coloured fringe round the edge becomes a coloured rim on the model. One batch of
+  a thumbnail. A colored fringe round the edge becomes a colored rim on the model. One batch of
   eight concepts went to the generator with fringes left in; seven of the eight models were unusable.
 - **Paint out every logo and maker's lettering.** A generated model reproduces them, and a published
   mod must not carry someone else's brand.
@@ -67,28 +67,28 @@ For **Tripo**, the settings that mattered:
 
 ## 4. Clean the model, do not rebuild it
 
-The generated model is the asset. Fix its faults; do not replace it with something you modelled
+The generated model is the asset. Fix its faults; do not replace it with something you modeled
 because it was easier to control. A "cleaned" truck body rebuilt from boxes measured off the
 generated one lost everything that made it look right.
 
 - Prove a fault before fixing it: mark it in red on a render and look.
 - Common faults: photo background baked into the model, invented backing plates, mask leftovers,
   a hoop generated as a half shell.
-- Where a fault is fused into a real part, rebuild **that part only**, on a centre line measured from
+- Where a fault is fused into a real part, rebuild **that part only**, on a center line measured from
   the generated mesh.
-- Cut exactly. Split the mesh on the cut line first, then delete. Deleting faces by their centre
+- Cut exactly. Split the mesh on the cut line first, then delete. Deleting faces by their center
   point and filling the hole leaves stepped, spiky edges.
 - Weld UV seams before cutting holes in a generated mesh.
 
 ## 5. Fit it to the truck
 
 - Scale with **one uniform scale** to a measured feature (the real product's length, a wheelbase,
-  the hub centres). A part stretched to fit looks wrong even when every number says it fits.
+  the hub centers). A part stretched to fit looks wrong even when every number says it fits.
 - Use the part you were given. If someone hands you a model, fit that model. Replacing it with your
   own build because the first fit was awkward throws away their work.
-- Rest it on what it sits on. A can on a rack is levelled by its own top and dropped onto the bars,
-  not levelled by its base: one generated can had a base plate skewed 2.4 degrees, so every
-  base-levelled copy leaned.
+- Rest it on what it sits on. A can on a rack is leveled by its own top and dropped onto the bars,
+  not leveled by its base: one generated can had a base plate skewed 2.4 degrees, so every
+  base-leveled copy leaned.
 - Render it on the truck, **with back-face culling on**, from the angle the player sees, on both sides.
 - **Fit the gear to the design, not the design to the gear.** When a real bumper's can holders
   were sized for real cans, the fix for a stock can that was too big was a new can, not a new bumper.
@@ -96,7 +96,7 @@ generated one lost everything that made it look right.
   truck, five rebuilds of a "missing" door jamb were wasted: the original model had the whole jamb,
   and our own cutting script was removing it. Render the untouched original against a magenta
   background (holes show as magenta) and compare it with your patched version first.
-- **Measure from orthographic views, not perspective screenshots.** A colour-coded side render with
+- **Measure from orthographic views, not perspective screenshots.** A color-coded side render with
   the see-through pixels counted found a gap that a dozen perspective looks had argued about. In a
   player's screenshot, work out which side the camera is on before reading left and right.
 
@@ -107,15 +107,15 @@ happened to it on the way. Render the raw generated file and your converted file
 installing anything. On one set of generated wheel rims that comparison was the whole diagnosis.
 
 - **Keep its own shading normals.** Merging vertices, recomputing normals or re-smoothing a
-  generated mesh melted a rim's bolts into lumps and crumpled its centre cap. Move the model with
+  generated mesh melted a rim's bolts into lumps and crumpled its center cap. Move the model with
   object transforms, keep the generator's UVs, normals and normal map, and do not reduce it if it
   fits the budget.
 - **Check which side the game draws.** The same rims showed a plain disc in game for a day: the game
   was drawing their back. Render the converted file from the side the game shows and compare it with
   a screenshot before blaming the textures.
-- **Paint per texel, and give solid black its own material.** Recolouring a generated texture by
-  rough regions bleeds colour across edges. Rasterise every triangle into a map of which face each
-  texel belongs to, colour by face, and put large flat black areas on a second material with a small
+- **Paint per texel, and give solid black its own material.** Recoloring a generated texture by
+  rough regions bleeds color across edges. Rasterise every triangle into a map of which face each
+  texel belongs to, color by face, and put large flat black areas on a second material with a small
   solid-black texture: at a distance the game blends texture levels, and a black ring sharing a
   texture with an olive face came out smeared olive.
 - **Paint out invented lettering.** A generator will print convincing nonsense text on a tent cover

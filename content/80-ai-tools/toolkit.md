@@ -113,7 +113,7 @@ placement. The script converts, keeps the output, and inspects the artifact the
 engine actually reads.
 
 !!! warning "Scale is meaningless without the mesh"
-    Read the bounding box out of the mesh and specify sizes in metres. Copying a
+    Read the bounding box out of the mesh and specify sizes in meters. Copying a
     scale distribution across a different mix of brands once turned a 6.84 m
     boulder into a 227 m potato stuck to a cliff.
 
@@ -172,7 +172,7 @@ writes source `.tga` maps, encodes them with the game's own converter, rebuilds
 | flag | effect |
 |---|---|
 | `--donor <dir>` | reuse real `.tga` files where the names match. Defaults to the game's own sample mod, so genuine template textures are preferred over invented ones |
-| `--palette <json>` | `{"material": [r,g,b]}` colour overrides |
+| `--palette <json>` | `{"material": [r,g,b]}` color overrides |
 | `--no-install` | build only, do not touch your mod folder |
 | `--work <dir>` | scratch directory |
 | `--skip-self-test` | skip the encoder verification. Do not |

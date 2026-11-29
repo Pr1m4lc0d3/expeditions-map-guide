@@ -8,7 +8,7 @@ summary: What to read when something is wrong and there is no error to go on. Th
 # Diagnosing a vehicle
 
 Almost nothing in this part of the game reports an error, so debugging is
-reading artefacts rather than reading messages. Three of them matter, and the
+reading artifacts rather than reading messages. Three of them matter, and the
 first rule is about keeping them alive.
 
 !!! danger "The evidence is destroyed at every launch"
@@ -19,9 +19,9 @@ first rule is about keeping them alive.
     This costs people the same evening twice: once to the bug, once to losing
     the evidence of it.
 
-## The three artefacts
+## The three artifacts
 
-| artefact | what it gives you |
+| artifact | what it gives you |
 |---|---|
 | `base\ssl_crash_dump\ssl_dump_*.json` | `callstack[0]` names the exact script function, class and arguments |
 | `base\logs\LegacyLog.txt` | often 0 bytes while running; written on exit |
@@ -74,7 +74,7 @@ the stock game produces too.
 
 ## Discipline that saves time
 
-**Verify the artefact you are actually running.** Hash the installed pak against
+**Verify the artifact you are actually running.** Hash the installed pak against
 your build before reasoning about it. A conclusion drawn from a stale file is
 worse than no conclusion, and building a pak to `out.pak.new` and then
 installing the old one is an easy mistake to make twice.

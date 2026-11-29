@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Skins and paint &middot; Expeditions Map Making</title>
-<meta name="description" content="A colour preset does not only carry three colours — it names a material override, which can replace the albedo outright. That is how you get a wrap, chrome or camouflage instead of a repaint."><link rel="preconnect" href="https://fonts.googleapis.com">
+<meta name="description" content="A color preset does not only carry three colors — it names a material override, which can replace the albedo outright. That is how you get a wrap, chrome or camouflage instead of a repaint."><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/guide.css">
@@ -98,7 +98,7 @@
           <a href="../30-dressing/fence-lines.html">Breakable fences and guardrails from a line</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
-          <a href="../30-dressing/colour.html">Colour and textures</a>
+          <a href="../30-dressing/colour.html">Color and textures</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
           <a href="../30-dressing/sound.html">Music and sound</a>
@@ -184,7 +184,7 @@
           <a href="../65-vehicles/porting-a-truck.html">Porting a SnowRunner truck</a>
         </li>
         <li>
-          <a href="../65-vehicles/addons-and-wheels.html">Accessories and tyres</a>
+          <a href="../65-vehicles/addons-and-wheels.html">Accessories and tires</a>
         </li>
         <li>
           <a href="../65-vehicles/store-and-garage-images.html">Store and garage artwork</a>
@@ -196,7 +196,7 @@
           <a href="../65-vehicles/rock-lights.html">Rock lights on any truck</a>
         </li>
         <li>
-          <a href="../65-vehicles/license-plates.html">Custom licence plates</a>
+          <a href="../65-vehicles/license-plates.html">Custom license plates</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
           <a href="../65-vehicles/sticker-spots.html">Sticker spots on mod trucks</a>
@@ -334,10 +334,10 @@
       <div class="page-head">
         <p class="eyebrow">Vehicles</p>
         <h1>Skins and paint</h1>
-<p class="lede">A colour preset does not only carry three colours — it names a material override, which can replace the albedo outright. That is how you get a wrap, chrome or camouflage instead of a repaint.</p>      </div>
+<p class="lede">A color preset does not only carry three colors — it names a material override, which can replace the albedo outright. That is how you get a wrap, chrome or camouflage instead of a repaint.</p>      </div>
       <article class="prose"><h1 id="skins-and-paint">Skins and paint<a class="headerlink" href="#skins-and-paint" title="Permanent link">#</a></h1>
 <p>A <code>CustomizationPreset</code> is the button the player presses in the garage. It looks
-like it carries three tint colours, and it does, but it also names a
+like it carries three tint colors, and it does, but it also names a
 <strong><code>MaterialOverride</code></strong> — and an override can replace the albedo outright. That is
 the difference between offering a repaint and offering a livery.</p>
 <div class="hl"><pre><span></span><code><span class="nt">&lt;MaterialOverride</span><span class="w"> </span><span class="na">AlbedoMap=</span><span class="s">&quot;trucks/carroceria_jungle__d.tga&quot;</span>
@@ -352,10 +352,10 @@ the difference between offering a repaint and offering a livery.</p>
 <h3 id="give-a-pattern-a-tint-mask-with-r0">Give a pattern a tint mask with R=0<a class="headerlink" href="#give-a-pattern-a-tint-mask-with-r0" title="Permanent link">#</a></h3>
 <p>The red channel of the <code>TintMap</code> defines the overall paint zone, so an area with
 no red <strong>never tints</strong>. A camouflage or livery then shows exactly as painted
-instead of being recoloured by whatever the preset&rsquo;s tint happens to be.</p>
-<p>The same mechanism pins a part to a fixed colour. A hard top that should always
-be black gets a black albedo and an R=0 mask, and the garage colour picker then
-cannot touch it while still recolouring the body around it.</p>
+instead of being recolored by whatever the preset&rsquo;s tint happens to be.</p>
+<p>The same mechanism pins a part to a fixed color. A hard top that should always
+be black gets a black albedo and an R=0 mask, and the garage color picker then
+cannot touch it while still recoloring the body around it.</p>
 <h3 id="mirror-the-override-onto-every-mesh-that-has-the-others">Mirror the override onto every mesh that has the others<a class="headerlink" href="#mirror-the-override-onto-every-mesh-that-has-the-others" title="Permanent link">#</a></h3>
 <p>Addons, bumpers and racks carry their own <code>MaterialOverride</code> entries. Add a new
 skin only to the body and the body goes camouflage while the bumpers stay
@@ -367,11 +367,11 @@ and add the new skin for the same ones.</p>
 <p>A gap in the numbering produces buttons that exist and do nothing. If you
 are adding presets, rebuild the whole list rather than appending.</p>
 </div>
-<h2 id="tint-colours-and-what-the-player-actually-sees">Tint colours and what the player actually sees<a class="headerlink" href="#tint-colours-and-what-the-player-actually-sees" title="Permanent link">#</a></h2>
+<h2 id="tint-colors-and-what-the-player-actually-sees">Tint colors and what the player actually sees<a class="headerlink" href="#tint-colors-and-what-the-player-actually-sees" title="Permanent link">#</a></h2>
 <p><span class="prov prov-unver">measured</span>
 <code>TintMap</code> has no separate green or blue paint zones on most truck bodies — only
 the red channel is a real zone. A preset that sets <code>TintColor1</code>, <code>2</code> and <code>3</code> to
-three different colours therefore advertises a two- or three-tone that will not
+three different colors therefore advertises a two- or three-tone that will not
 happen.</p>
 <p>If the vehicle has no multi-zone mask, set all three the same so the garage
 swatch shows exactly what you get.</p>
@@ -381,26 +381,26 @@ high metalness, very low roughness. Because the preset still tints it, <strong>o
 chrome skin gives you gold, blue and black chrome from three presets</strong> rather
 than needing three textures.</p>
 <div class="admonition note">
-<p class="admonition-title">Gloss lives in the shading map, not the colour</p>
+<p class="admonition-title">Gloss lives in the shading map, not the color</p>
 <p><code>ShadingMap</code> is R metalness, G roughness, B ambient occlusion. A flat
-roughness around 160 reads matte and makes every colour look cheap;
-automotive paint wants roughly 40–60. If your colours look flat and plasticky,
+roughness around 160 reads matte and makes every color look cheap;
+automotive paint wants roughly 40–60. If your colors look flat and plasticky,
 that is the first thing to check — not the albedo.</p>
 </div>
 <h2 id="camouflage-from-a-real-pattern">Camouflage from a real pattern<a class="headerlink" href="#camouflage-from-a-real-pattern" title="Permanent link">#</a></h2>
 <p>A generated pattern is fine. A real one looks better, and Wikimedia Commons
 carries clean swatches.</p>
 <div class="admonition note">
-<p class="admonition-title">Licensing is in your favour, but check each file</p>
+<p class="admonition-title">Licensing is in your favor, but check each file</p>
 <p>Images of U.S. military patterns are public domain as works of the U.S.
 Government — no attribution, no share-alike, safe to redistribute inside a
 mod. The same search also returns CC BY-SA uploads whose terms are awkward
-for one. Check the licence on each file rather than the search.</p>
+for one. Check the license on each file rather than the search.</p>
 </div>
 <p>A photographed swatch is not a texture. Three things need fixing, and
 <code>camo_from_source.py</code> does all three:</p>
 <p><strong>The lighting gradient.</strong> Any photographed fabric is brighter on one side.
-Divide by a heavily blurred copy of itself and re-centre on the mean, or the
+Divide by a heavily blurred copy of itself and re-center on the mean, or the
 pattern reads as dirty across one flank of the vehicle.</p>
 <p><strong>The edges do not meet.</strong> Offset the image by half in both axes and blend the
 cross seam that exposes. Mirror-tiling is also seamless but produces obvious
@@ -409,7 +409,7 @@ symmetry, which camouflage shows badly.</p>
 wrapped onto a body panel. Tile it two or three times across the texture.</p>
 <div class="admonition warning">
 <p class="admonition-title">A hue shift keeps the original lightness</p>
-<p>Recolouring a desert pattern to woodland by rotating hue gives a pale mint
+<p>Recoloring a desert pattern to woodland by rotating hue gives a pale mint
 green, because desert tan is light and a hue rotation preserves that. Pull
 the value down to about 0.6 and raise saturation as well.</p>
 </div>
@@ -419,7 +419,7 @@ rule that governs every texture in this game:</p>
 <div class="admonition danger">
 <p class="admonition-title">TGA rows go bottom-up</p>
 <p>Write them top-down and every texture is vertically flipped — <strong>invisible</strong>
-on a flat colour and on a tiled camouflage pattern, and catastrophic on a
+on a flat color and on a tiled camouflage pattern, and catastrophic on a
 real UV atlas.</p>
 <p>A generated-skin vehicle therefore looks perfect while carrying the bug,
 and hands it to you later on the first truck with genuine artwork. See
@@ -439,7 +439,7 @@ and hands it to you later on the first truck with genuine artwork. See
 <li><a href="#mirror-the-override-onto-every-mesh-that-has-the-others">Mirror the override onto every mesh that has the others</a></li>
 </ul>
 </li>
-<li><a href="#tint-colours-and-what-the-player-actually-sees">Tint colours and what the player actually sees</a></li>
+<li><a href="#tint-colors-and-what-the-player-actually-sees">Tint colors and what the player actually sees</a></li>
 <li><a href="#chrome">Chrome</a></li>
 <li><a href="#camouflage-from-a-real-pattern">Camouflage from a real pattern</a></li>
 <li><a href="#before-you-generate-anything">Before you generate anything</a></li>

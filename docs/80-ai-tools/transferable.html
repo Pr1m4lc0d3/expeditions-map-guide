@@ -98,7 +98,7 @@
           <a href="../30-dressing/fence-lines.html">Breakable fences and guardrails from a line</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
-          <a href="../30-dressing/colour.html">Colour and textures</a>
+          <a href="../30-dressing/colour.html">Color and textures</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
           <a href="../30-dressing/sound.html">Music and sound</a>
@@ -184,7 +184,7 @@
           <a href="../65-vehicles/porting-a-truck.html">Porting a SnowRunner truck</a>
         </li>
         <li>
-          <a href="../65-vehicles/addons-and-wheels.html">Accessories and tyres</a>
+          <a href="../65-vehicles/addons-and-wheels.html">Accessories and tires</a>
         </li>
         <li>
           <a href="../65-vehicles/store-and-garage-images.html">Store and garage artwork</a>
@@ -196,7 +196,7 @@
           <a href="../65-vehicles/rock-lights.html">Rock lights on any truck</a>
         </li>
         <li>
-          <a href="../65-vehicles/license-plates.html">Custom licence plates</a>
+          <a href="../65-vehicles/license-plates.html">Custom license plates</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
           <a href="../65-vehicles/sticker-spots.html">Sticker spots on mod trucks</a>
@@ -398,7 +398,7 @@ means nothing.</p>
 <div class="hl"><pre><span></span><code><span class="n">MAX_HEIGHT</span> <span class="o">=</span> <span class="mf">256.0</span>
 </code></pre></div>
 
-<p>Heights are stored normalised from 0 to 1 and multiplied by the map&rsquo;s own
+<p>Heights are stored normalized from 0 to 1 and multiplied by the map&rsquo;s own
 maximum elevation. Across the twelve maps on disk that value is 512 on five of
 them, 256 on exactly one, and 244, 200, 184 or 64 on the rest. So the ground was
 being evaluated at half its true elevation on the large maps and at four times
@@ -418,7 +418,7 @@ the whole time. Nothing crashed. Nothing warned.</p>
 file.</strong> An agent will happily hard-code the first value it sees working, and that
 value will be correct on the map in front of it.</p>
 <h2 id="your-libraries-will-quietly-rewrite-your-data">Your libraries will quietly rewrite your data<a class="headerlink" href="#your-libraries-will-quietly-rewrite-your-data" title="Permanent link">#</a></h2>
-<p>Python&rsquo;s <code>zipfile</code> normalises backslashes to forward slashes <strong>when it reads an
+<p>Python&rsquo;s <code>zipfile</code> normalizes backslashes to forward slashes <strong>when it reads an
 archive</strong>. On an untouched shipped map file, 19 of 31 member names come back
 different from the bytes on disk. Rebuild that archive by copying the names
 through and the game stops finding those members, and the map disappears from
@@ -429,7 +429,7 @@ one prefix, all-forward under another, first-forward-then-backslash everywhere
 else. A rule derived from the raw bytes reproduced 49 of 49 names across four
 shipped files. Any attempt to tidy it would have broken the map.</p>
 <p><strong>When you are matching a closed format, read the bytes, and copy the working
-spelling instead of normalising it.</strong></p>
+spelling instead of normalizing it.</strong></p>
 <h2 id="repeat-until-clean-is-an-assumption-not-a-method">&ldquo;Repeat until clean&rdquo; is an assumption, not a method<a class="headerlink" href="#repeat-until-clean-is-an-assumption-not-a-method" title="Permanent link">#</a></h2>
 <p>A road grader was asked to iterate until the surface was smooth. Measured by
 count of remaining defects, per pass:</p>

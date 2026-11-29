@@ -129,7 +129,7 @@ A map's identity is a token stored in `user_name_of_map.txt`, and a copy still
 holds the **original's** name. Two maps then claim to be the same map, and the
 game loads whichever it finds first.
 
-The symptom is bewildering and worth memorising, because you will never guess the
+The symptom is bewildering and worth memorizing, because you will never guess the
 cause from it: *"this is an older version of the map I just packed."*
 
 If you clone a map, change the identity in every file that carries it, or do not

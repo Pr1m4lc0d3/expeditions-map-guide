@@ -1,28 +1,28 @@
 ---
-title: Colour and textures
+title: Color and textures
 part: Dressing the map
 order: 330
 status: draft
-summary: Terrain texture layers, tint maps, and getting the colour of a real place right.
+summary: Terrain texture layers, tint maps, and getting the color of a real place right.
 ---
 
-The colour of a map comes from three separate systems, and it helps to know which one
+The color of a map comes from three separate systems, and it helps to know which one
 you are looking at before trying to change it:
 
 | What you see | Where it comes from | Painted with |
 |---|---|---|
 | the ground's texture: sand, gravel, grass, rock | **PBR materials** and their layers | the PbrMaterials brush |
-| a colour cast over that texture | **tint** | the Colorization brush |
+| a color cast over that texture | **tint** | the Colorization brush |
 | roads and tracks | **overlays**, which carry their own texture | the Overlay tool |
 
-Water colour is a fourth, set per river. See
+Water color is a fourth, set per river. See
 [Rivers, lakes and waterfalls](../20-land/water.html).
 
 !!! note "How much of this is tested"
     Materials, layers, the Colorization brush and the overlay limit are from Saber's
-    guides. The tint file layout and the colour derivation come from work on a real
+    guides. The tint file layout and the color derivation come from work on a real
     map. Custom ground textures have been worked out from the shipped files but not
-    built as a finished workflow, and are labelled.
+    built as a finished workflow, and are labeled.
 
 ## Terrain texture layers
 
@@ -69,7 +69,7 @@ painting is predictable and boundaries do not jump. <span class="prov prov-doc">
 On snowy maps the third layer should always be `snow_layer`, and materials ending
 `_snowy` are made for winter.
 
-### What a ground layer carries besides colour
+### What a ground layer carries besides color
 
 Each layer texture is backed by a class under `classes\terrain_layers\`, and that
 class does more than look like gravel. The shipped `arizona_gravel` names the grass
@@ -91,45 +91,45 @@ Read from the shipped files, a custom layer needs a diffuse and a relief texture
 
 ## Tint
 
-The **Colorization** brush (under Geometry) paints a colour cast onto the terrain.
-Pick the colour with **Set**; the slider sets the strength. Right of centre paints,
-left of centre erases, dead centre does nothing. <span class="prov prov-doc">documented</span>
+The **Colorization** brush (under Geometry) paints a color cast onto the terrain.
+Pick the color with **Set**; the slider sets the strength. Right of center paints,
+left of center erases, dead center does nothing. <span class="prov prov-doc">documented</span>
 
 On disk, tint lives in each terrain tile as two images that work together:
 
 | File | Holds |
 |---|---|
 | `_tint.tga` | the **strength** of the tint. R and G carry the same value; B is unused |
-| `_base_tints.tga` | the **colour** applied at that strength, as RGB |
+| `_base_tints.tga` | the **color** applied at that strength, as RGB |
 
 That the Colorization brush writes these two files is
 <span class="prov prov-unver">unverified</span>, though it is the only tint brush.
 
-### Colour and lightness are separate
+### Color and lightness are separate
 
-A tint is a colour, and colour has two parts: how light it is, and how much hue it
-carries (its **chroma**). Brightness alone only makes the same colour lighter or
+A tint is a color, and color has two parts: how light it is, and how much hue it
+carries (its **chroma**). Brightness alone only makes the same color lighter or
 darker.
 
 That matters when you derive a tint from imagery. On one map, a pasture tint made by
-subtracting the image's **average** came out a neutral grey, (153, 155, 146), because
+subtracting the image's **average** came out a neutral gray, (153, 155, 146), because
 removing the average removed the hue along with the lightness. Subtracting each
-pixel's own lightness instead, keeping the direction of its colour, and re-centring
+pixel's own lightness instead, keeping the direction of its color, and re-centering
 on 128 gave (121, 170, 92), which reads as grass.
 
-So when a tint looks washed out or grey, check that the hue survived, not just the
+So when a tint looks washed out or gray, check that the hue survived, not just the
 brightness.
 
-## Road overlays carry their own colour
+## Road overlays carry their own color
 
 A road is an **Overlay** object laid along a curve, not a change to the terrain's
 layers. Its look comes from its own texture, so repainting the ground under a road
 does not change the road. <span class="prov prov-doc">documented</span>
 
-**Seen on a real map:** the ground here went black during a colour pass, and every road
-overlay kept its own grey or dirt colour.
+**Seen on a real map:** the ground here went black during a color pass, and every road
+overlay kept its own gray or dirt color.
 
-![Terrain rendered black in the editor while the asphalt and dirt road overlays keep their colours](../assets/dressing/road-overlays-keep-colour-on-black-ground.jpg)
+![Terrain rendered black in the editor while the asphalt and dirt road overlays keep their colors](../assets/dressing/road-overlays-keep-colour-on-black-ground.jpg)
 
 Saber notes that Expeditions uses ordinary road overlays much less than SnowRunner,
 and has its own: `animal_tracks`, `cracked_mud` and `log_road`.

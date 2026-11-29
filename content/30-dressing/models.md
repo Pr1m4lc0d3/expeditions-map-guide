@@ -33,7 +33,7 @@ place. <span class="prov prov-doc">documented</span>
     <span class="prov prov-doc">documented</span>
 
 Move and rotate with the arrows and circles drawn around the model. To scale, drag
-the yellow rhomb at the centre of its axes. The same values can be typed into
+the yellow rhomb at the center of its axes. The same values can be typed into
 **Position**, **Rotation** and **Scale** at the bottom of the Scene View panel.
 
 **Local transform** mode lines the gizmo up with the model's own axes; turn it off
@@ -76,10 +76,10 @@ those files:
 
 ## The three physics types
 
-Every model is labelled with its collision type in the Select Asset window and in
+Every model is labeled with its collision type in the Select Asset window and in
 its properties. <span class="prov prov-doc">documented</span>
 
-| Label | Type | Behaviour |
+| Label | Type | Behavior |
 |---|---|---|
 | `STATIC` | static | never moves, never breaks. Trucks collide with it |
 | `DYN` | dynamic | trucks can push it. Disappears a while after it has been hit and the truck has moved on |
@@ -92,7 +92,7 @@ or overlapping another model, can leap up the moment a truck touches it.
 **Freeze Physics** makes a dynamic or destructible model behave as static. Trucks
 still collide with it but cannot move it, and it never disappears. Use it for any
 dynamic model you placed only for its looks, such as part of a composed scene.
-Frozen models are drawn with a black box instead of a grey one.
+Frozen models are drawn with a black box instead of a gray one.
 
 **Collision Notification** on the toolbar highlights bad placements: a **violet**
 box where a dynamic model or hand-placed plant cuts into terrain, snow or mud, and a
@@ -104,7 +104,7 @@ A model's orientation is stored as an `Up` and a `Dir` vector. For a rock, **`Up
 should be the surface normal**. Placed with a straight-up `Up`, a rock keeps its flat
 base level while the ground falls away beneath it, so its downhill edge lifts and its
 underside shows. Measured on one map before fixing it: at the median slope of 26
-degrees, 46% of rocks showed more than half a metre of underside. Tilt it to the
+degrees, 46% of rocks showed more than half a meter of underside. Tilt it to the
 ground and settle it in by about half the fall across its footprint.
 
 Living things are the opposite. A tree grows straight up on a hillside, so give
@@ -135,7 +135,7 @@ Two more lessons from building rock walls:
 - **Scale means nothing without the mesh.** A scale of 3 on one rock and on another
   can give wildly different sizes. Copying a set of scale values onto a different mix
   of rocks once turned a 6.84 m boulder into a 227 m lump stuck to a cliff. Know each
-  model's real size in metres before choosing a scale.
+  model's real size in meters before choosing a scale.
 - **Steep walls want faceted rock, not boulders.** A hand-built reference wall used
   mostly one sandstone face piece, and placed no rounded rock or rock pile on ground
   steeper than 55 degrees.
@@ -233,7 +233,7 @@ The rules that cost the most to learn:
   Turn the camera: a flaw that stays fixed on the model from every angle is geometry,
   not shading. Compare against the original file before trying texture fixes.
 - **Imported models arrive at any scale.** One downloaded plant measured 0.05 m tall,
-  another 8.16 m wide. Set the real height in metres when converting.
+  another 8.16 m wide. Set the real height in meters when converting.
 
 **A custom model shows pure white in the editor until the editor has converted it
 itself.** This cabin was white with every file in place. Click **Rebuild terrain** and it
@@ -316,7 +316,7 @@ map never got past the loading screen.
 **Seven custom log buildings on one map, in a running game.** None of them carries
 `NeedPreload`. Every texture loaded, from the map's own pak.
 
-![Custom two-storey cabin, woodshed and workshop in a running game](../assets/models/custom-models-in-game_cabins-1.jpg)
+![Custom two-story cabin, woodshed and workshop in a running game](../assets/models/custom-models-in-game_cabins-1.jpg)
 
 ![Three weathered custom cabins in a running game](../assets/models/custom-models-in-game_cabins-2.jpg)
 
@@ -330,7 +330,7 @@ map never got past the loading screen.
     - **The landmark.** The fix leaves the landmark reference alone. Whether a custom
       model's landmark then shows on the navigation map has not been checked.
 
-!!! warning "Licences travel with the model"
+!!! warning "Licenses travel with the model"
     Use only CC0 or CC BY models. CC BY requires the credit to go wherever the model
     goes, so a map that ships one needs its credits shipped too. Avoid CC BY-SA,
     which would attach its terms to everything around it, and NonCommercial.

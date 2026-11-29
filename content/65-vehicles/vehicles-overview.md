@@ -16,7 +16,7 @@ chapter is worth stating once:
 
 !!! danger "Nothing in a vehicle port reports an error"
     Not a texture the game cannot decode, not a missing addon class, not a dead
-    tyre set, not an undeclared image field, not a flipped texture. The game
+    tire set, not an undeclared image field, not a flipped texture. The game
     logs almost nothing and falls back to nothing. **The truck spawns, drives
     and looks nearly right while being wrong.**
 
@@ -30,11 +30,11 @@ chapter is worth stating once:
 |---|---|
 | doing a port, right now | **[Porting runbook, start to finish](porting-runbook.html)** |
 | wondering why your truck is **solid black** | [Porting a SnowRunner truck](porting-a-truck.html) |
-| missing bumpers, a spare wheel, or tyre options | [Accessories and tyres](addons-and-wheels.html) |
+| missing bumpers, a spare wheel, or tire options | [Accessories and tires](addons-and-wheels.html) |
 | fixing store and garage pictures | [Store and garage artwork](store-and-garage-images.html) |
 | adding paint schemes, chrome or camouflage | [Skins and paint](skins-and-paint.html) |
 | giving a truck an add-on it never had, such as rock lights | [Rock lights on any truck](rock-lights.html) |
-| putting your own licence plate on a truck | [Custom licence plates](license-plates.html) |
+| putting your own license plate on a truck | [Custom license plates](license-plates.html) |
 | giving a truck from a mod its own sticker spots | [Sticker spots on mod trucks](sticker-spots.html) |
 | fixing the see-through engine that floats out of the nose | [Placing the engine ghost](engine-ghost.html) |
 | making a small RC-car drone that deploys, drives and doesn't dig trenches | [Small RC drones](rc-drones.html) |
@@ -56,7 +56,7 @@ other game's converter. One cause, one fix, and it accounts for the single most
 dramatic symptom — a completely black vehicle.
 
 **The mod depends on something only the donor game has.** Addon classes for its
-bumpers, wheel classes for its tyres. The mod is not broken; it is simply
+bumpers, wheel classes for its tires. The mod is not broken; it is simply
 incomplete outside the game it was built in. You either bring the dependency
 across or substitute a local equivalent.
 
@@ -72,7 +72,7 @@ if you want it without the rest of this guide.
 
 ## What this part does not cover
 
-**Making a vehicle from scratch.** Modelling, rigging and exporting a new truck
+**Making a vehicle from scratch.** Modeling, rigging and exporting a new truck
 is a different discipline, and this chapter assumes you are bringing across
 something that already exists.
 

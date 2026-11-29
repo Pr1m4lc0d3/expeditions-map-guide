@@ -28,8 +28,8 @@ one, the task exists but can never be started.
 There is no limit on how many of any kind a map can have.
 
 !!! warning "Names must be unique across all three"
-    A task and a contract with the same name cause undefined behaviour. Not an
-    error message. Undefined behaviour. This is easy to do by accident when you
+    A task and a contract with the same name cause undefined behavior. Not an
+    error message. Undefined behavior. This is easy to do by accident when you
     duplicate something, and hard to spot afterwards.
 
 ## The one required objective

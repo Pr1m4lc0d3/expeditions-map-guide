@@ -98,7 +98,7 @@
           <a href="../30-dressing/fence-lines.html">Breakable fences and guardrails from a line</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
-          <a href="../30-dressing/colour.html">Colour and textures</a>
+          <a href="../30-dressing/colour.html">Color and textures</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
           <a href="../30-dressing/sound.html">Music and sound</a>
@@ -184,7 +184,7 @@
           <a href="../65-vehicles/porting-a-truck.html">Porting a SnowRunner truck</a>
         </li>
         <li>
-          <a href="../65-vehicles/addons-and-wheels.html">Accessories and tyres</a>
+          <a href="../65-vehicles/addons-and-wheels.html">Accessories and tires</a>
         </li>
         <li>
           <a href="../65-vehicles/store-and-garage-images.html">Store and garage artwork</a>
@@ -196,7 +196,7 @@
           <a href="../65-vehicles/rock-lights.html">Rock lights on any truck</a>
         </li>
         <li>
-          <a href="../65-vehicles/license-plates.html">Custom licence plates</a>
+          <a href="../65-vehicles/license-plates.html">Custom license plates</a>
 <span class="pill pill-draft">draft</span>        </li>
         <li>
           <a href="../65-vehicles/sticker-spots.html">Sticker spots on mod trucks</a>
@@ -419,25 +419,25 @@ adding a type; it lists the name with <code>\Media</code> after it.</p>
 
 <p>The paths in <code>Texture</code> and <code>TextureRelief</code> are relative to <code>Media\textures</code>; the one in
 <code>HeightmapOffset</code> is a file in <code>Media\prebuild\common</code>. <code>DefaultWidth</code> is the width in
-metres the road is drawn at. The rest were copied from the game&rsquo;s own road classes:
+meters the road is drawn at. The rest were copied from the game&rsquo;s own road classes:
 <code>IsAsphalt</code>, <code>GenerateDust</code> and <code>IsExtrudable</code> (a road that can sink into mud) set what
-the surface is like, <code>LandmarkColor</code> is its colour on the navigation map, and <code>Layer</code>
+the surface is like, <code>LandmarkColor</code> is its color on the navigation map, and <code>Layer</code>
 decides which road draws on top where two cross. What each value does in detail has not
 been measured. <span class="prov prov-unver">unverified</span></p>
 <p>To paint with <strong>one of the game&rsquo;s own road textures</strong>, point <code>Texture</code> at it, for example
 <code>overlays/dirt_road_pbr__d_a.tga</code>, and ship only your relief and shape. The game supplies
-the colour.</p>
+the color.</p>
 <h3 id="the-textures">The textures<a class="headerlink" href="#the-textures" title="Permanent link">#</a></h3>
 <p>Measured on the game&rsquo;s own roads: <span class="prov prov-unver">measured</span></p>
 <ul>
-<li><strong>Colour</strong> (<code>__d_a</code>) and <strong>relief</strong> (<code>_relief__d_a</code>): <code>2048 x 1024</code> TGA. The long side
+<li><strong>Color</strong> (<code>__d_a</code>) and <strong>relief</strong> (<code>_relief__d_a</code>): <code>2048 x 1024</code> TGA. The long side
   (columns) runs <strong>along</strong> the road and repeats; the short side (rows) runs <strong>across</strong> it,
   from one edge to the other.</li>
 <li>The <strong>alpha of the relief</strong> is the coverage: <code>255</code> draws the road, <code>0</code> shows the map&rsquo;s
   own ground. Fade it at the edges, or leave a grass strip down the middle of a two-track.</li>
 <li><strong>Ground shape</strong> (<code>__s</code>, optional): <code>256 x 128</code>, 24-bit TGA, rows across the road again.
-  Grey <code>128</code> leaves the ground alone; each grey level up or down moves it about <code>1.5 cm</code>,
-  in a straight line (grey <code>12</code> dug <code>1.65 m</code>, grey <code>192</code> raised <code>0.96 m</code>, on a map with
+  Gray <code>128</code> leaves the ground alone; each gray level up or down moves it about <code>1.5 cm</code>,
+  in a straight line (gray <code>12</code> dug <code>1.65 m</code>, gray <code>192</code> raised <code>0.96 m</code>, on a map with
   MaxHeight <code>64</code>). A crown is lighter in the middle; ruts are two darker bands. It is
   applied on top of Flatten only when the overlay&rsquo;s <strong>Apply Offset</strong> is on.</li>
 </ul>
@@ -446,7 +446,7 @@ stop responding for a minute while it does; leave it.</p>
 <h2 id="a-geometric-overlay">A geometric overlay<a class="headerlink" href="#a-geometric-overlay" title="Permanent link">#</a></h2>
 <h3 id="the-mesh">The mesh<a class="headerlink" href="#the-mesh" title="Permanent link">#</a></h3>
 <p>Model <strong>one section</strong>, such as one fence bay, running along Blender&rsquo;s <strong>+Y</strong> from its start,
-centred on <code>x = 0</code>. The editor repeats it along your line and bends it to the ground. Saber&rsquo;s
+centered on <code>x = 0</code>. The editor repeats it along your line and bends it to the ground. Saber&rsquo;s
 guidance asks for a section symmetrical about X. <span class="prov prov-doc">documented</span>
 Let nothing pass the section&rsquo;s two ends: a post that sits wholly past an end shows up twice
 at every join, so put half a post at each end and the two halves meet.
@@ -477,7 +477,7 @@ the same way. <span class="prov prov-unver">measured</span></p>
 and how to swap a line for sections that do.</p>
 <h2 id="a-picture-in-the-editors-library">A picture in the editor&rsquo;s library<a class="headerlink" href="#a-picture-in-the-editors-library" title="Permanent link">#</a></h2>
 <p>Without a picture, the editor draws its own: a painted road shows its texture, and a
-geometric overlay shows an empty grey square. You can give it a picture, but the editor
+geometric overlay shows an empty gray square. You can give it a picture, but the editor
 needs a fix first.</p>
 <h3 id="why-your-picture-never-shows">Why your picture never shows<a class="headerlink" href="#why-your-picture-never-shows" title="Permanent link">#</a></h3>
 <p>The library looks for <code>Media\icons\&lt;kind&gt;_&lt;name&gt;.dds</code>. For a custom piece the name it uses
@@ -501,20 +501,20 @@ page installs it as an app. A placed model&rsquo;s picture works the same way, u
 <code>models_&lt;name&gt;.dds</code>.</p>
 <h3 id="the-picture-file">The picture file<a class="headerlink" href="#the-picture-file" title="Permanent link">#</a></h3>
 <p><code>128 x 128</code>, uncompressed 32-bit <code>A8R8G8B8</code> DDS, with a see-through background, the same
-as the game&rsquo;s own pictures. <strong>The library ignores the alpha and shows the colour under it.</strong>
-The game&rsquo;s pictures are light grey <code>(200, 200, 200)</code> where they are see-through; a picture
+as the game&rsquo;s own pictures. <strong>The library ignores the alpha and shows the color under it.</strong>
+The game&rsquo;s pictures are light gray <code>(200, 200, 200)</code> where they are see-through; a picture
 with black there shows as a black square. <span class="prov prov-unver">measured</span></p>
-<p><code>make_icon.py</code> (same folder) writes one from any image, over the right grey:</p>
+<p><code>make_icon.py</code> (same folder) writes one from any image, over the right gray:</p>
 <div class="hl"><pre><span></span><code>python make_icon.py overlays my_gravel_road my_gravel_road__d_a.tga --square
 python make_icon.py overlays my_fence_line my_fence_render.png
 </code></pre></div>
 
-<p>For a road, <code>--square</code> takes the middle of its own colour texture, as the game&rsquo;s roads do.
+<p>For a road, <code>--square</code> takes the middle of its own color texture, as the game&rsquo;s roads do.
 For a fence, render one section at three-quarter view on a transparent background.</p>
 <p>The editor reads library pictures <strong>the first time a list is opened</strong> in a session. To see a
 new picture, restart the editor.</p>
 <h2 id="after-every-pack-terrain">After every Pack terrain<a class="headerlink" href="#after-every-pack-terrain" title="Permanent link">#</a></h2>
-<p>A packed map draws a custom road as bare, levelled ground with no surface, for the same
+<p>A packed map draws a custom road as bare, leveled ground with no surface, for the same
 reason a custom model drops a packed map to the main menu: the game registers it under one
 name and looks it up under another. Run the after-pack fix after <strong>every</strong> pack, as
 described in <a href="../30-dressing/making-models.html#after-every-pack-terrain">Making your own models</a>.</p>

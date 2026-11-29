@@ -2,13 +2,13 @@
 title: Skins and paint
 part: Vehicles
 order: 665
-summary: A colour preset does not only carry three colours — it names a material override, which can replace the albedo outright. That is how you get a wrap, chrome or camouflage instead of a repaint.
+summary: A color preset does not only carry three colors — it names a material override, which can replace the albedo outright. That is how you get a wrap, chrome or camouflage instead of a repaint.
 ---
 
 # Skins and paint
 
 A `CustomizationPreset` is the button the player presses in the garage. It looks
-like it carries three tint colours, and it does, but it also names a
+like it carries three tint colors, and it does, but it also names a
 **`MaterialOverride`** — and an override can replace the albedo outright. That is
 the difference between offering a repaint and offering a livery.
 
@@ -28,11 +28,11 @@ the difference between offering a repaint and offering a livery.
 
 The red channel of the `TintMap` defines the overall paint zone, so an area with
 no red **never tints**. A camouflage or livery then shows exactly as painted
-instead of being recoloured by whatever the preset's tint happens to be.
+instead of being recolored by whatever the preset's tint happens to be.
 
-The same mechanism pins a part to a fixed colour. A hard top that should always
-be black gets a black albedo and an R=0 mask, and the garage colour picker then
-cannot touch it while still recolouring the body around it.
+The same mechanism pins a part to a fixed color. A hard top that should always
+be black gets a black albedo and an R=0 mask, and the garage color picker then
+cannot touch it while still recoloring the body around it.
 
 ### Mirror the override onto every mesh that has the others
 
@@ -47,12 +47,12 @@ and add the new skin for the same ones.
     A gap in the numbering produces buttons that exist and do nothing. If you
     are adding presets, rebuild the whole list rather than appending.
 
-## Tint colours and what the player actually sees
+## Tint colors and what the player actually sees
 
 <span class="prov prov-unver">measured</span>
 `TintMap` has no separate green or blue paint zones on most truck bodies — only
 the red channel is a real zone. A preset that sets `TintColor1`, `2` and `3` to
-three different colours therefore advertises a two- or three-tone that will not
+three different colors therefore advertises a two- or three-tone that will not
 happen.
 
 If the vehicle has no multi-zone mask, set all three the same so the garage
@@ -65,10 +65,10 @@ high metalness, very low roughness. Because the preset still tints it, **one
 chrome skin gives you gold, blue and black chrome from three presets** rather
 than needing three textures.
 
-!!! note "Gloss lives in the shading map, not the colour"
+!!! note "Gloss lives in the shading map, not the color"
     `ShadingMap` is R metalness, G roughness, B ambient occlusion. A flat
-    roughness around 160 reads matte and makes every colour look cheap;
-    automotive paint wants roughly 40–60. If your colours look flat and plasticky,
+    roughness around 160 reads matte and makes every color look cheap;
+    automotive paint wants roughly 40–60. If your colors look flat and plasticky,
     that is the first thing to check — not the albedo.
 
 ## Camouflage from a real pattern
@@ -76,17 +76,17 @@ than needing three textures.
 A generated pattern is fine. A real one looks better, and Wikimedia Commons
 carries clean swatches.
 
-!!! note "Licensing is in your favour, but check each file"
+!!! note "Licensing is in your favor, but check each file"
     Images of U.S. military patterns are public domain as works of the U.S.
     Government — no attribution, no share-alike, safe to redistribute inside a
     mod. The same search also returns CC BY-SA uploads whose terms are awkward
-    for one. Check the licence on each file rather than the search.
+    for one. Check the license on each file rather than the search.
 
 A photographed swatch is not a texture. Three things need fixing, and
 `camo_from_source.py` does all three:
 
 **The lighting gradient.** Any photographed fabric is brighter on one side.
-Divide by a heavily blurred copy of itself and re-centre on the mean, or the
+Divide by a heavily blurred copy of itself and re-center on the mean, or the
 pattern reads as dirty across one flank of the vehicle.
 
 **The edges do not meet.** Offset the image by half in both axes and blend the
@@ -97,7 +97,7 @@ symmetry, which camouflage shows badly.
 wrapped onto a body panel. Tile it two or three times across the texture.
 
 !!! warning "A hue shift keeps the original lightness"
-    Recolouring a desert pattern to woodland by rotating hue gives a pale mint
+    Recoloring a desert pattern to woodland by rotating hue gives a pale mint
     green, because desert tan is light and a hue rotation preserves that. Pull
     the value down to about 0.6 and raise saturation as well.
 
@@ -108,7 +108,7 @@ rule that governs every texture in this game:
 
 !!! danger "TGA rows go bottom-up"
     Write them top-down and every texture is vertically flipped — **invisible**
-    on a flat colour and on a tiled camouflage pattern, and catastrophic on a
+    on a flat color and on a tiled camouflage pattern, and catastrophic on a
     real UV atlas.
 
     A generated-skin vehicle therefore looks perfect while carrying the bug,

@@ -17,7 +17,7 @@ Items do one of two jobs:
 - **Usable items** run a piece of built-in game logic when the player presses
   *Use*: place an anchor, lift the truck with a jack screw. You can only reuse
   logic the game already has, but you can retune its numbers.
-- **Everything else** has no behaviour of its own. It exists to be found, carried,
+- **Everything else** has no behavior of its own. It exists to be found, carried,
   delivered, crafted, recycled or sold, and objectives give it meaning.
 
 Fuel, repair parts and spare wheels are **not** inventory items and cannot be made
@@ -294,7 +294,7 @@ them in the fields without folder or extension, show their own icons in game.
     item named its four icons and shipped no textures, and showed an empty
     slot. Save icons as RGBA, not palettised.
 
-`iconDesc` cannot be customised. <span class="prov prov-doc">documented</span>
+`iconDesc` cannot be customized. <span class="prov prov-doc">documented</span>
 
 ## Crafting and recycling at the Workshop
 

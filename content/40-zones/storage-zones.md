@@ -20,9 +20,9 @@ stashes and the Base module are all the same property,
 
 !!! note "What on this page has been tested"
     Taking random air drop loot from a zone with a correct Id works in game, and so
-    does the consumables slot behaviour described below. Custom (non-random) loot,
+    does the consumables slot behavior described below. Custom (non-random) loot,
     `additionalLoot`, the specialist perk switches and what survives between
-    expeditions have **not** been tested by this guide, and are labelled.
+    expeditions have **not** been tested by this guide, and are labeled.
 
 ## The settings
 
@@ -144,7 +144,7 @@ this guide.
     The item-id fields on the `takeInventory` and `objectConstruction` objectives are
     marked by Saber as not yet added, so those objectives match items by `type` only.
     If an objective must tell two of your items apart, give them different types.
-    Whether a storage slot's `itemName` is honoured is a separate question, and is
+    Whether a storage slot's `itemName` is honored is a separate question, and is
     untested here.
 
 ## What survives between expeditions

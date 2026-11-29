@@ -161,7 +161,7 @@ ground above zero. Rescaling cancels out.
 precision on the map. Below about 64 m the step is `3 cm` or less.
 
 !!! tip "Measure grade over a sensible distance"
-    A `0.2 m` step is a 40% grade over half a metre. Measure grade over about
+    A `0.2 m` step is a 40% grade over half a meter. Measure grade over about
     `15 m` of road, or you will chase slopes that no truck can feel.
     <span class="prov prov-unver">measured</span>
 
@@ -220,7 +220,7 @@ python push_heights.py level_<name> --protect-circle <x,z,radius> --apply
   over the whole; another says a full-size file loaded. This has not been
   settled by a clean test.
 - Whether Max height above `512` is accepted.
-- Whether neighbouring tiles share an edge pixel. Two measurements disagree.
+- Whether neighboring tiles share an edge pixel. Two measurements disagree.
 
 ## Before you build
 

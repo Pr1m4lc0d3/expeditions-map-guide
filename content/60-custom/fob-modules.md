@@ -53,16 +53,16 @@ the choice decides what happens when a player sells the module.
 | | Model source | Effort | Disappears from the map when sold |
 |---|---|---|---|
 | **1. Vanilla, as is** | point the four model fields at the game's own models | none | **yes**, like any vanilla module |
-| **2. Vanilla, recoloured** | the vanilla shape in another colour, shipped in your mod | one command | **no** |
+| **2. Vanilla, recolored** | the vanilla shape in another color, shipped in your mod | one command | **no** |
 | **3. Fully custom** | your own 3D model, for example made in Meshy | an afternoon, following the recipe below | **no** |
 
 !!! warning "Only option 1 vanishes when sold"
-    A module whose model comes from your mod, recoloured or fully custom, leaves
+    A module whose model comes from your mod, recolored or fully custom, leaves
     that model standing on the map after the player sells it. The sale itself
     completes normally: the record is removed, the slot is freed and can be
     built on again, and the refund is paid. Only the model stays.
 
-    This was tested with a recolour whose geometry is byte-identical to the
+    This was tested with a recolor whose geometry is byte-identical to the
     vanilla mesh, and the model still stayed, so it is not about how the model
     was built. Seven fixes were tried and none worked. Saber ended support for
     Expeditions in September 2026, so it will not be patched. Treat it as
@@ -87,7 +87,7 @@ short:
 **Start from a type that works, and copy the vanilla module you are imitating.**
 Open its page in Appendix A and take its settings as they are, then change one
 value at a time. A module that is cloned from the wrong vanilla module carries
-the wrong behaviour with it.
+the wrong behavior with it.
 
 !!! warning "A repair-station-like module must copy the repair station, not the gas station"
     A module cloned from the gas station keeps the fuel-pump icons and has no
@@ -96,7 +96,7 @@ the wrong behaviour with it.
     parts slot, a wheels slot, and the repair-station icons. The full table is on
     the [Repair station](../62-modules/repair-station.html#building-your-own) page.
 
-A few behaviours are fixed by the game and cannot be changed by a mod:
+A few behaviors are fixed by the game and cannot be changed by a mod:
 
 - **The service station's +20% armor** is a game-wide value compiled into the
   game. A custom service station can differ only in price, models and art. See
@@ -241,11 +241,11 @@ The storage family has no small twin. Each module page lists its four models.
 
 This is the only option whose model disappears when the module is sold.
 
-### Option 2: a vanilla model in another colour
+### Option 2: a vanilla model in another color
 
-`recolor_fob.py` rebuilds a vanilla module in another colour. The geometry is
-copied byte for byte; only the textures change. The colour shift is calibrated
-against Saber's own red recolour of a module texture, so the result reads as a
+`recolor_fob.py` rebuilds a vanilla module in another color. The geometry is
+copied byte for byte; only the textures change. The color shift is calibrated
+against Saber's own red recolor of a module texture, so the result reads as a
 different object, not as a photo filter.
 
 ```
@@ -255,7 +255,7 @@ python recolor_fob.py build <module> <colour> --out <dir> \
     --descriptor-from <a working .pak> --ui-name "My Module"
 ```
 
-The colours are `red orange green blue purple black white grey`. `build` does
+The colors are `red orange green blue purple black white grey`. `build` does
 the whole family, medium, small and both build animations, then runs the game's
 own texture converter and stops if a texture did not come out.
 
@@ -263,7 +263,7 @@ own texture converter and stops if a texture did not come out.
 python check_recolor.py --self-test
 ```
 
-The recolour is mod-delivered, so it stays on the map when sold.
+The recolor is mod-delivered, so it stays on the map when sold.
 
 ### Option 3: your own 3D model
 
@@ -332,7 +332,7 @@ What the install step does for you, and why it matters:
 
 !!! warning "The game reads .pct textures, never .tga"
     Ship only source TGAs and every surface renders **flat, detail-free red**.
-    It looks like a colour bug and is a missing file. `install_model_to_mod.py`
+    It looks like a color bug and is a missing file. `install_model_to_mod.py`
     runs the game's converter to publish the `.pct` files and stops if any is
     missing.
 

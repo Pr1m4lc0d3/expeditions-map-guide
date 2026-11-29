@@ -2,13 +2,13 @@
 title: Tube parts in code
 part: Vehicles
 order: 672
-summary: Roof racks, roll cages, bumpers and tube fenders written as code from measured centre lines, with an AI assistant doing the writing. What to ask before drawing anything, and the checks that catch gaps, inside-out tubes and floating ends before anyone sees them.
+summary: Roof racks, roll cages, bumpers and tube fenders written as code from measured center lines, with an AI assistant doing the writing. What to ask before drawing anything, and the checks that catch gaps, inside-out tubes and floating ends before anyone sees them.
 status: draft
 ---
 
 # Tube parts in code
 
-A roof rack is a few dozen tubes. Each one is a centre line, a radius, and two ends that land on
+A roof rack is a few dozen tubes. Each one is a center line, a radius, and two ends that land on
 something. Written as code (a list of points, bent with true arcs, swept into a tube), the rack
 comes out exact, symmetric and adjustable: move one number and the whole rack follows. An AI
 assistant can write that code well. It can also produce, very confidently, a rack whose legs stop
@@ -22,13 +22,13 @@ these, in one message, before any geometry:
 
 1. **Reference**: a photo, an install drawing, or a sketch on the truck.
 2. **What each end lands on**: a bumper top, the frame, a hinge, another tube.
-3. **Body cut**: none unless asked. A fender flare sits on the panel; the panel is cut only for tyre room.
-4. **What it must clear**: tyres at full steer, the hardtop, the tailgate, other add-ons.
+3. **Body cut**: none unless asked. A fender flare sits on the panel; the panel is cut only for tire room.
+4. **What it must clear**: tires at full steer, the hardtop, the tailgate, other add-ons.
 5. **Dimensions, angles and body lines** it should follow.
 6. **Finish**: paint, bare, chrome caps.
 7. **Game fit**: which slot, what it carries, what it requires.
 
-Read sketches from a **gridded side view** (an orthographic render with a metre grid) and say the
+Read sketches from a **gridded side view** (an orthographic render with a meter grid) and say the
 points back before building: "the lower rail runs from x -0.95 to the rear leg at 1.57 m, dropping
 6 cm". A sketch read by eye from a perspective screenshot gets the slope and the end points wrong.
 
@@ -38,12 +38,12 @@ nobody had asked for.
 
 ## The geometry rules
 
-- **Centre to centre.** A tube that meets another tube ends on the other's centre line, not on its
+- **Center to center.** A tube that meets another tube ends on the other's center line, not on its
   surface. Nothing is cut off in mid-air.
 - **Bends are true arcs** with a real bend radius, and the tube's rings are dense in the bend (one
   every few degrees) with a frame that does not twist. Otherwise elbows come out faceted.
 - **A tube ending on a flat surface is pushed past it** far enough that its whole square-cut rim is
-  buried (radius x tan(lean), plus a few millimetres). A leaning leg stopped exactly at the plate
+  buried (radius x tan(lean), plus a few millimeters). A leaning leg stopped exactly at the plate
   leaves a wedge of daylight under its high side.
 - **Weld beads follow the real joint.** A bead is a small tube laid along the line where one tube's
   surface meets the other's. A plain ring square to the tube floats off one side whenever two tubes
@@ -80,8 +80,8 @@ believing one, run it on two cases where you already know the answer:
 - the part against **a copy moved 3 mm**: the answer must be 3.0 mm.
 
 On this project a point-to-surface measurer read 3.8 mm for a part against itself. It only checked
-the few triangles whose centres were nearest each point; a large flat face (a sheet, a foot plate)
-has its centre far from points on its own edge, and dozens of tiny weld-bead faces crowded out the
+the few triangles whose centers were nearest each point; a large flat face (a sheet, a foot plate)
+has its center far from points on its own edge, and dozens of tiny weld-bead faces crowded out the
 right one. The fix was to split every face down to edges of 2 cm or less and check more candidates
 (128). The proof it worked was the two controls reading 0.00 and 3.00 mm, not the code looking
 right. A number from an untested measurer that "passes" proves nothing.
@@ -89,12 +89,12 @@ right. A number from an untested measurer that "passes" proves nothing.
 ## Installing over a mod that other tools have patched
 
 A truck mod is often changed after its own build: another tool adds custom wheels to its pak, a
-licence-plate tool adds plate parts, a paint tool swaps textures. Rebuild the truck and install the
+license-plate tool adds plate parts, a paint tool swaps textures. Rebuild the truck and install the
 result, and every one of those additions is gone, because the build never made them. A save that has
 one of those parts fitted then names a part that no longer exists.
 
 This happened here: a rebuilt pak was missing 59 files (a set of custom rims and their spares,
-several licence plates). It was caught only because the installer compared the old paks with the
+several license plates). It was caught only because the installer compared the old paks with the
 new ones. The install routine that came out of it:
 
 1. **Back up the installed paks** before writing anything.
@@ -111,7 +111,7 @@ comparison then shows nothing lost and nothing added, they are safe to run after
 ## Where to find working code
 
 The truck-building code these rules came from is not public yet. Until it is, ask an assistant for
-the methods by name: arc fillets between straight runs, a rotation-minimising frame for the sweep,
+the methods by name: arc fillets between straight runs, a rotation-minimizing frame for the sweep,
 buried tube ends, beads traced on the intersection, faces flipped outward by signed volume.
 
 ## What has been checked

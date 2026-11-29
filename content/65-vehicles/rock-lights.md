@@ -2,7 +2,7 @@
 title: Rock lights on any truck
 part: Vehicles
 order: 667
-summary: How a truck gets an add-on it was never built with, shown with rock lights, and the tool that adds a five-colour rock-light kit to your own truck or, on your own PC, to any truck.
+summary: How a truck gets an add-on it was never built with, shown with rock lights, and the tool that adds a five-color rock-light kit to your own truck or, on your own PC, to any truck.
 ---
 
 # Rock lights on any truck
@@ -102,7 +102,7 @@ fixed numbers:
    moves a little lower or further in until there is. The light moves with the pod.
 
 Placing pods from proportions alone is not enough. On tall trucks the frame sits well above
-the wheel centres, and pods placed that way floated beside the rails with brackets reaching
+the wheel centers, and pods placed that way floated beside the rails with brackets reaching
 into nothing.
 
 ## Adding rock lights with the tool
@@ -149,14 +149,14 @@ id, so a slot and a kit in two different mods never meet.
 ## Sharing what you made
 
 Changing a truck on your own PC is yours to do, whoever made it. **Uploading** someone else's
-truck with your rock lights on it is not, unless its author says you may or its licence
+truck with your rock lights on it is not, unless its author says you may or its license
 allows it. If the truck is yours, ship the kit with it like any other add-on.
 
 ## What has been checked
 
 - The kits, the brightness, the placement method and the pods have been checked in game on the
   trucks that came with the game.
-- The tool reproduces that placement on every one of those trucks to the millimetre.
+- The tool reproduces that placement on every one of those trucks to the millimeter.
 - On truck mods, the tool's output has been checked file by file: the five kits, the slot, the
   pods and the texture, and a removal that gives back the original paks byte for byte.
 - On a truck mod in game: a tube-frame buggy from mod.io got its kits from the tool, the pods

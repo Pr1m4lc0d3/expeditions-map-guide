@@ -38,7 +38,7 @@ page is the practical route through them.
 Before you spend anything:
 
 - **Your pictures leave your computer** when you use Meshy, Tripo or an online image
-  generator. Their terms decide who owns the result, not the tools' licence. Read
+  generator. Their terms decide who owns the result, not the tools' license. Read
   them before you sell or publish what you make.
 - **Credits go the moment a command runs.** A bad result is billed like a good one.
 - **A service can change.** If Meshy or Tripo changes its site, API or prices, that step can stop
@@ -67,7 +67,7 @@ first, and make the concept picture from them. A concept drawn from someone's id
 how a structure works comes out as something no one would build; one made from a real
 photograph keeps the real engineering. Several photographs from different sides are
 better than one: a single view hid that one ore bin was as big as its headframe. Use
-photographs only as a reference unless their licence lets you publish them.
+photographs only as a reference unless their license lets you publish them.
 
 **Make the picture for the generator, not for people.**
 
@@ -143,7 +143,7 @@ python import_model.py shed.glb --name my_shed --height 4
 
 | Option | Use it when |
 |---|---|
-| `--height 4` or `--length 12` | Always. Imported models arrive at any scale; give the real size in metres |
+| `--height 4` or `--length 12` | Always. Imported models arrive at any scale; give the real size in meters |
 | `--two-sided` | You can see through walls from inside. Generated models are often single-sided |
 | `--keep-origin` | Kit pieces that line up by their origins. Leave it off and the model is set on the ground |
 | `--collider box` | The automatic collision shape fails or is too lumpy |

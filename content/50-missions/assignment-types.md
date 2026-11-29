@@ -67,10 +67,10 @@ an **Id** in the editor, and the same string goes in the assignment.
 
 ### scoutingInfo
 
-Explore an area. You define it with a hidden zone at the centre, a radius, and the
+Explore an area. You define it with a hidden zone at the center, a radius, and the
 percentage of the area that must be uncovered. A `winCondition` of `0.75` means 75%.
 
-The centre can be offset from the zone if you want the search area somewhere the
+The center can be offset from the zone if you want the search area somewhere the
 zone object is not.
 
 !!! danger "The one crash in the objective system"

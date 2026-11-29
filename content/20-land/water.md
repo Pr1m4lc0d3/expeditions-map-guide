@@ -40,9 +40,9 @@ direct children of `<River>`, with no `<Curve>` around them.
 |---|---|
 | **UseFlowMap** | `false`: water flows from point `0` towards the last point. `true`: you paint the direction with the Water brush |
 | **AvoidEffectOpacity** | `false` (default): shallow water runs slower and with smaller waves. `true`: shallow but wild, for mountain streams |
-| **Clean Type** | the water's colour where it is clean |
-| **Muddy Type** | the colour where you paint it muddy with the WaterMud brush |
-| **AboveReferences** | keeps this river's colours from being overridden by imported references |
+| **Clean Type** | the water's color where it is clean |
+| **Muddy Type** | the color where you paint it muddy with the WaterMud brush |
+| **AboveReferences** | keeps this river's colors from being overridden by imported references |
 
 <span class="prov prov-doc">documented</span>
 
@@ -51,7 +51,7 @@ To reverse a river's flow, right-click it in the Scene View and choose
 file, UseFlowMap appears as `NeedFlowMapLoading`.
 <span class="prov prov-unver">measured</span>
 
-The colour types are classes in the game files, such as `emerald`,
+The color types are classes in the game files, such as `emerald`,
 `emerald_deep`, `green`, `brown`, `clay-orange`, `clay-red`, `blue`,
 `blue_shallow`, `turquoise`, `dark` and `black`. They differ in how far down you
 can see: `emerald` shows about `1.9 m` deep, `green` about `0.3 m`.
@@ -61,7 +61,7 @@ can see: `emerald` shows about `1.9 m` deep, `green` about `0.3 m`.
     Two rivers inside one `24 m` terrain block must have the same settings. You
     cannot merge a river that uses a flow map with one that does not, and merged
     rivers need the same Clean and Muddy types. Otherwise one takes the other's
-    colours and a hard colour edge appears at the block border.
+    colors and a hard color edge appears at the block border.
     <span class="prov prov-doc">documented</span>
 
 ## The mistake that looks wrong immediately
@@ -137,7 +137,7 @@ channel. Otherwise use a clearly descriptive name such as
 its stream has the same official name.
 
 The label is for people. The object ID is for the files. Keep both, and keep a
-small index linking labels, IDs, source files and upstream/downstream neighbours.
+small index linking labels, IDs, source files and upstream/downstream neighbors.
 
 !!! warning "A name in a spreadsheet is not a name in the editor"
     Confirm that the editor displays your label and lets you select its nodes.
@@ -204,7 +204,7 @@ water surface past the edge of the map, for a coast or a lakeshore.
 3. Keep the river's edge more than `64 m` from the map edge, or the player sees
    the "No entry" signs.
 4. Hide the corners, where the surface looks odd, behind rocks or terrain, or
-   enable the neighbouring edge too.
+   enable the neighboring edge too.
 
 ## When the channel goes under a road
 
@@ -275,8 +275,8 @@ water you have already added. <span class="prov prov-doc">documented</span>
 | **Speed** | blue channel of `_water.tga` | Value `1` is the fastest |
 | **Flow** | `_water_flow.tga` | only used if UseFlowMap is true |
 
-The **WaterMud** brush blends a river between its Clean and Muddy colours. It is
-colour only; it does not make anything muddy to drive.
+The **WaterMud** brush blends a river between its Clean and Muddy colors. It is
+color only; it does not make anything muddy to drive.
 <span class="prov prov-doc">documented</span>
 
 !!! warning "Turn Autofade off for Flow"
@@ -353,7 +353,7 @@ junctions, naming and exporting a full network still need validation.
 !!! tip "Keep the change small enough to blame"
     Build one reach. Check it. Save a known-good version. Add the next reach.
     If a build fails, undo that last isolated change before collecting more
-    guesses. A crash at a step labelled plants does not, by itself, prove that
+    guesses. A crash at a step labeled plants does not, by itself, prove that
     the plants caused it.
 
 ## Not yet known

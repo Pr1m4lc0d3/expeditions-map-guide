@@ -1,14 +1,14 @@
 ---
-title: Custom licence plates
+title: Custom license plates
 part: Vehicles
 order: 668
-summary: How a truck can wear your own licence plate. The plate is an add-on that covers the plate the truck already carries, and one converted mesh can show any number of different plates.
+summary: How a truck can wear your own license plate. The plate is an add-on that covers the plate the truck already carries, and one converted mesh can show any number of different plates.
 status: draft
 ---
 
-# Custom licence plates
+# Custom license plates
 
-A truck in the game carries a licence plate only if its maker modelled one. This page explains
+A truck in the game carries a license plate only if its maker modeled one. This page explains
 how your own plate can replace it, and which trucks that works on. The **Doc's Rocks Plate
 Maker** (PC only, [on mod.io](https://mod.io/g/expeditions/m/docs-rocks-plate-maker)) does all of this from a small Windows program.
 
@@ -28,7 +28,7 @@ model a plate piece into their own body. Some have no plate at all.
 ## Why the plate is a cover
 
 An add-on cannot hide part of another mesh. So the custom plate is a thin plate mesh that sits a few
-millimetres in front of the stock plate and covers it. It has the same outline, faces the same way,
+millimeters in front of the stock plate and covers it. It has the same outline, faces the same way,
 and has its edges folded back so it reads as one solid plate from the side.
 
 That plate is an add-on like any other. It fits a **slot** on the truck and names the bumper it
@@ -81,7 +81,7 @@ on a mod truck, the slot and the plates go into that mod's own files. The slot c
   tilted back or turned at an angle, such as the Tuz 16's reinforced bumper, which has its plate on the
   driver's corner. So each plate is measured in its own plane, with its long edge setting the picture's
   direction. The Haukka NS420 has a full-size plate only on its standard bumper; its other two bumpers
-  show a 6.6 cm strip, too thin for a plate. The Shiba Overlander's light-coloured front part is a grille,
+  show a 6.6 cm strip, too thin for a plate. The Shiba Overlander's light-colored front part is a grille,
   not a plate.
 - **Truck mods:** the same method works inside a truck mod's own files, over the plate that truck
   already carries: a stock bumper it reuses, or a plate piece of its own. A truck mod with no plate gets
@@ -90,7 +90,7 @@ on a mod truck, the slot and the plates go into that mod's own files. The slot c
 ## Sharing what you made
 
 Changing a truck on your own PC is yours to do, whoever made it. **Uploading** someone else's truck
-with plates added is not, unless its author says you may or its licence allows it.
+with plates added is not, unless its author says you may or its license allows it.
 
 The state plate designs belong to the states that issue them. The Plate Maker fetches them from
 blanklicenseplates.com on your own PC and does not ship them.

@@ -92,7 +92,7 @@ Both within about 15%.
     elevation only for height. Detecting benches is a way to find candidates,
     not a way to route.
 
-Road centre lines as lines on a map are available from OpenStreetMap or the US
+Road center lines as lines on a map are available from OpenStreetMap or the US
 National Map. The toolkit's `fetch_trails.py` pulls tracks from OpenStreetMap and
 lays them as [overlays](roads.html), with Flatten on and ApplyOffset off. The
 line comes from the mapping, and the height comes from the terrain, because an
@@ -162,7 +162,7 @@ bluffs. The water surface varied by `0.092 m` across a `35 x 36 m` patch: a
 plane, not a channel. <span class="prov prov-unver">measured</span>
 
 For the water's *course*, the US **National Hydrography Dataset (NHD)** gives
-stream centre lines, flow direction, connections and lake outlines, which is what
+stream center lines, flow direction, connections and lake outlines, which is what
 a river object needs. It gives no depth.
 
 For the *bed*, sources exist but cover only some waters:
@@ -177,9 +177,9 @@ For the *bed*, sources exist but cover only some waters:
 None of these has been imported into a map in this guide yet. See [rivers, lakes
 and waterfalls](water.html) for building the water itself.
 
-## Matching the colour of a real place
+## Matching the color of a real place
 
-Satellite imagery providers disagree with each other, a lot, about colour. Over
+Satellite imagery providers disagree with each other, a lot, about color. Over
 one desert map, four sources gave: <span class="prov prov-unver">measured</span>
 
 | source | hue | reads as |
@@ -199,7 +199,7 @@ pipelines, and include photographs taken on the ground.
 
 Lightness and saturation were already right on that map; only the hue was off.
 The corrected textures were confirmed in the game files but have not yet been
-checked by eye in the editor. More on this in [colour and
+checked by eye in the editor. More on this in [color and
 textures](../30-dressing/colour.html).
 
 ## Not yet known
@@ -207,7 +207,7 @@ textures](../30-dressing/colour.html).
 - The global terrain route outside the United States has not been used for a map
   here.
 - No bed data has been imported for a lake or river yet.
-- Whether the colour correction above looks right in the editor and in game.
+- Whether the color correction above looks right in the editor and in game.
 - Whether a map with Max height above `512` works.
 
 Read Saber's pages on terrain first:

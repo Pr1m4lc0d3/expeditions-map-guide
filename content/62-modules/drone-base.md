@@ -166,7 +166,7 @@ and you can see it directly.
 
 !!! note "Composition"
     Vanilla rows are **left-anchored**, fill the row height, and clip
-    off the left edge. A centred picture with margins reads as too
+    off the left edge. A centered picture with margins reads as too
     small and floats. Match the framing, not just the pixel size.
 
 ## Building your own

@@ -30,9 +30,9 @@ Every brush has the same three controls. <span class="prov prov-doc">documented<
 
 | control | what it does |
 |---|---|
-| **Size** | the brush's size, in metres |
+| **Size** | the brush's size, in meters |
 | **Value** | how hard each pass pushes, and in which direction. Negative values are allowed: on the height brush, positive raises and negative digs |
-| **Falloff** | how soft the brush's edge is. `0` is a completely hard edge. `1` starts fading straight from the centre |
+| **Falloff** | how soft the brush's edge is. `0` is a completely hard edge. `1` starts fading straight from the center |
 
 Two more appear on many brushes:
 
@@ -52,7 +52,7 @@ Two more appear on many brushes:
 so it leaves a flat top with steep sides. That is what you want for a bench, a
 wall, a step or a road bed.
 
-**Falloff 1 is a soft brush.** The effect fades from the centre outwards, so each
+**Falloff 1 is a soft brush.** The effect fades from the center outwards, so each
 dab leaves a rounded dome. That makes bumps and mounds.
 
 !!! danger "A soft brush on a road makes a row of domes"
@@ -76,7 +76,7 @@ Select the Geometry node itself and the brush has three modes.
 | mode | what it does |
 |---|---|
 | **Height** | raises the ground, or lowers it with a negative Value |
-| **Flatten** | levels the area to the height **under the centre of the brush** when you click |
+| **Flatten** | levels the area to the height **under the center of the brush** when you click |
 | **Smooth** | evens out height differences. Saber recommends Falloff close to `0` |
 
 ### What Smooth actually does
@@ -99,7 +99,7 @@ Smooth sounds like a blur. It is not. One hand stroke of the Smooth brush along
 
 !!! note "Smooth cannot fix a hump"
     Because Smooth leaves anything longer than about `5 m` alone, it will not
-    touch a hump that is tens of metres long. That needs a deliberate cut. See
+    touch a hump that is tens of meters long. That needs a deliberate cut. See
     [roads](roads.html).
 
 Smooth also cannot take the ground below the smallest step the height format can
@@ -160,8 +160,8 @@ The sub-nodes under Geometry work the same way and paint other layers.
 
 - **Water** does not create water. It paints foam, speed and flow on water you
   have already added. See [rivers and lakes](water.html).
-- **WaterMud** only changes the colour of a river, blending its clean and muddy
-  colours. It does not make ground muddy.
+- **WaterMud** only changes the color of a river, blending its clean and muddy
+  colors. It does not make ground muddy.
 - **Mud** and **Wetness** are separate brushes. Saber says the wetter a surface,
   the more a vehicle gets stuck, even where no mud is painted.
 
