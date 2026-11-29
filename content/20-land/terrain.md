@@ -68,6 +68,13 @@ Every map is split into **16 pieces**, `0_0` to `3_3`, whatever its size.
     ignores them. Close the map, write, then reopen it.
     <span class="prov prov-unver">measured</span>
 
+!!! warning "New paint on old ground until you rebuild"
+    After a script writes new heights, the opened map still **draws the last built terrain**
+    (`height_map.dds` and the `data*.stg` files in the map's level folder). Paint is rebuilt
+    on open, so new paint lies on the old ground and looks like a mess. Press Rebuild Terrain
+    and save before judging the ground. The built files are only rewritten then.
+    <span class="prov prov-unver">measured</span>
+
 ### Tile resolutions
 
 Different layers are stored at different resolutions. Measured on a full-size

@@ -73,7 +73,7 @@
         </li>
         <li>
           <a href="../20-land/making-overlays.html">Making your own overlays</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../20-land/water.html">Rivers, lakes and waterfalls</a>
         </li>
@@ -165,7 +165,7 @@
         </li>
         <li>
           <a href="../60-custom/quest-item-pipeline.html">A quest item from start to finish</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../60-custom/fob-modules.html">Custom FOB modules</a>
         </li>
@@ -197,28 +197,37 @@
         </li>
         <li>
           <a href="../65-vehicles/license-plates.html">Custom license plates</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../65-vehicles/sticker-spots.html">Sticker spots on mod trucks</a>
         </li>
         <li>
           <a href="../65-vehicles/engine-ghost.html">Placing the engine ghost</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../65-vehicles/diagnosing.html">Diagnosing a vehicle</a>
         </li>
         <li>
           <a href="../65-vehicles/rc-drones.html">Small RC drones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../65-vehicles/ai-built-parts.html">Building parts with AI</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../65-vehicles/tube-parts.html">Tube parts in code</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../65-vehicles/addon-slots.html">Add-on slots, dependencies and gear</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
+        <li>
+          <a href="../65-vehicles/electric-trucks.html">Electric trucks</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/full-size-drones.html">Drone abilities, floating and submersible drones</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/suspension-and-balance.html">Suspension and balance</a>
+        </li>
       </ul>
     </section>
     <section>
@@ -423,8 +432,14 @@ guide was built from; they are not Saber&rsquo;s recommendations.</p>
 <h3 id="sit-it-slightly-above-the-ground">Sit it slightly above the ground<a class="headerlink" href="#sit-it-slightly-above-the-ground" title="Permanent link">#</a></h3>
 <p>Saber&rsquo;s guide says deploy zones should sit a little <strong>above</strong> the terrain, so
 arriving trucks do not collide with the ground. <span class="prov prov-doc">documented</span>
-Put them on reasonably flat ground too. The working maps use a locator 10 m by
-10 m with a <code>Height</code> of 2.</p>
+Put them on reasonably flat ground too. The working maps use a locator 33 ft by
+33 ft (10 m by 10 m) with a <code>Height</code> of 2.</p>
+<div class="admonition danger">
+<p class="admonition-title">Keep <code>Height</code> low</p>
+<p>Deploy zones on working maps have a <code>Height</code> of 2 to 4. A zone with a <code>Height</code> of 15
+destroyed the truck as it deployed. Copy zone settings from a map that works, never
+from a test map.</p>
+</div>
 <h3 id="medium-or-small-defaultdeploypoint-picks-the-model">Medium or small: <code>defaultDeployPoint</code> picks the model<a class="headerlink" href="#medium-or-small-defaultdeploypoint-picks-the-model" title="Permanent link">#</a></h3>
 <p>Every FOB module has two models: a medium one for a main base and a small one for an
 outpost, which usually has less room. A module built at a deploy zone with

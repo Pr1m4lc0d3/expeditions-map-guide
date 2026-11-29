@@ -161,6 +161,12 @@ and never a grid.
 does nothing for individually placed models. On one map, 269 placed objects sat in a
 road before the placement masks were fixed.
 
+**Write custom models as `<name>\Media`.** In a map's model XML, only the game's own models
+use the bare name. A custom one is `Brand="<name>\Media"`. A script that writes a bare custom
+name gets a red missing-model box for every placement, and the editor never even tries to convert
+the model: there is no rebuild log entry and nothing in `Media\prebuild`. After writing, count
+the custom `Brand`s and check that each one ends in `\Media`.
+
 ## Models that are not really there
 
 Expeditions ships the class files for a lot of SnowRunner content whose meshes are

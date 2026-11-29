@@ -3,7 +3,6 @@ title: Building parts with AI
 part: Vehicles
 order: 671
 summary: Bumpers, racks, roof-top tents, fuel cans, recovery boards, axles and winches made with an AI assistant, an image model and Tripo or Meshy. The order that works, and the mistakes that each cost a day or a few hundred credits.
-status: draft
 ---
 
 # Building parts with AI

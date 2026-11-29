@@ -3,7 +3,6 @@ title: Add-on slots, dependencies and gear
 part: Vehicles
 order: 673
 summary: How a new part reaches the garage. Slots on the truck, requirements on other parts, supply gear that adds fuel and spare parts, and the quiet failures between them, from a frame name ending in .001 to a socket offset the game ignores.
-status: draft
 ---
 
 # Add-on slots, dependencies and gear
@@ -86,6 +85,18 @@ the truck ([Placing the engine ghost](engine-ghost.html)).
 
 Gear that is used up (`IsConsumable="true"`) can hide its mesh as it empties, with `FuelHide`,
 `RepairsHide` and similar elements naming a frame and a threshold.
+
+An ability can also depend on the vehicle rather than the add-on. The metal detector, for one,
+refuses unless the vehicle's **own** fuel tank and battery are both above zero; fuel or charge on
+an add-on doesn't count. That matters on an electric vehicle or a drone
+([Drone abilities](full-size-drones.html#a-metal-detector-on-a-drone)).
+
+## MeshFrame draws one frame
+
+If an add-on's `PhysicsModel` names a `MeshFrame`, the game draws **only that frame** of the mesh.
+Anything on a child frame, such as a detector dish under a rotator, a hinged panel or a lamp, isn't
+drawn at all. The game's own detector add-ons name no `MeshFrame`. Leave it out of any add-on with
+moving or extra frames, so the whole mesh is drawn.
 
 ## When the truck itself changes
 

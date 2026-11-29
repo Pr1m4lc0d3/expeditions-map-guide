@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drone abilities, floating and submersible drones &middot; Expeditions Map Making</title>
+<meta name="description" content="How to give a drone of your own a metal detector or the truck radar, and how to make drones that float across water or drive along the bottom of it. All of it confirmed in game."><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/guide.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🗺️</text></svg>">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (t) document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark">EXP</span>
+    <span class="brand-name">Map Making<span class="brand-sub">for people who have never done it</span></span>
+  </a>
+  <div class="topbar-tools">
+    <div class="search">
+      <label class="vh" for="q">Search the guide</label>
+      <input id="q" type="search" placeholder="Search&hellip;" autocomplete="off" spellcheck="false">
+      <div id="results" role="listbox" hidden></div>
+    </div>
+    <button id="theme" type="button" aria-label="Switch between light and dark">
+      <span aria-hidden="true">◐</span>
+    </button>
+    <button id="menu" type="button" aria-expanded="false" aria-controls="sidebar">Contents</button>
+  </div>
+</header>
+
+<div class="shell">
+
+  <nav class="sidebar" id="sidebar" aria-label="Guide contents">
+    <section>
+      <h2>Start here</h2>
+      <ul>
+        <li>
+          <a href="../00-start/what-you-need.html">What you need</a>
+        </li>
+        <li>
+          <a href="../00-start/where-things-live.html">Where everything lives</a>
+        </li>
+        <li>
+          <a href="../00-start/map-that-loads.html">Make a map that loads</a>
+        </li>
+        <li>
+          <a href="../00-start/downloads.html">Downloads</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>The land</h2>
+      <ul>
+        <li>
+          <a href="../20-land/terrain.html">How terrain actually works</a>
+        </li>
+        <li>
+          <a href="../20-land/brushes.html">The brushes</a>
+        </li>
+        <li>
+          <a href="../20-land/roads.html">Roads are not carved terrain</a>
+        </li>
+        <li>
+          <a href="../20-land/making-overlays.html">Making your own overlays</a>
+        </li>
+        <li>
+          <a href="../20-land/water.html">Rivers, lakes and waterfalls</a>
+        </li>
+        <li>
+          <a href="../20-land/real-terrain.html">Using real-world terrain</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Dressing the map</h2>
+      <ul>
+        <li>
+          <a href="../30-dressing/models.html">Models, rocks and cliffs</a>
+        </li>
+        <li>
+          <a href="../30-dressing/making-models.html">Making and importing your own models</a>
+        </li>
+        <li>
+          <a href="../30-dressing/vegetation.html">Vegetation and distributions</a>
+        </li>
+        <li>
+          <a href="../30-dressing/fence-lines.html">Breakable fences and guardrails from a line</a>
+<span class="pill pill-draft">draft</span>        </li>
+        <li>
+          <a href="../30-dressing/colour.html">Color and textures</a>
+<span class="pill pill-draft">draft</span>        </li>
+        <li>
+          <a href="../30-dressing/sound.html">Music and sound</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Zones</h2>
+      <ul>
+        <li>
+          <a href="../40-zones/what-is-a-zone.html">What a zone is</a>
+        </li>
+        <li>
+          <a href="../40-zones/deploy-zones.html">Deploy zones and FOBs</a>
+        </li>
+        <li>
+          <a href="../40-zones/storage-zones.html">Loot, storage and airdrops</a>
+        </li>
+        <li>
+          <a href="../40-zones/construction-zones.html">Construction zones</a>
+<span class="pill pill-draft">draft</span>        </li>
+        <li>
+          <a href="../40-zones/discoverability.html">Hiding and revealing zones</a>
+<span class="pill pill-draft">draft</span>        </li>
+        <li>
+          <a href="../40-zones/gateways.html">Gateways between maps</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Missions</h2>
+      <ul>
+        <li>
+          <a href="../50-missions/objective-system-map.html">The objective system map</a>
+<span class="pill pill-draft">draft</span>        </li>
+        <li>
+          <a href="../50-missions/objectives-overview.html">Objectives in one page</a>
+        </li>
+        <li>
+          <a href="../50-missions/stages.html">Stages and substages</a>
+        </li>
+        <li>
+          <a href="../50-missions/assignment-types.html">The assignment types</a>
+        </li>
+        <li>
+          <a href="../50-missions/rewards.html">Rewards</a>
+        </li>
+        <li>
+          <a href="../50-missions/building-a-story.html">Building a story</a>
+        </li>
+        <li>
+          <a href="../50-missions/vehicle-unlocks.html">Unlocking trucks and parts</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Custom content</h2>
+      <ul>
+        <li>
+          <a href="../60-custom/specialists.html">Custom specialists</a>
+        </li>
+        <li>
+          <a href="../60-custom/items.html">Custom inventory items</a>
+        </li>
+        <li>
+          <a href="../60-custom/quest-item-pipeline.html">A quest item from start to finish</a>
+        </li>
+        <li>
+          <a href="../60-custom/fob-modules.html">Custom FOB modules</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Vehicles</h2>
+      <ul>
+        <li>
+          <a href="../65-vehicles/vehicles-overview.html">Vehicles, and what this part covers</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/porting-runbook.html">Porting runbook, start to finish</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/porting-a-truck.html">Porting a SnowRunner truck</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/addons-and-wheels.html">Accessories and tires</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/store-and-garage-images.html">Store and garage artwork</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/skins-and-paint.html">Skins and paint</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/rock-lights.html">Rock lights on any truck</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/license-plates.html">Custom license plates</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/sticker-spots.html">Sticker spots on mod trucks</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/engine-ghost.html">Placing the engine ghost</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/diagnosing.html">Diagnosing a vehicle</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/rc-drones.html">Small RC drones</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/ai-built-parts.html">Building parts with AI</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/tube-parts.html">Tube parts in code</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/addon-slots.html">Add-on slots, dependencies and gear</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/electric-trucks.html">Electric trucks</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/full-size-drones.html" aria-current="page">Drone abilities, floating and submersible drones</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/suspension-and-balance.html">Suspension and balance</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Shipping</h2>
+      <ul>
+        <li>
+          <a href="../70-shipping/packing.html">Packing your map</a>
+        </li>
+        <li>
+          <a href="../70-shipping/troubleshooting.html">Something is broken</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>AI tools</h2>
+      <ul>
+        <li>
+          <a href="../80-ai-tools/overview.html">Using AI with the editor</a>
+        </li>
+        <li>
+          <a href="../80-ai-tools/skills.html">The skills</a>
+        </li>
+        <li>
+          <a href="../80-ai-tools/toolkit.html">The toolkit</a>
+        </li>
+        <li>
+          <a href="../80-ai-tools/transferable.html">Lessons that transfer to other games</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Appendix A - base modules</h2>
+      <ul>
+        <li>
+          <a href="../60-custom/base-modules-reference.html">Module descriptor reference</a>
+        </li>
+        <li>
+          <a href="../62-modules/index.html">Every base module</a>
+        </li>
+        <li>
+          <a href="../62-modules/gas-station.html">Gas station</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/extra-storage.html">Warehouse</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/double-stock.html">Essentials storage</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/workshop.html">Workshop</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/repair-station.html">Repair station</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/service-station.html">Service station</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/generator.html">Generator</a>
+<span class="pill pill-v-broken">broken</span>        </li>
+        <li>
+          <a href="../62-modules/helicopter.html">Helipad</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/parking.html">Expanded parking</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/drone-base.html">Cargo drone</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/com-center.html">Intelligence center</a>
+<span class="pill pill-v-broken">broken</span>        </li>
+        <li>
+          <a href="../62-modules/evacuator.html">Tow truck</a>
+<span class="pill pill-v-works">works</span>        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Appendix B - specialists</h2>
+      <ul>
+        <li>
+          <a href="../64-specialists/index.html">Every specialist</a>
+        </li>
+        <li>
+          <a href="../64-specialists/mechanic.html">Mechanics</a>
+        </li>
+        <li>
+          <a href="../64-specialists/logistician.html">Logisticians</a>
+        </li>
+        <li>
+          <a href="../64-specialists/hydrologist.html">Hydrologists</a>
+        </li>
+        <li>
+          <a href="../64-specialists/jaeger.html">Jaegers</a>
+        </li>
+        <li>
+          <a href="../64-specialists/operator.html">Operators</a>
+        </li>
+        <li>
+          <a href="../64-specialists/manager.html">Managers</a>
+        </li>
+        <li>
+          <a href="../64-specialists/descriptor.html">Descriptor settings</a>
+        </li>
+        <li>
+          <a href="../64-specialists/modifiers.html">Every ability</a>
+        </li>
+      </ul>
+    </section>
+  </nav>
+
+  <main id="main">
+      <div class="page-head">
+        <p class="eyebrow">Vehicles</p>
+        <h1>Drone abilities, floating and submersible drones</h1>
+<p class="lede">How to give a drone of your own a metal detector or the truck radar, and how to make drones that float across water or drive along the bottom of it. All of it confirmed in game.</p>      </div>
+      <article class="prose"><h1 id="drone-abilities-floating-and-submersible-drones">Drone abilities, floating and submersible drones<a class="headerlink" href="#drone-abilities-floating-and-submersible-drones" title="Permanent link">#</a></h1>
+<p>These are drones the size of the game&rsquo;s own: a detector drone, a radar drone, floating copies of the
+stock scout, cargo and anchor drones, and a cargo drone that crosses rivers on the bottom. All of
+them were driven in game and did their jobs (2026-11-23 to 2026-11-28).</p>
+<p>Any drone that ships in a mod first needs the game to accept it as a drone at all. That is step 1 of
+<a href="rc-drones.html">Small RC drones</a>, and it applies here too.</p>
+<h2 id="a-metal-detector-on-a-drone">A metal detector on a drone<a class="headerlink" href="#a-metal-detector-on-a-drone" title="Permanent link">#</a></h2>
+<p>Build the detector as an add-on on the drone, the same way the stock <code>addon_detector</code> is built: a
+<code>Rotator</code> with <code>IsMetalDetectorRotator="true"</code>, the four colored <code>Flare</code>s for what it finds, and
+<code>HasMetalDetector="true"</code> on its <code>&lt;TruckData&gt;</code>.</p>
+<p><strong>It still won&rsquo;t run on an electric drone until you change one more thing.</strong> The detector menu item
+checks the vehicle&rsquo;s <strong>own</strong> fuel tank and battery, and refuses unless both are above zero. Fuel or
+charge on an add-on doesn&rsquo;t count. A drone has no tank, so the game says &ldquo;Insufficent fuel&rdquo; (the
+game&rsquo;s spelling), even with a full battery.</p>
+<p>The fix that works:</p>
+<ul>
+<li><code>FuelCapacity="5"</code> on the drone&rsquo;s own <code>&lt;TruckData&gt;</code>.</li>
+<li><code>ElectricChargeCapacity="10"</code> on the detector add-on.</li>
+</ul>
+<p>When an ability refuses with a reason that doesn&rsquo;t make sense, read that item&rsquo;s
+<code>unavailabilityReasons</code> in <code>initial.cache_block</code> before guessing. The real condition is there.</p>
+<p>Measured with the drone detector: its range is 490 ft (150 m), and trees don&rsquo;t block it.</p>
+<h2 id="the-truck-radar-on-a-drone">The truck radar on a drone<a class="headerlink" href="#the-truck-radar-on-a-drone" title="Permanent link">#</a></h2>
+<p>The radar that uncovers the map around a parked truck runs on a drone too. It needs three things on
+the add-on:</p>
+<ol>
+<li><code>HasRadar="true"</code> and <code>RadarElectricChargeCost="5.0"</code> on its <code>&lt;TruckData&gt;</code>.</li>
+<li>A hinged part that moves: a <code>Body</code> with a <code>Hinge</code> constraint and a position <code>Motor</code>.</li>
+<li>A <code>&lt;PoweredConstraints&gt;</code> chain named <strong>exactly</strong> <code>Watchpoint_Trailer</code>, driving that hinge. The
+   game&rsquo;s radar script looks for that name.</li>
+</ol>
+<div class="hl"><pre><span></span><code><span class="nt">&lt;PoweredConstraints&gt;</span>
+<span class="w">  </span><span class="nt">&lt;Chain</span><span class="w"> </span><span class="na">Action=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">LocaleUid=</span><span class="s">&quot;UI_SCAN_WATCHPOINT&quot;</span><span class="w"> </span><span class="na">Name=</span><span class="s">&quot;Watchpoint_Trailer&quot;</span>
+<span class="w">         </span><span class="na">ParentBodies=</span><span class="s">&quot;BoneAddon_cdt&quot;</span><span class="w"> </span><span class="na">ResetOnLoad=</span><span class="s">&quot;true&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;Group</span><span class="w"> </span><span class="na">FoldingDelay=</span><span class="s">&quot;0.2&quot;</span><span class="w"> </span><span class="na">Id=</span><span class="s">&quot;anim_part_01&quot;</span><span class="w"> </span><span class="na">UnfoldingDelay=</span><span class="s">&quot;0.2&quot;</span><span class="nt">&gt;</span>
+<span class="w">      </span><span class="nt">&lt;Constraint</span><span class="w"> </span><span class="na">InitialFix=</span><span class="s">&quot;true&quot;</span><span class="w"> </span><span class="na">Name=</span><span class="s">&quot;RadarPanel&quot;</span><span class="w"> </span><span class="na">SpeedMult=</span><span class="s">&quot;0.5&quot;</span>
+<span class="w">                  </span><span class="na">TerminalFix=</span><span class="s">&quot;false&quot;</span><span class="w"> </span><span class="na">Position=</span><span class="s">&quot;85&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/Group&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/Chain&gt;</span>
+<span class="nt">&lt;/PoweredConstraints&gt;</span>
+</code></pre></div>
+
+<p>In game the panel rises, the HUD says &ldquo;Area Scanned&rdquo;, and the map opens up in a circle with a
+1,150 ft (350 m) radius. In a cave it reaches 0.45 of that.</p>
+<div class="admonition warning">
+<p class="admonition-title">Strip <code>MeshFrame</code> from any add-on with moving parts</p>
+<p>If an add-on&rsquo;s <code>PhysicsModel</code> names a <code>MeshFrame</code>, the game draws only that one frame. A dish,
+a radar panel or a rotator under it then doesn&rsquo;t draw at all. The stock detectors name no
+<code>MeshFrame</code>. See <a href="addon-slots.html#meshframe-draws-one-frame">Add-on slots</a>.</p>
+</div>
+<h2 id="floating-drones">Floating drones<a class="headerlink" href="#floating-drones" title="Permanent link">#</a></h2>
+<p>The easiest water drone is the game&rsquo;s own. Copy the stock scout, cargo or anchor drone class
+unchanged, give it its own name, and change one thing: the wheel set, to a large balloon tire with
+<code>IsBuoyant="true"</code>. The drone keeps its model, its job and its carrier, then floats high and paddles
+across water.</p>
+<p>The carrier needs copying too. Every stock carrier for that drone (each truck&rsquo;s own roof rack or
+bed version) is an add-on with <code>WheelDroneType="drone_scout"</code> or similar. Copy each one, point
+<code>WheelDroneType</code> at your floating drone&rsquo;s name, and give it its own name. The meshes stay the
+game&rsquo;s.</p>
+<h2 id="a-drone-that-drives-on-the-bottom">A drone that drives on the bottom<a class="headerlink" href="#a-drone-that-drives-on-the-bottom" title="Permanent link">#</a></h2>
+<p>A cargo drone that ignores the current and drives along the riverbed crossed deep, fast-flowing
+water in game without slowing down or washing away. It is the stock
+<code>drone_cargo</code> class on its own mesh, with these changes:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Stock cargo drone</th>
+<th>On the bottom</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Body <code>Mass</code></td>
+<td>350</td>
+<td>700</td>
+</tr>
+<tr>
+<td>Body <code>PushUpFactor</code></td>
+<td>the stock value</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Tire <code>IsBuoyant</code></td>
+<td>true</td>
+<td>false</td>
+</tr>
+<tr>
+<td>Tire <code>PushUpFactor</code>, <code>RowingFactor</code></td>
+<td>10, 20</td>
+<td>0, 0</td>
+</tr>
+<tr>
+<td>Tire <code>BodyFriction</code>, <code>SubstanceFriction</code></td>
+<td>2.5, 2.65</td>
+<td>3.2, 3.4</td>
+</tr>
+<tr>
+<td><code>Snorkel</code> origin</td>
+<td>stock</td>
+<td>about 20 ft (6 m) above the body</td>
+</tr>
+</tbody>
+</table></div>
+<p>Steel cleated wheels suit it. <code>ElectricChargeCapacity="40"</code> and <code>FuelCapacity="5"</code> gave it a
+working range and kept its abilities available (see the detector rule above).</p>
+<p><strong>What it can&rsquo;t do:</strong> the game&rsquo;s camera never goes below the water surface, so you can&rsquo;t see the
+drone while it is under.</p></article>
+
+      <nav class="seq" aria-label="Previous and next page">
+<a class="seq-prev" href="../65-vehicles/electric-trucks.html"><span>Previous</span>Electric trucks</a><a class="seq-next" href="../65-vehicles/suspension-and-balance.html"><span>Next</span>Suspension and balance</a>      </nav>
+  </main>
+
+  <aside class="onthispage" aria-label="On this page">
+    <p>On this page</p>
+    <div class="toc">
+<ul>
+<li><a href="#a-metal-detector-on-a-drone">A metal detector on a drone</a></li>
+<li><a href="#the-truck-radar-on-a-drone">The truck radar on a drone</a></li>
+<li><a href="#floating-drones">Floating drones</a></li>
+<li><a href="#a-drone-that-drives-on-the-bottom">A drone that drives on the bottom</a></li>
+</ul>
+</div>
+
+  </aside>
+
+</div>
+
+<footer class="sitefoot">
+  <p>
+    A community guide to building maps for <em>Expeditions: A MudRunner Game</em>.
+    Not affiliated with or endorsed by Saber Interactive. Facts here are checked
+    against the editor's own type schema and against working maps; where a claim has
+    not been proven in a running game it says so.
+  </p>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById("theme");
+  btn.addEventListener("click", function () {
+    var cur = root.getAttribute("data-theme");
+    if (!cur) {
+      cur = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    var next = cur === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+
+  var menu = document.getElementById("menu");
+  var side = document.getElementById("sidebar");
+  menu.addEventListener("click", function () {
+    var open = side.classList.toggle("open");
+    menu.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+
+  var q = document.getElementById("q");
+  var out = document.getElementById("results");
+  var idx = null;
+
+  function load() {
+    if (idx) return Promise.resolve(idx);
+    return fetch("../search.json").then(function (r) { return r.json(); })
+      .then(function (j) { idx = j; return j; });
+  }
+  q.addEventListener("focus", load);
+
+  function score(page, terms) {
+    var t = page.t.toLowerCase(), s = (page.s || "").toLowerCase(), x = (page.x || "").toLowerCase();
+    var total = 0;
+    for (var i = 0; i < terms.length; i++) {
+      var k = terms[i];
+      if (!k) continue;
+      var hit = 0;
+      if (t.indexOf(k) > -1) hit += 12;
+      if (s.indexOf(k) > -1) hit += 4;
+      if (x.indexOf(k) > -1) hit += 1;
+      if (!hit) return 0;          // every term must appear somewhere
+      total += hit;
+    }
+    return total;
+  }
+
+  function render(list) {
+    if (!list.length) {
+      out.innerHTML = '<p class="nohit">Nothing matched. Try a shorter word.</p>';
+      out.hidden = false;
+      return;
+    }
+    out.innerHTML = list.map(function (p) {
+      return '<a href="../' + p.u + '"><strong>' + p.t + '</strong>' +
+             '<em>' + p.p + '</em>' + (p.s ? '<span>' + p.s + '</span>' : '') + '</a>';
+    }).join("");
+    out.hidden = false;
+  }
+
+  q.addEventListener("input", function () {
+    var v = q.value.trim().toLowerCase();
+    if (v.length < 2) { out.hidden = true; return; }
+    load().then(function (pages) {
+      var terms = v.split(/\s+/);
+      var hits = pages.map(function (p) { return { p: p, n: score(p, terms) }; })
+                      .filter(function (h) { return h.n > 0; })
+                      .sort(function (a, b) { return b.n - a.n; })
+                      .slice(0, 8)
+                      .map(function (h) { return h.p; });
+      render(hits);
+    });
+  });
+
+  document.addEventListener("click", function (e) {
+    if (!out.contains(e.target) && e.target !== q) out.hidden = true;
+  });
+  q.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { out.hidden = true; q.blur(); }
+  });
+})();
+</script>
+
+
+<script>
+/* Keep the sidebar where the reader left it.
+   Every page is its own HTML file, so the nav is re-created on each
+   navigation and starts at the top. Scrolling back down to pick the next
+   module makes a 14-page appendix tedious. Persist the offset for the tab. */
+(function () {
+  var nav = document.getElementById('sidebar');
+  if (!nav) return;
+  var KEY = 'guide.sidebar.scroll';
+  try {
+    var saved = sessionStorage.getItem(KEY);
+    if (saved !== null) nav.scrollTop = parseInt(saved, 10) || 0;
+  } catch (e) {}
+  var pending = null;
+  nav.addEventListener('scroll', function () {
+    if (pending) return;
+    pending = setTimeout(function () {
+      pending = null;
+      try { sessionStorage.setItem(KEY, String(nav.scrollTop)); } catch (e) {}
+    }, 120);
+  }, {passive: true});
+  /* save immediately on the way out, so a click is never missed */
+  nav.addEventListener('click', function () {
+    try { sessionStorage.setItem(KEY, String(nav.scrollTop)); } catch (e) {}
+  }, true);
+  /* and bring the current page into view if it is off-screen */
+  var cur = nav.querySelector('a[aria-current], a.current, .current a');
+  if (cur && cur.getBoundingClientRect) {
+    var r = cur.getBoundingClientRect(), n = nav.getBoundingClientRect();
+    if (r.top < n.top || r.bottom > n.bottom) {
+      cur.scrollIntoView({block: 'center'});
+    }
+  }
+})();
+</script>
+</body>
+</html>

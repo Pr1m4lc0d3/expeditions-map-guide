@@ -2,7 +2,6 @@
 title: A quest item from start to finish
 part: Custom content
 order: 625
-status: draft
 summary: Your own named item with your own icon, picked up on the map, delivered to a zone, and paid for. Every step, in order.
 ---
 

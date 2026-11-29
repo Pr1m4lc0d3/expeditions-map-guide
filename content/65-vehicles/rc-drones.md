@@ -3,7 +3,6 @@ title: Small RC drones
 part: Vehicles
 order: 670
 summary: How to make a drone the size of an RC car that deploys from a truck, drives, and rides over mud without digging itself in. Four steps, two of them changes to the game files.
-status: draft
 ---
 
 # Small RC drones
@@ -80,6 +79,9 @@ exactly as before.
 
 With all four in, the drone drives a whole map without digging a rut and crosses real mud like a
 real RC car.
+
+For full-size drones, metal detector and radar abilities, and drones that float or drive along the
+bottom of a river, see [Drone abilities, floating and submersible drones](full-size-drones.html).
 
 ## What's still open
 

@@ -34,6 +34,16 @@ The same mechanism pins a part to a fixed color. A hard top that should always
 be black gets a black albedo and an R=0 mask, and the garage color picker then
 cannot touch it while still recoloring the body around it.
 
+### Second and third colors sit inside red
+
+The green and blue channels of the `TintMap` carry the second and third colors, such as a stripe
+or the trim. They only work **inside** the red zone: a stripe needs red at full **and** green.
+Green with no red under it is outside the paint zone, so it never tints and shows the albedo
+instead. On one truck that turned the fender tops white on every tinted preset.
+
+A preview tool that mixes the three channels on their own will hide this. Make your preview apply
+the same rule as the game.
+
 ### Mirror the override onto every mesh that has the others
 
 Addons, bumpers and racks carry their own `MaterialOverride` entries. Add a new

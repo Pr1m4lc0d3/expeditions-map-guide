@@ -3,7 +3,6 @@ title: Tube parts in code
 part: Vehicles
 order: 672
 summary: Roof racks, roll cages, bumpers and tube fenders written as code from measured center lines, with an AI assistant doing the writing. What to ask before drawing anything, and the checks that catch gaps, inside-out tubes and floating ends before anyone sees them.
-status: draft
 ---
 
 # Tube parts in code

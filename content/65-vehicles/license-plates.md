@@ -3,7 +3,6 @@ title: Custom license plates
 part: Vehicles
 order: 668
 summary: How a truck can wear your own license plate. The plate is an add-on that covers the plate the truck already carries, and one converted mesh can show any number of different plates.
-status: draft
 ---
 
 # Custom license plates

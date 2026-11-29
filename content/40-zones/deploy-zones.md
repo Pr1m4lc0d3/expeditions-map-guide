@@ -45,8 +45,13 @@ guide was built from; they are not Saber's recommendations.
 
 Saber's guide says deploy zones should sit a little **above** the terrain, so
 arriving trucks do not collide with the ground. <span class="prov prov-doc">documented</span>
-Put them on reasonably flat ground too. The working maps use a locator 10 m by
-10 m with a `Height` of 2.
+Put them on reasonably flat ground too. The working maps use a locator 33 ft by
+33 ft (10 m by 10 m) with a `Height` of 2.
+
+!!! danger "Keep `Height` low"
+    Deploy zones on working maps have a `Height` of 2 to 4. A zone with a `Height` of 15
+    destroyed the truck as it deployed. Copy zone settings from a map that works, never
+    from a test map.
 
 ### Medium or small: `defaultDeployPoint` picks the model
 

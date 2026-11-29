@@ -3,7 +3,6 @@ title: Placing the engine ghost
 part: Vehicles
 order: 669
 summary: The see-through engine the game shows at start-up sits at the truck's engine sound, not its steam or its engine damage box. Why it floats out of the nose on a new body, and the tool that puts it in the bay.
-status: draft
 ---
 
 # Placing the engine ghost

@@ -73,7 +73,7 @@
         </li>
         <li>
           <a href="../20-land/making-overlays.html">Making your own overlays</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../20-land/water.html">Rivers, lakes and waterfalls</a>
         </li>
@@ -165,7 +165,7 @@
         </li>
         <li>
           <a href="../60-custom/quest-item-pipeline.html">A quest item from start to finish</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../60-custom/fob-modules.html">Custom FOB modules</a>
         </li>
@@ -197,28 +197,37 @@
         </li>
         <li>
           <a href="../65-vehicles/license-plates.html">Custom license plates</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../65-vehicles/sticker-spots.html">Sticker spots on mod trucks</a>
         </li>
         <li>
           <a href="../65-vehicles/engine-ghost.html">Placing the engine ghost</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../65-vehicles/diagnosing.html">Diagnosing a vehicle</a>
         </li>
         <li>
           <a href="../65-vehicles/rc-drones.html">Small RC drones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../65-vehicles/ai-built-parts.html">Building parts with AI</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../65-vehicles/tube-parts.html">Tube parts in code</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../65-vehicles/addon-slots.html" aria-current="page">Add-on slots, dependencies and gear</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
+        <li>
+          <a href="../65-vehicles/electric-trucks.html">Electric trucks</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/full-size-drones.html">Drone abilities, floating and submersible drones</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/suspension-and-balance.html">Suspension and balance</a>
+        </li>
       </ul>
     </section>
     <section>
@@ -335,11 +344,6 @@
         <p class="eyebrow">Vehicles</p>
         <h1>Add-on slots, dependencies and gear</h1>
 <p class="lede">How a new part reaches the garage. Slots on the truck, requirements on other parts, supply gear that adds fuel and spare parts, and the quiet failures between them, from a frame name ending in .001 to a socket offset the game ignores.</p>      </div>
-      <div class="banner">
-        <strong>This page is draft.</strong>
-        It may be incomplete or unverified. Anything marked <em>unverified</em> has not
-        been proven in a running game.
-      </div>
       <article class="prose"><h1 id="add-on-slots-dependencies-and-gear">Add-on slots, dependencies and gear<a class="headerlink" href="#add-on-slots-dependencies-and-gear" title="Permanent link">#</a></h1>
 <p>A part you have built is not in the game until the truck has a slot for it and the part knows which
 slot it fits. <a href="rock-lights.html">Rock lights on any truck</a> walks through the basic mechanism with a
@@ -411,6 +415,15 @@ ignored. That is why some things cannot follow a part: the engine ghost, for one
 the truck (<a href="engine-ghost.html">Placing the engine ghost</a>).</p>
 <p>Gear that is used up (<code>IsConsumable="true"</code>) can hide its mesh as it empties, with <code>FuelHide</code>,
 <code>RepairsHide</code> and similar elements naming a frame and a threshold.</p>
+<p>An ability can also depend on the vehicle rather than the add-on. The metal detector, for one,
+refuses unless the vehicle&rsquo;s <strong>own</strong> fuel tank and battery are both above zero; fuel or charge on
+an add-on doesn&rsquo;t count. That matters on an electric vehicle or a drone
+(<a href="full-size-drones.html#a-metal-detector-on-a-drone">Drone abilities</a>).</p>
+<h2 id="meshframe-draws-one-frame">MeshFrame draws one frame<a class="headerlink" href="#meshframe-draws-one-frame" title="Permanent link">#</a></h2>
+<p>If an add-on&rsquo;s <code>PhysicsModel</code> names a <code>MeshFrame</code>, the game draws <strong>only that frame</strong> of the mesh.
+Anything on a child frame, such as a detector dish under a rotator, a hinged panel or a lamp, isn&rsquo;t
+drawn at all. The game&rsquo;s own detector add-ons name no <code>MeshFrame</code>. Leave it out of any add-on with
+moving or extra frames, so the whole mesh is drawn.</p>
 <h2 id="when-the-truck-itself-changes">When the truck itself changes<a class="headerlink" href="#when-the-truck-itself-changes" title="Permanent link">#</a></h2>
 <ul>
 <li><strong>A lift kit</strong> is a suspension set, and a suspension set can swap the whole truck for a <strong>truck
@@ -439,7 +452,7 @@ roll cage, that the alpha flag alone fixed the banner, whether <code>AcceptVisua
 custom truck&rsquo;s body clean, and gear hiding as it empties on a custom part.</p></article>
 
       <nav class="seq" aria-label="Previous and next page">
-<a class="seq-prev" href="../65-vehicles/tube-parts.html"><span>Previous</span>Tube parts in code</a><a class="seq-next" href="../70-shipping/packing.html"><span>Next</span>Packing your map</a>      </nav>
+<a class="seq-prev" href="../65-vehicles/tube-parts.html"><span>Previous</span>Tube parts in code</a><a class="seq-next" href="../65-vehicles/electric-trucks.html"><span>Next</span>Electric trucks</a>      </nav>
   </main>
 
   <aside class="onthispage" aria-label="On this page">
@@ -450,6 +463,7 @@ custom truck&rsquo;s body clean, and gear hiding as it empties on a custom part.
 <li><a href="#the-frame-name-trap">The frame name trap</a></li>
 <li><a href="#mesh-and-class-traps">Mesh and class traps</a></li>
 <li><a href="#supply-gear">Supply gear</a></li>
+<li><a href="#meshframe-draws-one-frame">MeshFrame draws one frame</a></li>
 <li><a href="#when-the-truck-itself-changes">When the truck itself changes</a></li>
 <li><a href="#never-pull-a-class-a-save-is-using">Never pull a class a save is using</a></li>
 <li><a href="#what-has-been-checked">What has been checked</a></li>

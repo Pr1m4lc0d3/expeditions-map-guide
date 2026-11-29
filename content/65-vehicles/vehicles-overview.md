@@ -38,6 +38,9 @@ chapter is worth stating once:
 | giving a truck from a mod its own sticker spots | [Sticker spots on mod trucks](sticker-spots.html) |
 | fixing the see-through engine that floats out of the nose | [Placing the engine ghost](engine-ghost.html) |
 | making a small RC-car drone that deploys, drives and doesn't dig trenches | [Small RC drones](rc-drones.html) |
+| giving a drone a metal detector or radar, or making drones that float or drive under water | [Drone abilities, floating and submersible drones](full-size-drones.html) |
+| making a truck that runs on its battery, with Power and Motor on the HUD | [Electric trucks](electric-trucks.html) |
+| fixing a truck that sags, wheelies or sits on its tires, or adding independent suspension | [Suspension and balance](suspension-and-balance.html) |
 | making bumpers, tents, cans or boards with an AI assistant and Tripo or Meshy | [Building parts with AI](ai-built-parts.html) |
 | writing a rack, cage or tube bumper as code | [Tube parts in code](tube-parts.html) |
 | wiring parts that depend on each other, gear that carries supplies, lift kits | [Add-on slots, dependencies and gear](addon-slots.html) |

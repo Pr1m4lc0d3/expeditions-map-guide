@@ -2,7 +2,6 @@
 title: Making your own overlays
 part: The land
 order: 235
-status: draft
 summary: The files behind a road, fence or guardrail you draw like a road, how to write your own, and how to give it a picture in the editor's library.
 ---
 
