@@ -36,6 +36,7 @@ chapter is worth stating once:
 | giving a truck an add-on it never had, such as rock lights | [Rock lights on any truck](rock-lights.html) |
 | putting your own license plate on a truck | [Custom license plates](license-plates.html) |
 | giving a truck from a mod its own sticker spots | [Sticker spots on mod trucks](sticker-spots.html) |
+| hanging D's Nutz off a truck from a mod | [D's Nutz on mod trucks](ds-nutz.html) |
 | fixing the see-through engine that floats out of the nose | [Placing the engine ghost](engine-ghost.html) |
 | making a small RC-car drone that deploys, drives and doesn't dig trenches | [Small RC drones](rc-drones.html) |
 | giving a drone a metal detector or radar, or making drones that float or drive under water | [Drone abilities, floating and submersible drones](full-size-drones.html) |
