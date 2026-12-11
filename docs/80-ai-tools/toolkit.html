@@ -57,6 +57,9 @@
         <li>
           <a href="../00-start/downloads.html">Downloads</a>
         </li>
+        <li>
+          <a href="../00-start/building-order.html">The order to build a map in</a>
+        </li>
       </ul>
     </section>
     <section>
@@ -78,6 +81,9 @@
           <a href="../20-land/water.html">Rivers, lakes and waterfalls</a>
         </li>
         <li>
+          <a href="../20-land/streams-and-ponds.html">Streams, ponds and drainage</a>
+        </li>
+        <li>
           <a href="../20-land/real-terrain.html">Using real-world terrain</a>
         </li>
       </ul>
@@ -89,6 +95,9 @@
           <a href="../30-dressing/models.html">Models, rocks and cliffs</a>
         </li>
         <li>
+          <a href="../30-dressing/built-places.html">Built places - homes, farms, shops and towns</a>
+        </li>
+        <li>
           <a href="../30-dressing/making-models.html">Making and importing your own models</a>
         </li>
         <li>
@@ -96,10 +105,10 @@
         </li>
         <li>
           <a href="../30-dressing/fence-lines.html">Breakable fences and guardrails from a line</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../30-dressing/colour.html">Color and textures</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../30-dressing/sound.html">Music and sound</a>
         </li>
@@ -119,10 +128,10 @@
         </li>
         <li>
           <a href="../40-zones/construction-zones.html">Construction zones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../40-zones/discoverability.html">Hiding and revealing zones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../40-zones/gateways.html">Gateways between maps</a>
         </li>
@@ -133,7 +142,7 @@
       <ul>
         <li>
           <a href="../50-missions/objective-system-map.html">The objective system map</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../50-missions/objectives-overview.html">Objectives in one page</a>
         </li>
@@ -443,6 +452,22 @@ it.</p>
 <td><code>paint_river.py</code>, <code>shape_river.py</code></td>
 </tr>
 <tr>
+<td>read a map&rsquo;s rivers, falls and pools</td>
+<td><code>river_report.py &lt;level&gt;</code></td>
+</tr>
+<tr>
+<td>a river with dozens of nodes, falls as two pieces</td>
+<td><code>thin_rivers.py plan &lt;level&gt;</code> / <code>build</code> / <code>restore</code></td>
+</tr>
+<tr>
+<td>join two road overlays into one</td>
+<td><code>merge_overlays.py &lt;level&gt; plan &lt;IdA&gt; &lt;IdB&gt;</code> / <code>write</code> (<a href="../20-land/roads.html">how</a>)</td>
+</tr>
+<tr>
+<td>what is standing on a road, by its true curve and width</td>
+<td><code>road_check.py &lt;level&gt;</code></td>
+</tr>
+<tr>
 <td>build a whole map from real terrain</td>
 <td><code>build_map.py</code></td>
 </tr>
@@ -453,9 +478,12 @@ it.</p>
 <p>Tiles hold hand sculpting done after the master was written. Protect water
 channels and take explicit no-go areas for ground you reshaped by hand.</p>
 </div>
-<p>Cap terrain movement near 3 m. Forcing a gradient onto a bad alignment once
-produced 30 m embankments, and a surface 30 m different from its surroundings has
+<p>Cap terrain movement near 10 ft (3 m). Forcing a gradient onto a bad alignment once
+produced 100 ft (30 m) embankments, and a surface that far from its surroundings has
 a cliff at every boundary.</p>
+<p>A road overlay is a smooth curve through its nodes, not straight lines, and it is as
+wide as its class says. <code>road_check.py</code> measures on that curve; one highway bend sat
+32 ft (10 m) off the straight line between its nodes.</p>
 <h2 id="models">Models<a class="headerlink" href="#models" title="Permanent link">#</a></h2>
 <div class="table-scroll"><table>
 <thead>
@@ -478,6 +506,18 @@ a cliff at every boundary.</p>
 <td><code>move_cluster.py</code></td>
 </tr>
 <tr>
+<td>script-written subgroup files the editor will not load</td>
+<td><code>fix_subgroups.py &lt;level&gt;</code> / <code>--apply</code></td>
+</tr>
+<tr>
+<td>duplicate placements stacked on one spot</td>
+<td><code>dedupe_tiles.py &lt;level&gt;</code> / <code>--apply</code></td>
+</tr>
+<tr>
+<td>plant layers that grow nothing (about 65 MB each)</td>
+<td><code>clean_dead_layers.py plan &lt;level&gt;</code> / <code>build</code> / <code>restore</code></td>
+</tr>
+<tr>
 <td>check a custom model converts and loads</td>
 <td><code>verify_model.py</code></td>
 </tr>
@@ -497,9 +537,9 @@ placement. The script converts, keeps the output, and inspects the artifact the
 engine actually reads.</p>
 <div class="admonition warning">
 <p class="admonition-title">Scale is meaningless without the mesh</p>
-<p>Read the bounding box out of the mesh and specify sizes in meters. Copying a
-scale distribution across a different mix of brands once turned a 6.84 m
-boulder into a 227 m potato stuck to a cliff.</p>
+<p>Read the bounding box out of the mesh and specify real sizes. Copying a
+scale distribution across a different mix of brands once turned a 22 ft (6.84 m)
+boulder into a 745 ft (227 m) potato stuck to a cliff.</p>
 </div>
 <h2 id="missions-and-zones">Missions and zones<a class="headerlink" href="#missions-and-zones" title="Permanent link">#</a></h2>
 <div class="table-scroll"><table>
@@ -556,6 +596,10 @@ hangs Deploy with no popup and no log line.</p>
 <tr>
 <td>a map misbehaves</td>
 <td><code>check_pack.py &lt;Level&gt;</code></td>
+</tr>
+<tr>
+<td>is the editor still packing or frozen</td>
+<td><code>pack_watch.py &lt;level&gt;</code> (<a href="../70-shipping/packing.html">what a pack does</a>)</td>
 </tr>
 </tbody>
 </table></div>

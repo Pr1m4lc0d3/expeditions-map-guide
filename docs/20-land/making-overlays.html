@@ -57,6 +57,9 @@
         <li>
           <a href="../00-start/downloads.html">Downloads</a>
         </li>
+        <li>
+          <a href="../00-start/building-order.html">The order to build a map in</a>
+        </li>
       </ul>
     </section>
     <section>
@@ -78,6 +81,9 @@
           <a href="../20-land/water.html">Rivers, lakes and waterfalls</a>
         </li>
         <li>
+          <a href="../20-land/streams-and-ponds.html">Streams, ponds and drainage</a>
+        </li>
+        <li>
           <a href="../20-land/real-terrain.html">Using real-world terrain</a>
         </li>
       </ul>
@@ -89,6 +95,9 @@
           <a href="../30-dressing/models.html">Models, rocks and cliffs</a>
         </li>
         <li>
+          <a href="../30-dressing/built-places.html">Built places - homes, farms, shops and towns</a>
+        </li>
+        <li>
           <a href="../30-dressing/making-models.html">Making and importing your own models</a>
         </li>
         <li>
@@ -96,10 +105,10 @@
         </li>
         <li>
           <a href="../30-dressing/fence-lines.html">Breakable fences and guardrails from a line</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../30-dressing/colour.html">Color and textures</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../30-dressing/sound.html">Music and sound</a>
         </li>
@@ -119,10 +128,10 @@
         </li>
         <li>
           <a href="../40-zones/construction-zones.html">Construction zones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../40-zones/discoverability.html">Hiding and revealing zones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../40-zones/gateways.html">Gateways between maps</a>
         </li>
@@ -133,7 +142,7 @@
       <ul>
         <li>
           <a href="../50-missions/objective-system-map.html">The objective system map</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../50-missions/objectives-overview.html">Objectives in one page</a>
         </li>
@@ -387,7 +396,7 @@ below. A map installed from mod.io has not been tested.
 <p>Pick a name of lowercase letters, digits and underscores that the game does not already
 use, such as <code>my_gravel_road</code>. Every file carries it:</p>
 <div class="hl"><pre><span></span><code>Media\classes\overlays\my_gravel_road.xml                the class
-Media\textures\overlays\my_gravel_road__d_a.tga          colour (painted)
+Media\textures\overlays\my_gravel_road__d_a.tga          color (painted)
 Media\textures\overlays\my_gravel_road_relief__d_a.tga   relief and coverage (painted)
 Media\prebuild\common\my_gravel_road__s.tga              ground shape, optional (painted)
 Media\meshes\overlays\my_fence_line.fbx                  the mesh (geometric)
@@ -397,6 +406,11 @@ Media\icons\overlays_my_gravel_road.dds                  the library picture
 
 <p>Save every class and mesh <code>.xml</code> with bare <code>LF</code> line endings. Restart the editor after
 adding a type; it lists the name with <code>\Media</code> after it.</p>
+<p>That <code>\Media</code> is part of the name on a map. The editor writes a laid road&rsquo;s type as
+<code>Type="my_gravel_road\Media"</code> in its overlay file, and a script that lays roads must do the
+same. A bare <code>my_gravel_road</code> showed in the Scene View as <strong>BROKEN OVERLAY</strong>, with <code>Prebuild
+data for overlay type ... not found</code> in the log; the road vanished and trees grew across
+it. <span class="prov prov-unver">measured</span></p>
 <h2 id="a-painted-road">A painted road<a class="headerlink" href="#a-painted-road" title="Permanent link">#</a></h2>
 <h3 id="the-class">The class<a class="headerlink" href="#the-class" title="Permanent link">#</a></h3>
 <p>This is a working two-lane highway&rsquo;s class, as shipped:
@@ -426,11 +440,42 @@ adding a type; it lists the name with <code>\Media</code> after it.</p>
 
 <p>The paths in <code>Texture</code> and <code>TextureRelief</code> are relative to <code>Media\textures</code>; the one in
 <code>HeightmapOffset</code> is a file in <code>Media\prebuild\common</code>. <code>DefaultWidth</code> is the width in
-meters the road is drawn at. The rest were copied from the game&rsquo;s own road classes:
-<code>IsAsphalt</code>, <code>GenerateDust</code> and <code>IsExtrudable</code> (a road that can sink into mud) set what
-the surface is like, <code>LandmarkColor</code> is its color on the navigation map, and <code>Layer</code>
+meters the road is drawn at: <code>16</code> is <code>52 ft</code>. The rest were copied from the game&rsquo;s own road
+classes: <code>IsAsphalt</code>, <code>GenerateDust</code> and <code>IsExtrudable</code> (a road that can sink into mud) set
+what the surface is like, <code>LandmarkColor</code> is its color on the navigation map, and <code>Layer</code>
 decides which road draws on top where two cross. What each value does in detail has not
 been measured. <span class="prov prov-unver">unverified</span></p>
+<p><strong><code>DefaultWidth</code> is the road&rsquo;s real width, and tools must read it.</strong> Anything that tests
+whether a building, rock or tree is on a road has to take the width from this file, not a
+guess; see <a href="roads.html#the-road-is-a-curve-and-as-wide-as-its-class-says">The road is a curve, and as wide as its class
+says</a>.</p>
+<p><strong><code>IsClampV="true"</code> locks every laid road to <code>DefaultWidth</code>.</strong> The editor then cannot
+widen or narrow it at a point. <span class="prov prov-doc">documented</span> The game sets
+it on one of its 35 overlay classes, the painted asphalt. Use it for a road with lane
+lines, where a stretched texture would show. Leave it out for dirt, gravel and trails, so
+each point&rsquo;s own <strong>Width</strong> works and a road&rsquo;s end can be narrowed.</p>
+<p>These are all the settings the two programs read, found by searching both:
+<span class="prov prov-unver">measured</span></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Settings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;OverlayBrand&gt;</code> (the game)</td>
+<td><code>Texture</code>, <code>TextureRelief</code>, <code>IsClampV</code>, <code>HeightMapBlendingContrast</code>, <code>BlendBorderMin</code>, <code>BlendBorderMax</code>, and the surface flags above</td>
+</tr>
+<tr>
+<td><code>&lt;Prebuild&gt;</code> (the editor)</td>
+<td><code>DefaultWidth</code>, <code>Texture</code>, <code>MaskPlants</code>, <code>MaskGrass</code>, <code>Layer</code>, <code>RemoveTint</code>, <code>FlattenPart</code>, <code>LandmarkColor</code>, <code>LandmarkPart</code>, <code>HeightmapOffset</code>, <code>SnowmapMask</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>None of them shapes the <strong>end</strong> of a road. A painted road fades over about <code>13 ft (4 m)</code>
+at each end and stops at a hard point; see <a href="roads.html#where-a-road-ends">Where a road ends</a>.</p>
 <p>To paint with <strong>one of the game&rsquo;s own road textures</strong>, point <code>Texture</code> at it, for example
 <code>overlays/dirt_road_pbr__d_a.tga</code>, and ship only your relief and shape. The game supplies
 the color.</p>
@@ -441,23 +486,84 @@ the color.</p>
   (columns) runs <strong>along</strong> the road and repeats; the short side (rows) runs <strong>across</strong> it,
   from one edge to the other.</li>
 <li>The <strong>alpha of the relief</strong> is the coverage: <code>255</code> draws the road, <code>0</code> shows the map&rsquo;s
-  own ground. Fade it at the edges, or leave a grass strip down the middle of a two-track.</li>
+  own ground. Fade it at the edges, or leave a grass strip down the middle of a two-track.
+  It is a height, not a cutout: the road and the ground under it are blended by which is
+  higher, so a rough terrain material painted under a road&rsquo;s edge pokes through and bends
+  the edge line. For a soft, feathered edge the game&rsquo;s <code>arizone_dirt_road_01</code> uses
+  <code>BlendBorderMax="0.9"</code>; the <code>0.4</code> of the asphalt class gives a ruled edge. How the
+  feathered edge looks in a running game has not been checked.</li>
 <li><strong>Ground shape</strong> (<code>__s</code>, optional): <code>256 x 128</code>, 24-bit TGA, rows across the road again.
-  Gray <code>128</code> leaves the ground alone; each gray level up or down moves it about <code>1.5 cm</code>,
-  in a straight line (gray <code>12</code> dug <code>1.65 m</code>, gray <code>192</code> raised <code>0.96 m</code>, on a map with
-  MaxHeight <code>64</code>). A crown is lighter in the middle; ruts are two darker bands. It is
-  applied on top of Flatten only when the overlay&rsquo;s <strong>Apply Offset</strong> is on.</li>
+  Gray <code>128</code> leaves the ground alone; each gray level up or down moves it in a straight
+  line. It is applied on top of Flatten only when the overlay&rsquo;s <strong>Apply Offset</strong> is on.
+  A crown is lighter in the middle; ruts are two darker bands.</li>
 </ul>
+<h3 id="the-ground-shape-scales-with-the-maps-height">The ground shape scales with the map&rsquo;s height<a class="headerlink" href="#the-ground-shape-scales-with-the-maps-height" title="Permanent link">#</a></h3>
+<p>One gray level is not a fixed distance. It follows the map&rsquo;s MaxHeight:
+<span class="prov prov-unver">measured</span></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Map&rsquo;s MaxHeight</th>
+<th>One gray level moves the ground</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>64</code></td>
+<td><code>0.6 in (1.5 cm)</code></td>
+</tr>
+<tr>
+<td><code>512</code></td>
+<td><code>4.6 in (11.7 cm)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>On a MaxHeight <code>64</code> map, gray <code>12</code> dug <code>5.4 ft (1.65 m)</code> and gray <code>192</code> raised
+<code>3.1 ft (0.96 m)</code>. The scale was then measured again in the saved heights of a taller map,
+in November 2026, and it had grown in step: one gray level is <code>0.6 in (1.5 cm)</code> times
+MaxHeight over <code>64</code>.</p>
+<p>So work out a rut or a crown <strong>in gray levels for the map it will be laid on</strong>. Two gray
+levels gave <code>9 in (23 cm)</code> ruts on a MaxHeight <code>512</code> map, and those were confirmed in the
+editor.</p>
+<p>What goes wrong if you don&rsquo;t: a two-track whose <code>4 in (10 cm)</code> ruts were drawn as seven
+gray levels for a MaxHeight <code>64</code> map became a pair of <code>2.7 ft (0.82 m)</code> trenches on a
+MaxHeight <code>512</code> map.</p>
+<p>Trails are not graded, so give them ruts and no crown. Rock does not rut; a rocky trail
+needs no ground shape at all.</p>
 <p>The editor converts the textures the first time it loads a map that needs them. It may
-stop responding for a minute while it does; leave it.</p>
+stop responding for a minute while it does; leave it. After you change a texture of a type
+the editor has already converted, delete its converted copy so the editor converts the new
+one.</p>
 <h2 id="a-geometric-overlay">A geometric overlay<a class="headerlink" href="#a-geometric-overlay" title="Permanent link">#</a></h2>
 <h3 id="the-mesh">The mesh<a class="headerlink" href="#the-mesh" title="Permanent link">#</a></h3>
-<p>Model <strong>one section</strong>, such as one fence bay, running along Blender&rsquo;s <strong>+Y</strong> from its start,
-centered on <code>x = 0</code>. The editor repeats it along your line and bends it to the ground. Saber&rsquo;s
-guidance asks for a section symmetrical about X. <span class="prov prov-doc">documented</span>
-Let nothing pass the section&rsquo;s two ends: a post that sits wholly past an end shows up twice
-at every join, so put half a post at each end and the two halves meet.
+<p>Model <strong>one section</strong>, such as one fence bay, running along Blender&rsquo;s <strong>Y</strong> axis and
+<strong>centered on its origin both ways</strong>: a <code>9.8 ft (3 m)</code> section runs from <code>y = -1.5</code> to
+<code>y = +1.5</code>, about <code>x = 0</code>. Every geometric overlay the game ships is centered along the line
+like this. The editor repeats the section along your line and bends it to the ground.
+<span class="prov prov-unver">measured</span> Saber&rsquo;s guidance asks for a section symmetrical
+about X, one material, welded, in an object named <code>overlay</code>, with its collision in an object
+named <code>cdt</code>. <span class="prov prov-doc">documented</span></p>
+<p>Four rules, each learned from a line that came out wrong:
 <span class="prov prov-unver">measured</span></p>
+<ul>
+<li><strong>Nothing may pass the section&rsquo;s two ends.</strong> The game lays sections by their bounding
+  box. A post that sits wholly past an end shows up twice at every join, and a rail that
+  bows past an end leaves a gap at every join. Put half a post at each end, flat side on
+  the join, and the two halves close into one.</li>
+<li><strong>Keep sections <code>9.8 ft (3 m)</code> or longer.</strong> A <code>6.25 ft (1.9 m)</code> guardrail section
+  dropped a whole section at a point of the line. At <code>9.8 ft (3 m)</code> with a post in the
+  middle the gap was gone.</li>
+<li><strong>A line stops on its last whole section</strong>, so the run can end up to one section short
+  of your last point. No class setting changes that.</li>
+<li><strong>Cut the collision into rows.</strong> A line whose collision was one box, on a section that
+  started at its origin, was driven straight through in the game. Centered, and with the
+  collision cut into rows about <code>20 in (0.5 m)</code> apart as the game&rsquo;s <code>asphalt_border</code> has
+  it, the same line stopped a truck.</li>
+</ul>
+<p>A shape that needs a whole round piece at both ends of every section, such as the crossed
+legs of a buck-and-rail fence, cannot be a clean overlay: the pieces double at every join.
+Draw it as a line and let <a href="../30-dressing/fence-lines.html">Fence Lines</a> replace it with
+models.</p>
 <p>Export it as <code>Media\meshes\overlays\&lt;name&gt;.fbx</code> and write its material file beside it:</p>
 <div class="hl"><pre><span></span><code><span class="nt">&lt;CombineXMesh</span><span class="w"> </span><span class="na">Type=</span><span class="s">&quot;Overlay&quot;</span><span class="nt">&gt;</span>
 <span class="w">    </span><span class="nt">&lt;Material</span><span class="w"> </span><span class="na">Name=</span><span class="s">&quot;fence&quot;</span><span class="w"> </span><span class="na">AlbedoMap=</span><span class="s">&quot;overlays/my_fence_line__d.tga&quot;</span>
@@ -529,7 +635,9 @@ described in <a href="../30-dressing/making-models.html#after-every-pack-terrain
 <ul>
 <li>What each class value (<code>Layer</code>, <code>IsExtrudable</code>, <code>HeightMapBlendingContrast</code>,
   <code>BlendBorderMin</code> and <code>Max</code>) does in detail.</li>
-<li>Whether the ground-shape scale is fixed or follows the map&rsquo;s MaxHeight.</li>
+<li>How a feathered road edge (<code>BlendBorderMax="0.9"</code>) looks in a running game.</li>
+<li>Why a long guardrail line once lost large stretches after a Rebuild Terrain and then drew
+  whole again. The cause was never found.</li>
 <li>Whether custom overlays on a map installed from mod.io draw on other players&rsquo; machines.</li>
 </ul></article>
 
@@ -545,6 +653,7 @@ described in <a href="../30-dressing/making-models.html#after-every-pack-terrain
 <li><a href="#a-painted-road">A painted road</a><ul>
 <li><a href="#the-class">The class</a></li>
 <li><a href="#the-textures">The textures</a></li>
+<li><a href="#the-ground-shape-scales-with-the-maps-height">The ground shape scales with the map&rsquo;s height</a></li>
 </ul>
 </li>
 <li><a href="#a-geometric-overlay">A geometric overlay</a><ul>

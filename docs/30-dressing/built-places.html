@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Built places - homes, farms, shops and towns &middot; Expeditions Map Making</title>
+<meta name="description" content="Where buildings may stand, level lots, clearances, how yard props really sit, farms that follow the land, and the dirt and clutter that make a place look lived in."><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/guide.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🗺️</text></svg>">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (t) document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark">EXP</span>
+    <span class="brand-name">Map Making<span class="brand-sub">for people who have never done it</span></span>
+  </a>
+  <div class="topbar-tools">
+    <div class="search">
+      <label class="vh" for="q">Search the guide</label>
+      <input id="q" type="search" placeholder="Search&hellip;" autocomplete="off" spellcheck="false">
+      <div id="results" role="listbox" hidden></div>
+    </div>
+    <button id="theme" type="button" aria-label="Switch between light and dark">
+      <span aria-hidden="true">◐</span>
+    </button>
+    <button id="menu" type="button" aria-expanded="false" aria-controls="sidebar">Contents</button>
+  </div>
+</header>
+
+<div class="shell">
+
+  <nav class="sidebar" id="sidebar" aria-label="Guide contents">
+    <section>
+      <h2>Start here</h2>
+      <ul>
+        <li>
+          <a href="../00-start/what-you-need.html">What you need</a>
+        </li>
+        <li>
+          <a href="../00-start/where-things-live.html">Where everything lives</a>
+        </li>
+        <li>
+          <a href="../00-start/map-that-loads.html">Make a map that loads</a>
+        </li>
+        <li>
+          <a href="../00-start/downloads.html">Downloads</a>
+        </li>
+        <li>
+          <a href="../00-start/building-order.html">The order to build a map in</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>The land</h2>
+      <ul>
+        <li>
+          <a href="../20-land/terrain.html">How terrain actually works</a>
+        </li>
+        <li>
+          <a href="../20-land/brushes.html">The brushes</a>
+        </li>
+        <li>
+          <a href="../20-land/roads.html">Roads are not carved terrain</a>
+        </li>
+        <li>
+          <a href="../20-land/making-overlays.html">Making your own overlays</a>
+        </li>
+        <li>
+          <a href="../20-land/water.html">Rivers, lakes and waterfalls</a>
+        </li>
+        <li>
+          <a href="../20-land/streams-and-ponds.html">Streams, ponds and drainage</a>
+        </li>
+        <li>
+          <a href="../20-land/real-terrain.html">Using real-world terrain</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Dressing the map</h2>
+      <ul>
+        <li>
+          <a href="../30-dressing/models.html">Models, rocks and cliffs</a>
+        </li>
+        <li>
+          <a href="../30-dressing/built-places.html" aria-current="page">Built places - homes, farms, shops and towns</a>
+        </li>
+        <li>
+          <a href="../30-dressing/making-models.html">Making and importing your own models</a>
+        </li>
+        <li>
+          <a href="../30-dressing/vegetation.html">Vegetation and distributions</a>
+        </li>
+        <li>
+          <a href="../30-dressing/fence-lines.html">Breakable fences and guardrails from a line</a>
+        </li>
+        <li>
+          <a href="../30-dressing/colour.html">Color and textures</a>
+        </li>
+        <li>
+          <a href="../30-dressing/sound.html">Music and sound</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Zones</h2>
+      <ul>
+        <li>
+          <a href="../40-zones/what-is-a-zone.html">What a zone is</a>
+        </li>
+        <li>
+          <a href="../40-zones/deploy-zones.html">Deploy zones and FOBs</a>
+        </li>
+        <li>
+          <a href="../40-zones/storage-zones.html">Loot, storage and airdrops</a>
+        </li>
+        <li>
+          <a href="../40-zones/construction-zones.html">Construction zones</a>
+        </li>
+        <li>
+          <a href="../40-zones/discoverability.html">Hiding and revealing zones</a>
+        </li>
+        <li>
+          <a href="../40-zones/gateways.html">Gateways between maps</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Missions</h2>
+      <ul>
+        <li>
+          <a href="../50-missions/objective-system-map.html">The objective system map</a>
+        </li>
+        <li>
+          <a href="../50-missions/objectives-overview.html">Objectives in one page</a>
+        </li>
+        <li>
+          <a href="../50-missions/stages.html">Stages and substages</a>
+        </li>
+        <li>
+          <a href="../50-missions/assignment-types.html">The assignment types</a>
+        </li>
+        <li>
+          <a href="../50-missions/rewards.html">Rewards</a>
+        </li>
+        <li>
+          <a href="../50-missions/building-a-story.html">Building a story</a>
+        </li>
+        <li>
+          <a href="../50-missions/vehicle-unlocks.html">Unlocking trucks and parts</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Custom content</h2>
+      <ul>
+        <li>
+          <a href="../60-custom/specialists.html">Custom specialists</a>
+        </li>
+        <li>
+          <a href="../60-custom/items.html">Custom inventory items</a>
+        </li>
+        <li>
+          <a href="../60-custom/quest-item-pipeline.html">A quest item from start to finish</a>
+        </li>
+        <li>
+          <a href="../60-custom/fob-modules.html">Custom FOB modules</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Vehicles</h2>
+      <ul>
+        <li>
+          <a href="../65-vehicles/vehicles-overview.html">Vehicles, and what this part covers</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/porting-runbook.html">Porting runbook, start to finish</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/porting-a-truck.html">Porting a SnowRunner truck</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/addons-and-wheels.html">Accessories and tires</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/store-and-garage-images.html">Store and garage artwork</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/skins-and-paint.html">Skins and paint</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/rock-lights.html">Rock lights on any truck</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/license-plates.html">Custom license plates</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/sticker-spots.html">Sticker spots on mod trucks</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/ds-nutz.html">D&#39;s Nutz on mod trucks</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/engine-ghost.html">Placing the engine ghost</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/diagnosing.html">Diagnosing a vehicle</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/rc-drones.html">Small RC drones</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/ai-built-parts.html">Building parts with AI</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/tube-parts.html">Tube parts in code</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/addon-slots.html">Add-on slots, dependencies and gear</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/electric-trucks.html">Electric trucks</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/full-size-drones.html">Drone abilities, floating and submersible drones</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/suspension-and-balance.html">Suspension and balance</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Shipping</h2>
+      <ul>
+        <li>
+          <a href="../70-shipping/packing.html">Packing your map</a>
+        </li>
+        <li>
+          <a href="../70-shipping/troubleshooting.html">Something is broken</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>AI tools</h2>
+      <ul>
+        <li>
+          <a href="../80-ai-tools/overview.html">Using AI with the editor</a>
+        </li>
+        <li>
+          <a href="../80-ai-tools/skills.html">The skills</a>
+        </li>
+        <li>
+          <a href="../80-ai-tools/toolkit.html">The toolkit</a>
+        </li>
+        <li>
+          <a href="../80-ai-tools/transferable.html">Lessons that transfer to other games</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Appendix A - base modules</h2>
+      <ul>
+        <li>
+          <a href="../60-custom/base-modules-reference.html">Module descriptor reference</a>
+        </li>
+        <li>
+          <a href="../62-modules/index.html">Every base module</a>
+        </li>
+        <li>
+          <a href="../62-modules/gas-station.html">Gas station</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/extra-storage.html">Warehouse</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/double-stock.html">Essentials storage</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/workshop.html">Workshop</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/repair-station.html">Repair station</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/service-station.html">Service station</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/generator.html">Generator</a>
+<span class="pill pill-v-broken">broken</span>        </li>
+        <li>
+          <a href="../62-modules/helicopter.html">Helipad</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/parking.html">Expanded parking</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/drone-base.html">Cargo drone</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/com-center.html">Intelligence center</a>
+<span class="pill pill-v-broken">broken</span>        </li>
+        <li>
+          <a href="../62-modules/evacuator.html">Tow truck</a>
+<span class="pill pill-v-works">works</span>        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Appendix B - specialists</h2>
+      <ul>
+        <li>
+          <a href="../64-specialists/index.html">Every specialist</a>
+        </li>
+        <li>
+          <a href="../64-specialists/mechanic.html">Mechanics</a>
+        </li>
+        <li>
+          <a href="../64-specialists/logistician.html">Logisticians</a>
+        </li>
+        <li>
+          <a href="../64-specialists/hydrologist.html">Hydrologists</a>
+        </li>
+        <li>
+          <a href="../64-specialists/jaeger.html">Jaegers</a>
+        </li>
+        <li>
+          <a href="../64-specialists/operator.html">Operators</a>
+        </li>
+        <li>
+          <a href="../64-specialists/manager.html">Managers</a>
+        </li>
+        <li>
+          <a href="../64-specialists/descriptor.html">Descriptor settings</a>
+        </li>
+        <li>
+          <a href="../64-specialists/modifiers.html">Every ability</a>
+        </li>
+      </ul>
+    </section>
+  </nav>
+
+  <main id="main">
+      <div class="page-head">
+        <p class="eyebrow">Dressing the map</p>
+        <h1>Built places - homes, farms, shops and towns</h1>
+<p class="lede">Where buildings may stand, level lots, clearances, how yard props really sit, farms that follow the land, and the dirt and clutter that make a place look lived in.</p>      </div>
+      <article class="prose"><p>A cabin on a hillside is one model. A place where people live is fifty to several
+hundred: the building, its lot, a drive, a vehicle, and all the things people leave
+lying around. This page is about making that read as a real place instead of
+buildings dropped on grass.</p>
+<p>It builds on <a href="models.html">Models, rocks and cliffs</a>, which covers how to find a
+model&rsquo;s real size and facing and how to set one on the ground. Ground paint is on
+<a href="colour.html">Color and textures</a>.</p>
+<div class="admonition note">
+<p class="admonition-title">How much of this is tested</p>
+<p>Almost every rule here comes from a fault that was seen in the editor on a town
+and three farms placed by script on a mountain valley map, and on a small
+community on a flat test map, in December 2026. The yard-prop habits were
+measured from Saber&rsquo;s own reference scenes. The corrected placements were
+verified in the map&rsquo;s files (clearances, level lots, distances from water); most
+of them had not yet been reviewed in the editor when this was written, and none
+of it has been driven in a running game. Where a method is only a reading of
+someone&rsquo;s criticism and not a confirmed fix, the text says so.</p>
+</div>
+<h2 id="before-any-building-goes-down">Before any building goes down<a class="headerlink" href="#before-any-building-goes-down" title="Permanent link">#</a></h2>
+<p>Built places come late. Terrain, erosion, water beds, roads and ground paint should
+be settled first, because each of them moves or recolors the ground a building
+stands on. A road overlay with Flatten reshapes the ground beside it, and a building
+placed before the road ends up buried or hanging.</p>
+<p>Then choose sites on firm, nearly level ground, and measure how much of it there is
+before promising yourself a town. On one map the largest fields that fit near the
+town site were a fraction of what was wanted, and the lake-shore site had almost no
+firm flat ground at all. That is information: move the site, shrink the plan, or
+change the terrain as a deliberate step. Do not bend a lake or its shoreline to make
+room. One attempt to harden a shore for a lodge warped and dug a corner of the lake
+itself, and 12 acres (5 ha) had to be restored from a backup.</p>
+<h2 id="stay-out-of-the-water">Stay out of the water<a class="headerlink" href="#stay-out-of-the-water" title="Permanent link">#</a></h2>
+<p><strong>Load the water before you place anything.</strong> Buildings, lots, lanes and props all
+stay clear of every creek, pond and lake.</p>
+<p>The trap is that a creek is often not an object. A bed carved into the terrain and
+painted with pebbles, with no River object on it, is invisible to any check that
+looks at models, roads and fences. A town placed with exactly those checks put four
+homes, their sheds and a lane across a creek, and the lot leveling that followed
+filled the creek bed under them. Every check had passed.</p>
+<p>So build the water outline from everything that can hold water:</p>
+<ul>
+<li>River objects and lakes</li>
+<li>the carved beds, if you have them as a height difference or a saved mask</li>
+<li><strong>bed paint</strong>: the pebble layer in each tile&rsquo;s <code>mtrl_base_blends.tga</code>
+  (see <a href="colour.html#where-the-paint-is-stored">where the paint is stored</a>), which is
+  often the only record of where a creek runs</li>
+</ul>
+<p>Then:</p>
+<ol>
+<li>Keep lots about <strong>20 ft (6 m)</strong> or more from that outline, and lanes about
+   16 ft (5 m).</li>
+<li>Never level or fill ground inside a bed.</li>
+<li>Do not invent a ford, culvert or bridge to reach a site that water cuts off. A
+   crossing is a design decision. Build the property, leave the side toward the road
+   open, and let the crossing be placed on purpose, where the banks are narrow and
+   level.</li>
+<li><strong>Draw the plan over the water outline and look at it</strong> before writing anything.
+   A list of passed checks is not a look.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Do not reuse the bed layer for anything else</p>
+<p>If you paint driveways with the same pebble layer that marks the creek beds,
+every tool that finds water by its paint will find water in the driveways too.
+Use a different layer for gravel (see
+<a href="#ground-that-looks-used">Ground that looks used</a>), or keep a saved mask of the
+real beds.</p>
+</div>
+<h2 id="a-flat-level-lot-for-every-property">A flat, level lot for every property<a class="headerlink" href="#a-flat-level-lot-for-every-property" title="Permanent link">#</a></h2>
+<p><strong>The ground under a building and its lot is cut flat and level.</strong> The building&rsquo;s
+footprint, its yard, its parking and its pads share one height.</p>
+<p>A check that only limits the fall under a building does not do this. A town placed
+under a rule of &ldquo;no more than 3 ft (0.9 m) of fall across a footprint&rdquo; had a building
+standing on 2.4 ft (0.73 m) of fall: one edge buried and the opposite edge showing
+its underside.</p>
+<p><strong>Level one property at a time, and nothing else.</strong> The instruction that corrected
+the town was to build into the land, not to build the land into a town:</p>
+<ul>
+<li>each property gets <strong>its own</strong> level, cut into the slope where it stands, so lots
+  step up and down with the land</li>
+<li>never one grade for a whole town</li>
+<li>never touch the ground between properties; natural slope everywhere else</li>
+</ul>
+<p>The method that produced level lots:</p>
+<ol>
+<li>Take the target height from the natural ground under the main building (the
+   median works: about as much cut as fill).</li>
+<li>Set the whole lot to that height, out to a margin of about 5 ft (1.5 m) past the
+   building and its yard.</li>
+<li>Blend back to the natural ground over about 13 ft (4 m), so the lot has a bank
+   and not a wall.</li>
+<li>Prefer sites that need little earthwork. In the town above, the largest cut was
+   2.4 ft and the largest fill 2.8 ft (0.7 and 0.9 m) across 23 properties; treat
+   about 10 ft (3 m) as the limit and move the building instead.</li>
+<li>Keep the leveling off the roads and out of the water.</li>
+<li>Write the heights to the terrain tiles with the editor closed, then set the
+   buildings on the new height.</li>
+</ol>
+<p><strong>How to check it.</strong> Sample the ground under every corner of every building after
+leveling. The fall should be close to zero; the worst lot after a correct pass
+measured 0.05 ft (0.6 in, 1.5 cm). Then check the building itself: all four corners
+touch soil, and it is not sunk so far that the bottom of a door or a stair is lost.</p>
+<div class="admonition warning">
+<p class="admonition-title">The saved height map is stale until you save in the editor</p>
+<p>After a scripted leveling, <code>height_map.dds</code> still holds the old ground until the
+map is opened and saved. Anything seated from it, fence sections included, sits
+on ground that has moved. Seat on the tiles, or save first. See
+<a href="models.html#setting-a-model-on-the-ground">Setting a model on the ground</a>.</p>
+</div>
+<h2 id="clear-the-buildings-full-outline">Clear the building&rsquo;s full outline<a class="headerlink" href="#clear-the-buildings-full-outline" title="Permanent link">#</a></h2>
+<p>A building has two outlines, and each has a use:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Outline</th>
+<th>What it is</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>wall lines</td>
+<td>where the walls stand, inside the eaves</td>
+<td>leaning or stacking things <strong>against</strong> a wall</td>
+</tr>
+<tr>
+<td>full box</td>
+<td>everything the model includes: eaves, steps, porch posts, door frames, bollards</td>
+<td>keeping vehicles and loose props <strong>out</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Parked vehicles tested against the wall lines ended up with a pickup&rsquo;s nose in the
+bollard at a warehouse corner, because the bollards stand outside the walls. Test
+vehicles and loose props against the <strong>full box</strong>:</p>
+<ul>
+<li>about <strong>3 ft (1 m)</strong> between a vehicle and any building&rsquo;s full outline</li>
+<li>about 2 ft (0.6 m) between two vehicles</li>
+<li>about 1 ft (0.3 m) between a vehicle and a prop</li>
+<li><strong>never in front of a bay door.</strong> A car parked nose-in at a garage door blocks the
+  one thing the building is for</li>
+<li>nothing on a road. Measure against the road&rsquo;s true curve and its real width, not
+  straight lines between its nodes; see <a href="../20-land/roads.html">Roads</a></li>
+<li>nothing through a fence line</li>
+</ul>
+<p>Run the same test for every new item against everything already on the map near it,
+not only against the other things your script placed. A prop that clears your own
+buildings can still stand inside a porch that was placed by hand last month.</p>
+<p>To fix an offender, back it straight away from what it touches until it clears, then
+test it again against everything else.</p>
+<h2 id="every-building-needs-a-visible-reason">Every building needs a visible reason<a class="headerlink" href="#every-building-needs-a-visible-reason" title="Permanent link">#</a></h2>
+<p>Two garages side by side, both unsigned and both on grass, were a parts store and a
+recovery shop in the script that placed them. On the ground they were the same
+building twice, and the question they raised was the right one: is there a reason for
+two shops next to each other?</p>
+<p><strong>A reason that exists only in your notes is not a reason.</strong> Before placing two
+buildings of one kind near each other, make each one show its purpose on the ground:
+a sign, different yard contents, an apron, a different building type. If you cannot,
+move one of them somewhere else.</p>
+<p>The same test applies to a whole town. A layout that held up to review:</p>
+<ul>
+<li>shops along the main road, facing it, with one end clearly the business end</li>
+<li>a back street behind the shops, and short lanes between homes</li>
+<li>homes on the far side of the back street, not on the highway</li>
+<li>a few places worth a visit that a player will remember</li>
+</ul>
+<p>Look at the finished place the way a visitor arriving by road would, before you call
+it done.</p>
+<h2 id="how-yard-props-really-sit">How yard props really sit<a class="headerlink" href="#how-yard-props-really-sit" title="Permanent link">#</a></h2>
+<p>These numbers were measured from Saber&rsquo;s own work. The <code>editor.pak</code> of both
+Expeditions and SnowRunner holds reference scenes as plain XML model lists, under
+<code>[prebuild]/references/&lt;group&gt;/&lt;name&gt;.xml</code>, each with its own small height map. 211
+of them are dwelling scenes, with 44,816 models between them. They are the best
+placement study there is, and they can be read without decoding anything.</p>
+<p><strong>Height.</strong> A prop&rsquo;s <strong>pivot is its ground line</strong>, even when the mesh goes below it.
+Legs and bases are meant to bite into the soil: <code>rus_seedbed_01</code> reaches 6 in
+(0.16 m) under its pivot and <code>rus_table_01</code> 4 in (0.10 m). Setting every prop by its
+lowest point floats those. Only models whose pivot is at their center (tires, some
+boxes and concrete blocks) are set by their lowest point.</p>
+<p><strong>Rotation.</strong> Big and boxy things stand <strong>square to the nearest building</strong>. Small
+loose things are turned any way.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Prop</th>
+<th>Share standing square to the nearest building</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>seedbeds</td>
+<td>98%</td>
+</tr>
+<tr>
+<td>firewood stacks</td>
+<td>92%</td>
+</tr>
+<tr>
+<td>benches</td>
+<td>86%</td>
+</tr>
+<tr>
+<td>grills</td>
+<td>81%</td>
+</tr>
+<tr>
+<td>tanks</td>
+<td>78%</td>
+</tr>
+<tr>
+<td>buildings to each other</td>
+<td>77%</td>
+</tr>
+<tr>
+<td>tables</td>
+<td>70%</td>
+</tr>
+<tr>
+<td>wheelbarrows</td>
+<td>30%</td>
+</tr>
+<tr>
+<td>cans</td>
+<td>28%</td>
+</tr>
+<tr>
+<td>chairs</td>
+<td>14 to 21%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Seats.</strong> Chairs face the table or the fire, backs to the outside. Which way a
+chair model faces is in the table on
+<a href="models.html#facing-which-way-dir-points">Models</a>.</p>
+<p><strong>Tilt.</strong> Most things stand upright, but not all:</p>
+<ul>
+<li><code>tire_3_us07</code> lies flat; <code>tire_2_us07</code> stands, leaning about 10 degrees</li>
+<li>10 to 20% of drums lie on their side</li>
+<li>22% of pallets lean against something</li>
+<li>about 30% of the big <code>wheel</code> models lean</li>
+</ul>
+<p><strong>Scale.</strong> Varied a little on most props, for example chairs from 0.87 to 1.3 and
+seedbeds from 0.45 to 1.1.</p>
+<p><strong>Against the wall or out in the yard.</strong> 35 to 45% of drums, boxes and cans stand
+within 3 ft (1 m) of a wall. Tables and grills stand out in the yard. Dumpsters
+stand clear of everything.</p>
+<p><strong>Groups.</strong> About half of all props stand alone, a fifth in pairs, and a fifth in
+groups of three to five. The median dwelling scene has 29 loose props.</p>
+<p>Two things follow that are easy to get wrong:</p>
+<ul>
+<li><strong>Dress the backs and sides.</strong> Many building models carry a porch and their own
+  built-in clutter on the front (+z). Props piled on top of that collide with it.</li>
+<li><strong>Half-buried only when you mean it.</strong> Yard props sit on the soil, not in it. An
+  old drum with grass grown over it can be sunk, but it has to read as intended at a
+  glance.</li>
+</ul>
+<p>A first pass that was judged &ldquo;somewhat random&rdquo;, with rotation and height not quite
+right, had set every prop by its lowest point and turned everything freely. Those
+are the two habits the numbers above correct.</p>
+<h2 id="ground-that-looks-used">Ground that looks used<a class="headerlink" href="#ground-that-looks-used" title="Permanent link">#</a></h2>
+<p>Placing the buildings is half the job. Buildings on untouched grass with a few props
+beside them read as fake, however well they are seated. Do the ground in the same
+pass.</p>
+<p><strong>Homes and businesses are painted differently.</strong> The first paint pass on the town
+above put a ring of bare dirt about 8 ft (2.4 m) wide around every home, ran each
+drive as a straight 11 ft (3.4 m) stub to the middle of the road with nowhere to
+park, and left nine buildings 174 to 368 ft (53 to 112 m) from any road with no
+drive at all. It was rejected. The rules that replaced it:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Place</th>
+<th>Ground</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>around a home</td>
+<td><strong>grass or weeds, right up to the walls.</strong> No dirt ring</td>
+</tr>
+<tr>
+<td>a home&rsquo;s drive</td>
+<td><strong>gravel</strong>, wide enough to park two or more vehicles side by side, joined to the road by a drive that goes around buildings, fences and water</td>
+</tr>
+<tr>
+<td>the door</td>
+<td>a concrete walk, for some homes and not all</td>
+</tr>
+<tr>
+<td>a garage</td>
+<td>a concrete slab in front of the doors</td>
+</tr>
+<tr>
+<td>a home with no road</td>
+<td>a shared lane to the nearest road</td>
+</tr>
+<tr>
+<td>a business</td>
+<td>a dirt or gravel apron and a parking lot</td>
+</tr>
+<tr>
+<td>a working yard (lumber yard, shop yard, barnyard)</td>
+<td>dirt</td>
+</tr>
+<tr>
+<td>where vehicles leave the pavement</td>
+<td>dirt, on the shoulder and across the verge</td>
+</tr>
+</tbody>
+</table></div>
+<p>Notes on doing it:</p>
+<ul>
+<li><strong>Gravel is the crushed-stone road layer, not river pebbles.</strong> See
+  <a href="colour.html#plan-the-four-layers-before-you-paint">Plan the four layers</a>. If the
+  map&rsquo;s four layers are already spoken for, the gravel needs a second material on
+  the blocks that hold it.</li>
+<li><strong>Clear the plants where you paint.</strong> Dirt paint with grass and bushes still
+  growing through it looks like nothing happened. Set the plant distribution maps to
+  zero over every apron, drive, lot and working yard.</li>
+<li><strong>Paint under the model too.</strong> Dirt under paths, decks and the foot of stairs
+  keeps grass from poking through them, a habit from remoh667&rsquo;s lessons.</li>
+<li><strong>Use slab models for concrete.</strong> A walk or a garage apron made of concrete slab
+  models reads better than any paint. Look through the model packs you already have
+  before reaching for a stand-in.</li>
+<li><strong>Route drives, do not rule them.</strong> A drive follows the easy line to the road. A
+  straight line from the door to the centerline is the mark of a script.</li>
+</ul>
+<p><strong>Then clutter, by the hundreds.</strong> The same review asked for much more of it: more
+wood and more boxes at the lumber yard, shipping crates, outhouses, old tires, and
+drums stacked behind the shop. What works behind and beside working buildings:</p>
+<ul>
+<li>drum stacks behind shops</li>
+<li>tire stacks, flat tires on the ground and a few leaning on a wall</li>
+<li>pallets, crates and shipping containers</li>
+<li>lumber and firewood</li>
+<li>an outhouse or portable toilet at a work site</li>
+<li>a trash bin by every dwelling</li>
+</ul>
+<p>Use the counts and habits in <a href="#how-yard-props-really-sit">How yard props really sit</a>,
+and check every base-game model&rsquo;s textures first: several of the obvious cargo
+models draw glowing red in this game. The list is on
+<a href="models.html#models-that-draw-glowing-red">Models</a>.</p>
+<p>The gravel drives, the dirt lots and the clutter described here were written to a
+map by script and verified in its files. They had not been reviewed in the editor
+when this was written.</p>
+<h2 id="farms-follow-the-land">Farms follow the land<a class="headerlink" href="#farms-follow-the-land" title="Permanent link">#</a></h2>
+<p>A farm laid out by finding the largest level rectangles and filling them was
+described, by someone who grew up on plains farms, as a game of pin the farm on the
+map. The faults were specific: furrows ran straight up and down a 28 ft (8.5 m)
+fall, one field crossed the shoulder of a hill, and the yard had no reason to be
+where it was. Farmers plot their fields by the landscape and place their house and
+shop for ease of access and for protection from the weather.</p>
+<p><strong>Read the land first, and say what it is:</strong> hill, nose, bench, bottom, wet spots.
+Then:</p>
+<ul>
+<li><strong>Fields take the shape of the tillable ground.</strong> Their edges are the breaks of
+  slope, the setback from water, and the draws. No straight clipped edges that
+  ignore the ground.</li>
+<li><strong>Rows follow the contour,</strong> across the fall, with turning passes at the ends.</li>
+<li><strong>Steep, lumpy or wet ground stays in grass</strong> as pasture.</li>
+<li><strong>The yard goes on a dry rise, near the access road, and sheltered:</strong> in the lee
+  of a hill or behind a shelterbelt of trees on the windward sides. The house stands
+  upwind of the barn. The shop and the barn share one open yard.</li>
+<li><strong>A plowed field has a fence all the way around it.</strong> Never fence empty ground.</li>
+<li><strong>The yard is fenced off from the field, with a swing gate between them,</strong> because
+  sooner or later a truck has to be pulled out of the mud. A second swing gate
+  stands where the road enters the yard.</li>
+<li><strong>The entrance comes from where the creek is easy to cross:</strong> far upstream, narrow,
+  with level banks, even if that makes the farm road long.</li>
+<li><strong>Stock gets its own fences:</strong> pasture, a corral at the barn, and a fence between
+  pasture and crop.</li>
+</ul>
+<p>Draw the plan over contour lines, label it, and have it looked at before writing
+anything to the map. People who know farms see what is wrong at once, and it is
+cheaper to hear it about a drawing.</p>
+<p>The contour rows, the shelterbelt and the wind direction used on the farms above are
+readings of that criticism, supported by aerial imagery of real valley farms and by
+windbreak guidance for farmsteads. The rules on fencing fields, the gates and the
+entrance are the reviewer&rsquo;s own.
+The rebuilt farms had not been reviewed in the editor when this was written.</p>
+<p><strong>A plowed field,</strong> as written to one map and not yet seen in the editor: furrows
+8.2 ft (2.5 m) apart and 8 in (0.20 m) from ridge to trough, turning rows at both
+ends, dirt paint over the whole field, the plant distribution maps cleared, and quick
+mud on top. A farm field is also a good place for driving trouble: all mud with a
+few deeper spots, and a fence a player can break through as a shortcut.</p>
+<p><strong>Farm props the base game lacks.</strong> Expeditions has no hay bale, and its <code>tractor</code>
+class has no mesh, so a farm needs custom models for both. For bales, a few single
+bales are enough if you also build <strong>stacks as single props</strong>: rows, pyramids and
+bricks assembled from the single bales, each bale given a small random roll, turn
+and offset so the stack looks a little haphazard. Size a stack to the deck it will
+sit on; the game&rsquo;s truck flatbeds are 8.5 ft (2.6 m) wide and 9.2, 17.3 or 25.8 ft
+(2.79, 5.27 or 7.87 m) long, read from their mesh headers. When you roll a bale in
+a stack, turn it about its center; rolling about a bottom origin pushed one set of
+rows 11 ft (3.4 m) wide.</p>
+<h2 id="writing-a-built-place-by-script">Writing a built place by script<a class="headerlink" href="#writing-a-built-place-by-script" title="Permanent link">#</a></h2>
+<p>The file rules are on
+<a href="models.html#where-placed-models-are-stored">Models</a>. The ones that matter most
+here:</p>
+<ul>
+<li><strong>Bare LF line endings</strong> in every subgroup file, or the whole group is ignored
+  without a warning.</li>
+<li><strong>Under about 3,000 models per group.</strong> A town with its clutter passes that
+  quickly. Split by place: one group per property or per street.</li>
+<li><strong>No backup files in <code>subgroups\</code>.</strong> The editor loads every file there.</li>
+<li><strong>Custom models are <code>Brand="&lt;name&gt;\Media"</code>,</strong> or each one is a red box.</li>
+<li><strong>Only add.</strong> Put everything new in groups of its own, named for the place, and
+  never move or delete a model that was already on the map.</li>
+<li><strong>Once the map has been saved in the editor with your groups in it, they are no
+  longer yours to regenerate.</strong> Running the builder again erases every hand
+  correction made since. Make later changes as new groups.</li>
+<li><strong>Stage first.</strong> Build the files to a staging folder, run the checks, draw the
+  plan, and write to the map only with the editor and the game closed.</li>
+</ul>
+<p>The checks worth automating, each from a fault above:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Fails when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>water</td>
+<td>any lot within 20 ft (6 m) of the water outline, any lane within 16 ft (5 m)</td>
+</tr>
+<tr>
+<td>level</td>
+<td>the ground falls measurably under any building footprint</td>
+</tr>
+<tr>
+<td>floating</td>
+<td>a model&rsquo;s lowest corner is clear of the ground</td>
+</tr>
+<tr>
+<td>buried</td>
+<td>a prop is sunk more than you set it, or a building&rsquo;s door bottom is under ground</td>
+</tr>
+<tr>
+<td>overlap</td>
+<td>two footprints intersect, including models that were already on the map</td>
+</tr>
+<tr>
+<td>clearance</td>
+<td>a vehicle is within 3 ft (1 m) of a building&rsquo;s full outline, or in front of a bay door</td>
+</tr>
+<tr>
+<td>road and fence</td>
+<td>a footprint is on a road band or across a fence line</td>
+</tr>
+<tr>
+<td>names</td>
+<td>a custom <code>Brand</code> without <code>\Media</code>, or a base-game model with a missing mesh or texture</td>
+</tr>
+<tr>
+<td>line endings</td>
+<td>any CRLF in a file you wrote</td>
+</tr>
+</tbody>
+</table></div>
+<p>Then draw the result from above, over the water and the roads, and look at it.</p>
+<h2 id="what-is-not-known-yet">What is not known yet<a class="headerlink" href="#what-is-not-known-yet" title="Permanent link">#</a></h2>
+<ul>
+<li>how the corrected town, farms, paint and clutter look in the editor and in a
+  running game; they were verified in the files only</li>
+<li>whether the contour-row, shelterbelt and wind readings match what a farmer would
+  lay out</li>
+<li>whether a second ground material written by file, used here for gravel, is
+  accepted by the editor (see <a href="colour.html#where-the-paint-is-stored">Color and textures</a>)</li>
+<li>the plowed-field recipe in the editor and under a truck</li>
+</ul></article>
+
+      <nav class="seq" aria-label="Previous and next page">
+<a class="seq-prev" href="../30-dressing/models.html"><span>Previous</span>Models, rocks and cliffs</a><a class="seq-next" href="../30-dressing/making-models.html"><span>Next</span>Making and importing your own models</a>      </nav>
+  </main>
+
+  <aside class="onthispage" aria-label="On this page">
+    <p>On this page</p>
+    <div class="toc">
+<ul>
+<li><a href="#before-any-building-goes-down">Before any building goes down</a></li>
+<li><a href="#stay-out-of-the-water">Stay out of the water</a></li>
+<li><a href="#a-flat-level-lot-for-every-property">A flat, level lot for every property</a></li>
+<li><a href="#clear-the-buildings-full-outline">Clear the building&rsquo;s full outline</a></li>
+<li><a href="#every-building-needs-a-visible-reason">Every building needs a visible reason</a></li>
+<li><a href="#how-yard-props-really-sit">How yard props really sit</a></li>
+<li><a href="#ground-that-looks-used">Ground that looks used</a></li>
+<li><a href="#farms-follow-the-land">Farms follow the land</a></li>
+<li><a href="#writing-a-built-place-by-script">Writing a built place by script</a></li>
+<li><a href="#what-is-not-known-yet">What is not known yet</a></li>
+</ul>
+</div>
+
+  </aside>
+
+</div>
+
+<footer class="sitefoot">
+  <p>
+    A community guide to building maps for <em>Expeditions: A MudRunner Game</em>.
+    Not affiliated with or endorsed by Saber Interactive. Facts here are checked
+    against the editor's own type schema and against working maps; where a claim has
+    not been proven in a running game it says so.
+  </p>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById("theme");
+  btn.addEventListener("click", function () {
+    var cur = root.getAttribute("data-theme");
+    if (!cur) {
+      cur = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    var next = cur === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+
+  var menu = document.getElementById("menu");
+  var side = document.getElementById("sidebar");
+  menu.addEventListener("click", function () {
+    var open = side.classList.toggle("open");
+    menu.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+
+  var q = document.getElementById("q");
+  var out = document.getElementById("results");
+  var idx = null;
+
+  function load() {
+    if (idx) return Promise.resolve(idx);
+    return fetch("../search.json").then(function (r) { return r.json(); })
+      .then(function (j) { idx = j; return j; });
+  }
+  q.addEventListener("focus", load);
+
+  function score(page, terms) {
+    var t = page.t.toLowerCase(), s = (page.s || "").toLowerCase(), x = (page.x || "").toLowerCase();
+    var total = 0;
+    for (var i = 0; i < terms.length; i++) {
+      var k = terms[i];
+      if (!k) continue;
+      var hit = 0;
+      if (t.indexOf(k) > -1) hit += 12;
+      if (s.indexOf(k) > -1) hit += 4;
+      if (x.indexOf(k) > -1) hit += 1;
+      if (!hit) return 0;          // every term must appear somewhere
+      total += hit;
+    }
+    return total;
+  }
+
+  function render(list) {
+    if (!list.length) {
+      out.innerHTML = '<p class="nohit">Nothing matched. Try a shorter word.</p>';
+      out.hidden = false;
+      return;
+    }
+    out.innerHTML = list.map(function (p) {
+      return '<a href="../' + p.u + '"><strong>' + p.t + '</strong>' +
+             '<em>' + p.p + '</em>' + (p.s ? '<span>' + p.s + '</span>' : '') + '</a>';
+    }).join("");
+    out.hidden = false;
+  }
+
+  q.addEventListener("input", function () {
+    var v = q.value.trim().toLowerCase();
+    if (v.length < 2) { out.hidden = true; return; }
+    load().then(function (pages) {
+      var terms = v.split(/\s+/);
+      var hits = pages.map(function (p) { return { p: p, n: score(p, terms) }; })
+                      .filter(function (h) { return h.n > 0; })
+                      .sort(function (a, b) { return b.n - a.n; })
+                      .slice(0, 8)
+                      .map(function (h) { return h.p; });
+      render(hits);
+    });
+  });
+
+  document.addEventListener("click", function (e) {
+    if (!out.contains(e.target) && e.target !== q) out.hidden = true;
+  });
+  q.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { out.hidden = true; q.blur(); }
+  });
+})();
+</script>
+
+
+<script>
+/* Keep the sidebar where the reader left it.
+   Every page is its own HTML file, so the nav is re-created on each
+   navigation and starts at the top. Scrolling back down to pick the next
+   module makes a 14-page appendix tedious. Persist the offset for the tab. */
+(function () {
+  var nav = document.getElementById('sidebar');
+  if (!nav) return;
+  var KEY = 'guide.sidebar.scroll';
+  try {
+    var saved = sessionStorage.getItem(KEY);
+    if (saved !== null) nav.scrollTop = parseInt(saved, 10) || 0;
+  } catch (e) {}
+  var pending = null;
+  nav.addEventListener('scroll', function () {
+    if (pending) return;
+    pending = setTimeout(function () {
+      pending = null;
+      try { sessionStorage.setItem(KEY, String(nav.scrollTop)); } catch (e) {}
+    }, 120);
+  }, {passive: true});
+  /* save immediately on the way out, so a click is never missed */
+  nav.addEventListener('click', function () {
+    try { sessionStorage.setItem(KEY, String(nav.scrollTop)); } catch (e) {}
+  }, true);
+  /* and bring the current page into view if it is off-screen */
+  var cur = nav.querySelector('a[aria-current], a.current, .current a');
+  if (cur && cur.getBoundingClientRect) {
+    var r = cur.getBoundingClientRect(), n = nav.getBoundingClientRect();
+    if (r.top < n.top || r.bottom > n.bottom) {
+      cur.scrollIntoView({block: 'center'});
+    }
+  }
+})();
+</script>
+</body>
+</html>

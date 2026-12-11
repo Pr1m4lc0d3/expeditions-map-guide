@@ -9,7 +9,7 @@ summary: The see-through engine the game shows at start-up sits at the truck's e
 
 Start a truck in Expeditions and a see-through engine flashes up in its engine bay. It shows again
 when the engine takes damage. On a truck you have built or brought in from somewhere else, that
-ghost often appears in the wrong place: out past the grille, floating above the hood, or 20 cm off
+ghost often appears in the wrong place: out past the grille, floating above the hood, or 7.9 in (20 cm) off
 to one side.
 
 The fix is one line in the truck's class file. The hard part is knowing which line, because the two
@@ -39,7 +39,7 @@ parser fills from `<Sounds Origin>`.
 
 !!! warning "Two settings that look right and do nothing"
     **`<Steam Origin>`** places the radiator steam, not the ghost. Moving it left the ghost exactly
-    where it was. Stock trucks put their steam all over the place: one stock truck's sits 6 cm behind
+    where it was. Stock trucks put their steam all over the place: one stock truck's sits 2.4 in (6 cm) behind
     the truck's own origin, two meters from its engine.
 
     **The engine `<DamageArea>`** is the box that takes engine damage in a crash. On every stock
@@ -48,7 +48,7 @@ parser fills from `<Sounds Origin>`.
 
 Coordinates are the truck's own space, in meters: **x forward, y up, z to the side**. `z` is not
 always 0 on a ported truck: one ported Jeep carried a sound origin of `(0.81; 0.779; -0.2)`, which
-is why its ghost sat 20 cm to one side.
+is why its ghost sat 7.9 in (20 cm) to one side.
 
 ## Why a new body gets it wrong
 
@@ -63,9 +63,9 @@ their own origin so they can go in any truck:
 
 | Mesh | Size at scale 1 (length x height x width) | Reaches, from the origin |
 |---|---|---|
-| `env/engine_small` | 0.66 x 0.64 x 0.56 m | 0.28 back, 0.38 forward, 0.33 down, 0.31 up |
-| `env/engine_default` | 1.12 x 0.66 x 0.67 m | 0.40 back, 0.72 forward, 0.43 down, 0.23 up |
-| `env/engine_big` | 1.47 x 0.66 x 0.95 m | 0.48 back, 0.99 forward, 0.43 down, 0.23 up |
+| `env/engine_small` | 26 x 25 x 22 in (0.66 x 0.64 x 0.56 m) | 0.28 back, 0.38 forward, 0.33 down, 0.31 up |
+| `env/engine_default` | 44 x 26 x 26 in (1.12 x 0.66 x 0.67 m) | 0.40 back, 0.72 forward, 0.43 down, 0.23 up |
+| `env/engine_big` | 58 x 26 x 37 in (1.47 x 0.66 x 0.95 m) | 0.48 back, 0.99 forward, 0.43 down, 0.23 up |
 
 The origin is not the middle of the model. The default engine reaches almost twice as far forward
 as back and sits mostly below its origin, so placing the origin "in the middle of the bay" puts the
@@ -101,20 +101,20 @@ pak (with the game closed), and `--raise`, `--lower` and `--forward` nudge it af
 How it finds the bay:
 
 - **Nose**: the front-most bodywork that reaches near hood height. Bumpers, winches and bull bars
-  sit lower and further out, and a winch bumper once put one truck's "front" 18 cm ahead of its grille.
+  sit lower and further out, and a winch bumper once put one truck's "front" 7.1 in (18 cm) ahead of its grille.
 - **Windshield base**: the front edge of the glass near the center line, from just under the hood
   up. Headlight lenses are glass too, but they sit lower and further out.
-- **Bay**: from 10 cm ahead of the windshield base to 15 cm behind the nose.
+- **Bay**: from 3.9 in (10 cm) ahead of the windshield base to 5.9 in (15 cm) behind the nose.
 
-On the two trucks tested, the suggested front-to-back place landed within 2.5 cm of the place the
+On the two trucks tested, the suggested front-to-back place landed within 0.98 in (2.5 cm) of the place the
 owner settled on by eye. **Height is a look, not a measurement.** On those same two trucks the
-owner chose the ghost's top about 25 cm under the hood line on one and 8 cm under on the other, so
+owner chose the ghost's top about 9.8 in (25 cm) under the hood line on one and 3.1 in (8 cm) under on the other, so
 the tool's height is only a starting point: check it in game and nudge.
 
 !!! tip "Converted meshes do not agree on where a part's vertices are"
     In some mod meshes a part's vertices are stored relative to its frame's whole parent chain (one
     truck's body sat a meter too low read raw). In others they are already in truck space (another
-    truck's body landed 1.2 m outside its own mesh when the chain was applied). The tool takes,
+    truck's body landed 3.9 ft (1.2 m) outside its own mesh when the chain was applied). The tool takes,
     for each part, whichever reading keeps the most vertices inside the bounds in the mesh's own
     header, which is the box the game itself uses.
 

@@ -57,6 +57,9 @@
         <li>
           <a href="../00-start/downloads.html">Downloads</a>
         </li>
+        <li>
+          <a href="../00-start/building-order.html">The order to build a map in</a>
+        </li>
       </ul>
     </section>
     <section>
@@ -78,6 +81,9 @@
           <a href="../20-land/water.html">Rivers, lakes and waterfalls</a>
         </li>
         <li>
+          <a href="../20-land/streams-and-ponds.html">Streams, ponds and drainage</a>
+        </li>
+        <li>
           <a href="../20-land/real-terrain.html">Using real-world terrain</a>
         </li>
       </ul>
@@ -89,6 +95,9 @@
           <a href="../30-dressing/models.html">Models, rocks and cliffs</a>
         </li>
         <li>
+          <a href="../30-dressing/built-places.html">Built places - homes, farms, shops and towns</a>
+        </li>
+        <li>
           <a href="../30-dressing/making-models.html">Making and importing your own models</a>
         </li>
         <li>
@@ -96,10 +105,10 @@
         </li>
         <li>
           <a href="../30-dressing/fence-lines.html">Breakable fences and guardrails from a line</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../30-dressing/colour.html">Color and textures</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../30-dressing/sound.html">Music and sound</a>
         </li>
@@ -119,10 +128,10 @@
         </li>
         <li>
           <a href="../40-zones/construction-zones.html">Construction zones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../40-zones/discoverability.html">Hiding and revealing zones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../40-zones/gateways.html">Gateways between maps</a>
         </li>
@@ -133,7 +142,7 @@
       <ul>
         <li>
           <a href="../50-missions/objective-system-map.html">The objective system map</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../50-missions/objectives-overview.html">Objectives in one page</a>
         </li>
@@ -407,7 +416,7 @@ change one thing from your drone, and test. The copy that stops driving names th
 </tr>
 </tbody>
 </table></div>
-<p>Keep the body&rsquo;s collision box about 6 cm above the tops of the tires, or it grabs the tires. Then
+<p>Keep the body&rsquo;s collision box about 2.4 in (6 cm) above the tops of the tires, or it grabs the tires. Then
 put any body you like on top as the drawn mesh.</p>
 <h2 id="4-stop-the-ruts">4. Stop the ruts<a class="headerlink" href="#4-stop-the-ruts" title="Permanent link">#</a></h2>
 <p>At this point the drone drives, but on dirt, grass and mud it digs a trench and sinks. The cause is
@@ -417,13 +426,13 @@ nothing in a class file reaches them:</p>
 <li><strong>Mud sink.</strong> A tire sinks half the painted mud&rsquo;s thickness before the mud starts holding it up.
   That&rsquo;s a few centimeters for any truck, and most of a small tire.</li>
 <li><strong>Ground digging.</strong> Each contact on soft ground can lower the ground under the tire by up to
-  15.6 cm.</li>
-<li><strong>The rut stamp.</strong> The mark pressed into mud is never smaller than 0.3 m wide and 0.4 m in radius,
+  6.1 in (15.6 cm).</li>
+<li><strong>The rut stamp.</strong> The mark pressed into mud is never smaller than 12 in (0.3 m) wide and 16 in (0.4 m) in radius,
   however small the tire. Normal soil often carries a thin layer of mud you can&rsquo;t see, so this fires
   even where the ground looks dry.</li>
 </ul>
 <p><strong>Do this:</strong> four small patches to <code>Expeditions.exe</code> that scale those amounts to the tire. They act
-only on tires under 0.33 m in radius (the stock drone&rsquo;s tire), so every truck and stock drone runs
+only on tires under 13 in (0.33 m) in radius (the stock drone&rsquo;s tire), so every truck and stock drone runs
 exactly as before.</p>
 <ol>
 <li>The mud sink shrinks with the tire, by (radius ÷ 0.33)⁴.</li>

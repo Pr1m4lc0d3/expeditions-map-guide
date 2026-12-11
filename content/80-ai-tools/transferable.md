@@ -105,7 +105,7 @@ floating above the ground or buried in it, the tool reported:
 
 A clean bill of health. After reading the elevation from the map descriptor
 instead of assuming it, the same command on the same unchanged files reported
-**6,637 buried over 0.30 m and 2,425 floating over 0.10 m, worst 2.12 m.**
+**6,637 buried over 12 in (0.30 m) and 2,425 floating over 3.9 in (0.10 m), worst 7 ft (2.12 m).**
 
 The bug had been silently corrupting object placement across eleven of twelve
 maps for as long as the tools existed, and it had been reporting zero defects
@@ -150,7 +150,7 @@ chased its own output. The process diverges, and one pass is the best it gets.
 Two things transfer. **Write the measurement before the fix**, so "better" is a
 number rather than an impression. And know the floor: heights here are 16-bit
 floats over the map's elevation, which puts the smallest representable step at
-25 cm on a 512 m map, so a perfectly graded road still measures about 0.12 m of
+9.8 in (25 cm) on a 1,680 ft (512 m) map, so a perfectly graded road still measures about 4.7 in (0.12 m) of
 roughness. Four of those passes were spent chasing quantisation.
 
 ## One backup is correct for one change and wrong for a loop

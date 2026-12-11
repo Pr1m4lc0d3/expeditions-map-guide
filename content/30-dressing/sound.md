@@ -81,6 +81,10 @@ The main pak carries the table and no audio at all. The audio lives in the
 per-platform pak, in that platform's codec: `.wav` for `_pc`, `.mp3` for the
 PlayStation variants, `.xma` for the Xbox variants.
 
+The two paks are also stored differently. In a working map's eight paks the main
+pak's members are stored uncompressed and the platform audio paks are deflated.
+Match whichever pak you are adding to.
+
 ## Format
 
 Every music track the game ships is 16-bit stereo PCM. Sample rate is not
@@ -106,6 +110,27 @@ and nothing reports it.
 If you script your packing, re-inject after every pack. The agent toolkit does
 this with `install_music.py <level> --reapply`.
 
+## Installing a track with the tool
+
+`install_music.py` in the toolkit's map-tools does all three placements: your local
+copy, the table, and both pak members.
+
+```
+python install_music.py level_my_map --track my_track.wav            dry run
+python install_music.py level_my_map --track my_track.wav --apply    write
+```
+
+- Without `--apply` it only reports what it would do.
+- `--name` sets the slug; left out, it comes from the file name.
+- `--windows` takes clock windows as `start-end,start-end`. Left out, one track is
+  given two windows that cover the whole day.
+- `--skip-pak` writes your local copy only, which means the mod is silent for
+  everyone else.
+- It does not re-encode. A track that is not 16-bit stereo PCM is reported, not
+  converted.
+
+See [The toolkit](../80-ai-tools/toolkit.html).
+
 ## Two things that will delist your map
 
 Both come from editing a pak directly, and both fail with no error at all.
@@ -120,6 +145,11 @@ archive.** On an untouched shipped map, 19 of 31 member names come back altered.
 Rebuild the pak from those names and the game can no longer find those members.
 The map then vanishes from the level list with no error, no log line and no crash
 dump.
+
+It does the same when it writes. On Windows, creating a `ZipInfo` with a name that
+contains a backslash stores a forward slash instead. Set the entry's `filename`
+after creating it, and take the existing names from the archive's central directory
+rather than from `zipfile`'s own list.
 
 Level paks are also padded to a multiple of 4096 bytes. One that ends flush is
 not listed.

@@ -57,6 +57,9 @@
         <li>
           <a href="../00-start/downloads.html">Downloads</a>
         </li>
+        <li>
+          <a href="../00-start/building-order.html">The order to build a map in</a>
+        </li>
       </ul>
     </section>
     <section>
@@ -78,6 +81,9 @@
           <a href="../20-land/water.html">Rivers, lakes and waterfalls</a>
         </li>
         <li>
+          <a href="../20-land/streams-and-ponds.html">Streams, ponds and drainage</a>
+        </li>
+        <li>
           <a href="../20-land/real-terrain.html">Using real-world terrain</a>
         </li>
       </ul>
@@ -89,6 +95,9 @@
           <a href="../30-dressing/models.html">Models, rocks and cliffs</a>
         </li>
         <li>
+          <a href="../30-dressing/built-places.html">Built places - homes, farms, shops and towns</a>
+        </li>
+        <li>
           <a href="../30-dressing/making-models.html">Making and importing your own models</a>
         </li>
         <li>
@@ -96,10 +105,10 @@
         </li>
         <li>
           <a href="../30-dressing/fence-lines.html">Breakable fences and guardrails from a line</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../30-dressing/colour.html">Color and textures</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../30-dressing/sound.html">Music and sound</a>
         </li>
@@ -119,10 +128,10 @@
         </li>
         <li>
           <a href="../40-zones/construction-zones.html">Construction zones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../40-zones/discoverability.html">Hiding and revealing zones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../40-zones/gateways.html">Gateways between maps</a>
         </li>
@@ -133,7 +142,7 @@
       <ul>
         <li>
           <a href="../50-missions/objective-system-map.html" aria-current="page">The objective system map</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../50-missions/objectives-overview.html">Objectives in one page</a>
         </li>
@@ -347,17 +356,15 @@
         <p class="eyebrow">Missions</p>
         <h1>The objective system map</h1>
 <p class="lede">Every kind of objective, stage, lock and reward in one place, with how far each has been proven, for planning a story.</p>      </div>
-      <div class="banner">
-        <strong>This page is draft.</strong>
-        It may be incomplete or unverified. Anything marked <em>unverified</em> has not
-        been proven in a running game.
-      </div>
       <article class="prose"><p>This page lists everything a story can be built from, and how sure we are that it works
 on a custom map. Each part has its own page in this section with the detail.</p>
-<div class="admonition warning">
-<p class="admonition-title">This page is a draft</p>
-<p>Much of it is still untested on custom maps. The status column tells you what has
-actually been run.</p>
+<div class="admonition note">
+<p class="admonition-title">How to read the Status column</p>
+<p>Every row says how far that part has been taken, as of December 2026. Only
+PROVEN means it was seen working in a running game on a custom map. Build a
+story&rsquo;s spine from PROVEN parts, and test anything else on a small map
+before a whole campaign depends on it. &ldquo;Failed in test&rdquo; and &ldquo;Do not use&rdquo;
+are results too: those were tried, or are ruled out by Saber.</p>
 </div>
 <div class="table-scroll"><table>
 <thead>
@@ -382,6 +389,10 @@ actually been run.</p>
 <tr>
 <td>ENGINE ONLY</td>
 <td>in the engine&rsquo;s schema but missing from Saber&rsquo;s guide; unknown if mods can use it</td>
+</tr>
+<tr>
+<td>Failed in test</td>
+<td>tried in game on a custom map and it did not do what the field promises</td>
 </tr>
 </tbody>
 </table></div>
@@ -430,7 +441,7 @@ actually been run.</p>
 <td>Contract</td>
 <td><code>contractsSettings</code>, <code>contractType</code> 0</td>
 <td>On the map</td>
-<td>ON A CUSTOM MAP</td>
+<td>PROVEN, paying part rewards</td>
 </tr>
 <tr>
 <td>Task</td>
@@ -453,7 +464,7 @@ actually been run.</p>
 </tbody>
 </table></div>
 <p>A normal Expedition stored on one map already spans maps, so a separate regional
-contract hasn&rsquo;t been needed. PROVEN 11-05.</p>
+contract hasn&rsquo;t been needed. PROVEN, November 2026.</p>
 <p>Every map needs one Expedition and one deploy zone. Give every map a Free Roam too.
 Objective names must be unique across all kinds.</p>
 <h2 id="3-things-a-stage-can-ask-for">3. Things a stage can ask for<a class="headerlink" href="#3-things-a-stage-can-ask-for" title="Permanent link">#</a></h2>
@@ -490,7 +501,7 @@ Objective names must be unique across all kinds.</p>
 <td><code>objectConstruction</code></td>
 <td>Deliver items, fuel, repairs, power; can build a model</td>
 <td><code>zoneToFill[].globalZoneId</code>, <code>inventory</code>, <code>fuelNum</code>, <code>repairsNum</code>, <code>electroNum</code>, <code>model</code></td>
-<td>PROVEN for a quest item; see Traps</td>
+<td>PROVEN for a quest item, part deliveries included; see Traps and <a href="../40-zones/construction-zones.html#a-delivery-that-works">Construction zones</a>. Fuel, repairs and power: DOCUMENTED</td>
 </tr>
 <tr>
 <td><code>truckDelivery</code></td>
@@ -628,7 +639,7 @@ Objective names must be unique across all kinds.</p>
 <tr>
 <td><code>zoneDiscoverability</code></td>
 <td>Hides a zone until found by truck, drone or binoculars</td>
-<td>PROVEN on a deploy zone</td>
+<td>PROVEN on a deploy zone starting <code>NOT_EXPLORED</code>; other states and the specialist requirements DOCUMENTED. See <a href="../40-zones/discoverability.html">Hiding and revealing zones</a></td>
 </tr>
 <tr>
 <td><code>requiredInventory</code></td>
@@ -704,6 +715,11 @@ Objective names must be unique across all kinds.</p>
 <td>ENGINE ONLY</td>
 </tr>
 <tr>
+<td>Unlocking an item for Workshop crafting</td>
+<td>No reward does this. The craft list never consults an unlock</td>
+<td>Not possible: read from the game&rsquo;s scripts, not tested in game</td>
+</tr>
+<tr>
 <td><code>ObjectiveRewardOverlayState</code></td>
 <td>Changes an overlay&rsquo;s state</td>
 <td>ENGINE ONLY</td>
@@ -742,6 +758,11 @@ minigame failures. DOCUMENTED.</p>
 <td><code>description</code>, <code>uiDesc</code></td>
 <td>Listing and objective text, plain text only</td>
 <td>PROVEN</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>The objective&rsquo;s id and also its title. A task&rsquo;s title and the delivery popup&rsquo;s header show the raw saved name, <code>mod_level_&lt;map&gt;_&lt;name&gt;</code></td>
+<td>Seen in game; no way found to replace it</td>
 </tr>
 <tr>
 <td><code>employer</code></td>
@@ -788,15 +809,50 @@ minigame failures. DOCUMENTED.</p>
 <td>Showed the raw key on a map</td>
 <td>Failed in test</td>
 </tr>
+<tr>
+<td><code>texts\strings_english.str</code> in the map pak, keyed by an objective&rsquo;s full saved name</td>
+<td>Title stayed the raw name</td>
+<td>Failed in test</td>
+</tr>
 </tbody>
 </table></div>
-<p>Zones that tell a story without an objective: <code>ZonePropertyNotification</code>,
-<code>ZonePropertyHiddenHint</code>, <code>ZonePropertyWatchpoint</code>. DOCUMENTED or ENGINE ONLY; not tried.</p>
+<p>Zones that tell a story without an objective:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Zone prop</th>
+<th>Effect</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ZonePropertyHiddenHint</code></td>
+<td>A map marker for a Climb, Ford or Shortcut, found by binoculars, drone or in Map mode. See <a href="../40-zones/discoverability.html#climbs-fords-and-shortcuts-hint-zones">Hiding and revealing zones</a></td>
+<td>DOCUMENTED</td>
+</tr>
+<tr>
+<td><code>ZonePropertyNotification</code></td>
+<td>A message when the player enters</td>
+<td>DOCUMENTED</td>
+</tr>
+<tr>
+<td><code>ZonePropertyObjectConstructionInZone</code></td>
+<td>A delivery that builds something with no objective. See <a href="../40-zones/construction-zones.html">Construction zones</a></td>
+<td>ON A CUSTOM MAP; an item delivery was tried and not completed</td>
+</tr>
+<tr>
+<td><code>ZonePropertyWatchpoint</code></td>
+<td>Saber describes it for SnowRunner only</td>
+<td>Not tried</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="7-traps">7. Traps<a class="headerlink" href="#7-traps" title="Permanent link">#</a></h2>
 <ol>
 <li>A lock needs the full saved name. A plain name never clears.</li>
 <li>Start the chain from the region group, or its saved name differs.</li>
-<li>The pack rewrites references to another map as <code>level_&lt;name&gt;</code>. Correct them to <code>mod_level_&lt;name&gt;</code> in the <code>.pak</code> after every pack.</li>
+<li>The pack rewrites references to another map as <code>level_&lt;name&gt;</code>. They must read <code>mod_level_&lt;name&gt;</code> in the <code>.pak</code>; run <code>after_pack.py</code> after every pack and it corrects them. See <a href="../70-shipping/packing.html#after-every-pack-the-fix-then-the-check">Packing your map</a>.</li>
 <li>Every stage needs one required substage.</li>
 <li>A dangling zone reference hangs the Deploy screen.</li>
 <li>A null <code>localOffsetScoutingAreaRelativeZone</code> crashes.</li>
@@ -805,14 +861,29 @@ minigame failures. DOCUMENTED.</p>
 <li>Hidden editor fields survive a pack, so they can be written in the JSON.</li>
 <li><strong>A delivery checks the item type, and a blank id means the type&rsquo;s default item.</strong> A
     plain <code>Quest_item</code> (type 14) completes with a blank <code>invId</code>, as vanilla writes it. A
-    custom item needs its id in <code>invId</code> and a small game patch, tested in game 2026-11-06.
+    custom item needs its id in <code>invId</code> and a small game patch, which makes it PC only.
+    Proven in game in November 2026: a task delivering three of a custom item finished,
+    with part deliveries, and paid its stage reward.
     See <a href="../60-custom/items.html#delivering-a-custom-item">Delivering a custom item</a>. The
-    zone it is collected from needs the item&rsquo;s id to spawn it.</li>
+    zone it is collected from needs the item&rsquo;s id to spawn it. A type with no default
+    item faults the script on the key press.</li>
 <li><strong>A Task inside a region saves under both names</strong>, <code>mod_level_&lt;name&gt;_&lt;task&gt;</code> and
     <code>mod_&lt;regionId&gt;_&lt;task&gt;</code>. A lock on the map name is proven. An Expedition saves under the group it
     was started from.</li>
 <li>Schema enum listings repeat the first value, so a saved number is the listed index
     minus one: <code>contractType</code> 1 is EXPEDITION.</li>
+<li><strong>Collect and deliver belong in one stage, with the collect optional.</strong> A stage of
+    only optional substages is prohibited, and a required collect cannot close for a
+    player who already holds the items. One stage, optional <code>takeInventory</code>, required
+    <code>objectConstruction</code>: proven.</li>
+<li><strong>The delivery popup counts delivered / needed, not what is on the truck.</strong> It reads
+    0/3 on arrival with all three items aboard. That is correct.</li>
+<li><strong>An objective cannot make an item craftable.</strong> Hand a story item over through a
+    zone: storage opened by <code>ObjectiveRewardOpenZoneProperties</code>, or a loot zone.</li>
+<li><strong>Test on a spare save slot.</strong> A finished objective is finished in that save, so
+    a retest needs a save from before it; and a new game started in the first slot
+    replaces your real one. See
+    <a href="../70-shipping/packing.html#testing-without-losing-your-save">Testing without losing your save</a>.</li>
 </ol>
 <h2 id="8-story-patterns">8. Story patterns<a class="headerlink" href="#8-story-patterns" title="Permanent link">#</a></h2>
 <div class="table-scroll"><table>
@@ -875,6 +946,21 @@ minigame failures. DOCUMENTED.</p>
 <td>PROVEN</td>
 </tr>
 <tr>
+<td>Barn find</td>
+<td>The same, then <code>ObjectiveRewardUnlock</code> so the hauled truck goes on sale</td>
+<td>PROVEN</td>
+</tr>
+<tr>
+<td>Fetch quest</td>
+<td>One stage: optional <code>takeInventory</code>, required <code>objectConstruction</code>, money reward</td>
+<td>PROVEN; a custom item needs the game patch</td>
+</tr>
+<tr>
+<td>Scouted route</td>
+<td><code>ZonePropertyHiddenHint</code> zones on climbs, fords and shortcuts</td>
+<td>DOCUMENTED</td>
+</tr>
+<tr>
 <td>Side jobs</td>
 <td>Tasks at giver zones</td>
 <td>PROVEN</td>
@@ -885,7 +971,16 @@ minigame failures. DOCUMENTED.</p>
 <td>DOCUMENTED</td>
 </tr>
 </tbody>
-</table></div></article>
+</table></div>
+<h2 id="9-what-the-objective-tool-can-write">9. What the objective tool can write<a class="headerlink" href="#9-what-the-objective-tool-can-write" title="Permanent link">#</a></h2>
+<p>The toolkit&rsquo;s <code>build_objectives.py</code> (in <code>map-tools</code>) writes a story from one plan file:
+Expeditions, Contracts, Tasks with giver zones, Free Roam, <code>visitAllZones</code>,
+<code>takeInventory</code>, <code>objectConstruction</code> deliveries, <code>truckDelivery</code>, several jobs in one
+stage, locks, hidden camps, and money, base, truck and part rewards, on the objective or
+on one stage.</p>
+<p>It does not write <code>scoutingInfo</code>, <code>minigameInfo</code>, seismic stages, Model Building
+Settings, fake zones, search areas or the remaining rewards. Those are set in the
+editor&rsquo;s objective plugin. Run <code>check_objectives.py</code> on the result either way.</p></article>
 
       <nav class="seq" aria-label="Previous and next page">
 <a class="seq-prev" href="../40-zones/gateways.html"><span>Previous</span>Gateways between maps</a><a class="seq-next" href="../50-missions/objectives-overview.html"><span>Next</span>Objectives in one page</a>      </nav>
@@ -908,6 +1003,7 @@ minigame failures. DOCUMENTED.</p>
 <li><a href="#6-presentation">6. Presentation</a></li>
 <li><a href="#7-traps">7. Traps</a></li>
 <li><a href="#8-story-patterns">8. Story patterns</a></li>
+<li><a href="#9-what-the-objective-tool-can-write">9. What the objective tool can write</a></li>
 </ul>
 </div>
 

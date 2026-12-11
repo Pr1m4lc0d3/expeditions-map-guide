@@ -48,10 +48,20 @@ arriving trucks do not collide with the ground. <span class="prov prov-doc">docu
 Put them on reasonably flat ground too. The working maps use a locator 33 ft by
 33 ft (10 m by 10 m) with a `Height` of 2.
 
-!!! danger "Keep `Height` low"
-    Deploy zones on working maps have a `Height` of 2 to 4. A zone with a `Height` of 15
-    destroyed the truck as it deployed. Copy zone settings from a map that works, never
-    from a test map.
+!!! danger "Set `Height` to 2"
+    `Height` is a property of the zone locator, set in the editor and stored in
+    the map's zone XML as `Height="2"`. Five working maps were read in
+    November 2026: three use 2 on every deploy zone and two use 4. A deploy
+    zone with a `Height` of 15 destroyed the truck as it deployed.
+
+    **Use 2.** The 15 came from copying a zone out of a scratch test map whose
+    zones had never been deployed on. Copy zone settings from a map that has
+    been played, never from a test map.
+
+    **To check:** search the map's zone XML for `Height=` before you pack and
+    read every deploy zone's value. After the pack, deploy once
+    [on a test save slot](../70-shipping/packing.html#testing-without-losing-your-save)
+    and look at the truck's damage before driving off.
 
 ### Medium or small: `defaultDeployPoint` picks the model
 
@@ -136,8 +146,8 @@ zone to both. What happens when one is missing has not been tested here.
 
 | Base | Placement zone |
 |---|---|
-| Main base | 10 x 10 m |
-| Outpost | 7 x 7 m |
+| Main base | 33 x 33 ft (10 x 10 m) |
+| Outpost | 23 x 23 ft (7 x 7 m) |
 
 <span class="prov prov-doc">documented</span> These match the medium and small
 models.
@@ -202,6 +212,7 @@ module built at the outpost makes it free.
 ## Checklist
 
 - one deploy zone with `defaultDeployPoint` on, sitting just above flat ground
+- `Height` 2 on every deploy zone
 - an Id with no spaces, identical in the editor and in Zone Settings
 - `zoneDiscoverability` left empty unless you mean the player to find the zone
 - for a Base module: a storage prop with `isAtDeployZone`, `alwaysSpawn` and a
@@ -210,3 +221,13 @@ module built at the outpost makes it free.
 - for each module slot: an empty placement zone, an interaction zone with
   `ZonePropertyBaseBuilding` linking to it, and a `fobModulesZones` record naming both
 - after packing, check every zone still has its props
+  ([`check_pack.py`](../70-shipping/packing.html#after-every-pack-the-fix-then-the-check))
+
+## The Deploy screen preview and custom models
+
+The 3D preview behind the Deploy screen can show red boxes where your custom
+models stand and bare roadbeds where your custom road overlays run. That is not
+a fault in the map. The preview looks up the map's custom classes before the
+game registers them, which happens when the player presses Deploy; measured in
+a running game in November 2026. The map itself draws them, provided the
+after-pack fix has run.

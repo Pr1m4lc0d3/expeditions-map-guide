@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vegetation and distributions &middot; Expeditions Map Making</title>
-<meta name="description" content="Scattering plants and objects across a map without placing every one by hand."><link rel="preconnect" href="https://fonts.googleapis.com">
+<meta name="description" content="Scattering plants and objects across a map without placing every one by hand, painting whole plant communities instead of single plants, and keeping the layers from bloating the map."><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/guide.css">
@@ -57,6 +57,9 @@
         <li>
           <a href="../00-start/downloads.html">Downloads</a>
         </li>
+        <li>
+          <a href="../00-start/building-order.html">The order to build a map in</a>
+        </li>
       </ul>
     </section>
     <section>
@@ -78,6 +81,9 @@
           <a href="../20-land/water.html">Rivers, lakes and waterfalls</a>
         </li>
         <li>
+          <a href="../20-land/streams-and-ponds.html">Streams, ponds and drainage</a>
+        </li>
+        <li>
           <a href="../20-land/real-terrain.html">Using real-world terrain</a>
         </li>
       </ul>
@@ -89,6 +95,9 @@
           <a href="../30-dressing/models.html">Models, rocks and cliffs</a>
         </li>
         <li>
+          <a href="../30-dressing/built-places.html">Built places - homes, farms, shops and towns</a>
+        </li>
+        <li>
           <a href="../30-dressing/making-models.html">Making and importing your own models</a>
         </li>
         <li>
@@ -96,10 +105,10 @@
         </li>
         <li>
           <a href="../30-dressing/fence-lines.html">Breakable fences and guardrails from a line</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../30-dressing/colour.html">Color and textures</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../30-dressing/sound.html">Music and sound</a>
         </li>
@@ -119,10 +128,10 @@
         </li>
         <li>
           <a href="../40-zones/construction-zones.html">Construction zones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../40-zones/discoverability.html">Hiding and revealing zones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../40-zones/gateways.html">Gateways between maps</a>
         </li>
@@ -133,7 +142,7 @@
       <ul>
         <li>
           <a href="../50-missions/objective-system-map.html">The objective system map</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../50-missions/objectives-overview.html">Objectives in one page</a>
         </li>
@@ -346,7 +355,7 @@
       <div class="page-head">
         <p class="eyebrow">Dressing the map</p>
         <h1>Vegetation and distributions</h1>
-<p class="lede">Scattering plants and objects across a map without placing every one by hand.</p>      </div>
+<p class="lede">Scattering plants and objects across a map without placing every one by hand, painting whole plant communities instead of single plants, and keeping the layers from bloating the map.</p>      </div>
       <article class="prose"><p>A <strong>distribution</strong> grows plants across an area you paint, instead of placing them
 one at a time. It is how forests, grass, scrub and scattered stones get onto a map.
 <span class="prov prov-doc">documented</span></p>
@@ -354,9 +363,11 @@ one at a time. It is how forests, grass, scrub and scattered stones get onto a m
 <p class="admonition-title">How much of this is tested</p>
 <p>Painting distributions with the game&rsquo;s own brushes is Saber&rsquo;s documented
 workflow and is how working maps are dressed. The file layout below was read off
-a working map. Custom plants have been converted and checked standing and swaying
-<strong>in the editor</strong>; whether a packed map carries everything a custom plant needs is
-not yet known.</p>
+working maps. A custom brush built from the game&rsquo;s own plants, with a density map
+written by script, has been seen growing a forest <strong>in the editor</strong>. Sizes,
+spacing values and wind settings were measured in the game&rsquo;s files. Custom plant
+models have been converted and checked standing and swaying in the editor;
+whether a packed map carries everything a custom plant needs has not been tested.</p>
 </div>
 <h2 id="what-a-distribution-is">What a distribution is<a class="headerlink" href="#what-a-distribution-is" title="Permanent link">#</a></h2>
 <p>A distribution joins two things: <span class="prov prov-doc">documented</span></p>
@@ -370,6 +381,46 @@ Saber notes that stones and debris are planted the same way.</p>
 not matter: trees, grass, bushes, pebbles. <strong>Place by hand</strong> anything whose position
 matters to the player, anything a truck should meet in one particular spot, or a
 composed scene. See <a href="models.html">Models, rocks and cliffs</a>.</p>
+<p>Small rocks belong here too. On one mountain map, moving 139,296 small stream-bed
+rocks out of placed models and into a distribution took the placed-model count from
+163,013 to 23,716 (November 2026). <span class="prov prov-unver">measured</span></p>
+<h3 id="the-chain">The chain<a class="headerlink" href="#the-chain" title="Permanent link">#</a></h3>
+<p>Four links stand between a plant and a painted hillside. Knowing which link you are
+looking at is most of the debugging.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Link</th>
+<th>What it is</th>
+<th>Where it lives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. <strong>Brand</strong></td>
+<td>one plant the engine can draw many times</td>
+<td><code>Media\{meshes,classes,textures}\plants\</code> for your own; the game&rsquo;s are in its paks</td>
+</tr>
+<tr>
+<td>2. <strong>Brush</strong></td>
+<td>a named group of brands with a count and sizes</td>
+<td>the game&rsquo;s <code>brushes.xml</code>, plus <code>Media\classes\editor\brushes_custom.xml</code></td>
+</tr>
+<tr>
+<td>3. <strong>Distribution</strong></td>
+<td>binds a list of brushes to one density map</td>
+<td>the level&rsquo;s files, see <a href="#where-it-is-all-stored">Where it is all stored</a></td>
+</tr>
+<tr>
+<td>4. <strong>Density map</strong></td>
+<td>where it grows, one image per terrain tile</td>
+<td><code>Media\prebuild\&lt;level&gt;\data\&lt;col&gt;_&lt;row&gt;\dstr_&lt;map&gt;.tga</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The first three are text. The fourth is a plain image file per tile, which is why
+plants can be placed by script as well as by brush. See
+<a href="#writing-the-density-map-by-script">Writing the density map by script</a>.</p>
 <h2 id="making-one">Making one<a class="headerlink" href="#making-one" title="Permanent link">#</a></h2>
 <div class="step">
 <div class="n">1</div>
@@ -405,6 +456,11 @@ from <strong>Available Brushes</strong> to <strong>Selected Brushes</strong>, an
 </div>
 </div>
 <p><span class="prov prov-doc">documented</span></p>
+<p>After the rebuild, read the editor&rsquo;s <strong>Output</strong> panel. A brush the distribution
+cannot use is reported there and nowhere else, as <code>Brush &lt;name&gt; not found for
+distribution</code>. Three grass brushes that are listed in the game&rsquo;s own <code>brushes.xml</code>
+were refused this way on one map, so a brush being in the list is not proof it will
+grow. <span class="prov prov-unver">measured</span></p>
 <h2 id="painting-density">Painting density<a class="headerlink" href="#painting-density" title="Permanent link">#</a></h2>
 <p>The brush has three modes. <span class="prov prov-doc">documented</span></p>
 <div class="table-scroll"><table>
@@ -467,6 +523,292 @@ Value <code>1.0</code>, Falloff <code>0.07</code>, Autofade off and Randomize on
 <p><strong>The higher the mountain, the smaller the trees.</strong> On distant high ground Saber
 suggests mature trees at a lower scale, so they drop out at a greater distance and
 the mountain&rsquo;s silhouette stays visible longer.</p>
+<h2 id="paint-habitats-not-plants">Paint habitats, not plants<a class="headerlink" href="#paint-habitats-not-plants" title="Permanent link">#</a></h2>
+<p><strong>One painted layer should be a complete plant community: every layer of it, mixed,
+in one stroke.</strong> A real aspen grove is not aspens. It is aspens, young aspens between
+them, shrubs, ferns and flowers, grass, leaf litter, fallen trunks and a few stones.
+Paint only the trees and the result is a park: trunks standing on bare texture.</p>
+<p>The editor&rsquo;s brush list works against this. It is alphabetical and has no pictures,
+so picking single plants one at a time is guesswork, and each single-plant layer you
+add to cover the gap costs disk space (see
+<a href="#every-layer-costs-space-painted-or-not">Every layer costs space</a>). One
+distribution can carry as many brushes as you like, so build the community once and
+paint it as one layer.</p>
+<h3 id="the-layers-of-a-habitat">The layers of a habitat<a class="headerlink" href="#the-layers-of-a-habitat" title="Permanent link">#</a></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>What goes in it</th>
+<th>Shipped brushes of this kind</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trees</td>
+<td>the canopy species</td>
+<td><code>Aspens</code>, <code>Birches</code>, <code>Pines</code>, <code>Firs</code>, <code>Spruces</code></td>
+</tr>
+<tr>
+<td>Small trees</td>
+<td>saplings and understory trees</td>
+<td><code>SmallTreesDry</code>, <code>SmallTreesAriz</code></td>
+</tr>
+<tr>
+<td>Shrubs and ground plants</td>
+<td>bushes, ferns, flowers</td>
+<td><code>Ferns</code></td>
+</tr>
+<tr>
+<td>Grass</td>
+<td>the ground layer between everything else</td>
+<td><code>GrassTallSummerB</code>, <code>GrassTallSpringA</code></td>
+</tr>
+<tr>
+<td>Logs and debris</td>
+<td>fallen trees, stumps, wood chunks</td>
+<td><code>WindthrowMossy</code>, <code>LyingSpruces</code>, <code>Stumps</code>, <code>WoodChunk</code></td>
+</tr>
+<tr>
+<td>Rocks</td>
+<td>loose stone</td>
+<td>the rock and pebble brushes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Not every habitat has all of them. A desert wash has no canopy; a closed spruce
+forest has almost no shrubs.</p>
+<h2 id="assembling-a-habitat-by-hand">Assembling a habitat by hand<a class="headerlink" href="#assembling-a-habitat-by-hand" title="Permanent link">#</a></h2>
+<div class="step">
+<div class="n">1</div>
+<div>
+<h3 id="pick-a-real-place-and-a-season">Pick a real place and a season<a class="headerlink" href="#pick-a-real-place-and-a-season" title="Permanent link">#</a></h3>
+<p>Decide what the ground is: a cattail marsh, an alpine meadow, a burn scar, a
+beetle-killed pine stand, a desert wash. Find a photograph of a real one and work
+from it. The photograph tells you which layers exist and roughly how thick each is.</p>
+</div>
+</div>
+<div class="step">
+<div class="n">2</div>
+<div>
+<h3 id="choose-one-brush-per-layer">Choose one brush per layer<a class="headerlink" href="#choose-one-brush-per-layer" title="Permanent link">#</a></h3>
+<p>Go down the table above and pick the brush for each layer the photograph shows. To
+see what a shipped plant looks like without painting it, open its billboard picture:
+<code>editor.pak</code> holds one for every shipped plant as
+<code>[textures]/dds/billboard_plants_&lt;name&gt;__d_a.dds</code>, a ring of views of the real
+model.</p>
+</div>
+</div>
+<div class="step">
+<div class="n">3</div>
+<div>
+<h3 id="put-them-all-on-one-distribution">Put them all on one distribution<a class="headerlink" href="#put-them-all-on-one-distribution" title="Permanent link">#</a></h3>
+<p>Add one distribution, give it one map named for what it is (<code>dstr_aspen_grove.tga</code>,
+not <code>dstr_trees_3.tga</code>), and move every chosen brush into <strong>Selected Brushes</strong>. In
+the file that is one entry with a comma-separated list:</p>
+<div class="hl"><pre><span></span><code><span class="nt">&lt;Distribution</span><span class="w"> </span><span class="na">Seed=</span><span class="s">&quot;511&quot;</span><span class="w"> </span><span class="na">IgnoreOverlays=</span><span class="s">&quot;false&quot;</span><span class="w"> </span><span class="na">IgnoreWater=</span><span class="s">&quot;false&quot;</span>
+<span class="w">              </span><span class="na">IgnoreMud=</span><span class="s">&quot;false&quot;</span><span class="w"> </span><span class="na">Map=</span><span class="s">&quot;spruce_creekside&quot;</span>
+<span class="w">              </span><span class="na">Brushes=</span><span class="s">&quot;Spruces,Ferns,GrassTallSpringA,WindthrowMossy,Stumps&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+</code></pre></div>
+
+<p>That brush list shows the form. It is built from shipped brush names and has not
+been painted as written.</p>
+</div>
+</div>
+<div class="step">
+<div class="n">4</div>
+<div>
+<h3 id="paint-a-test-patch-and-look-at-it-from-the-ground">Paint a test patch and look at it from the ground<a class="headerlink" href="#paint-a-test-patch-and-look-at-it-from-the-ground" title="Permanent link">#</a></h3>
+<p>Paint a patch at Value <code>1</code>, rebuild, and look at it from truck height, not from
+above. Full strength shows the mix exactly as the brushes define it.</p>
+</div>
+</div>
+<div class="step">
+<div class="n">5</div>
+<div>
+<h3 id="fix-proportions-with-your-own-brushes">Fix proportions with your own brushes<a class="headerlink" href="#fix-proportions-with-your-own-brushes" title="Permanent link">#</a></h3>
+<p>Each brush places its own count, and you cannot change a shipped brush&rsquo;s count from
+the distribution. If the shrubs swamp the trees, copy that brush into
+<code>brushes_custom.xml</code> under a new name with a lower <code>PlantsPerBlock</code>, and use your
+copy. The editor reads the brush files when it starts, so restart it after editing.</p>
+</div>
+</div>
+<p>A custom brush made only of the game&rsquo;s own plants, painted through its own
+distribution, has grown a forest in the editor. <span class="prov prov-unver">seen in the editor</span></p>
+<h3 id="what-must-not-be-mixed">What must not be mixed<a class="headerlink" href="#what-must-not-be-mixed" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Plants from different habitats.</strong> No cactus beside cattails, no desert scrub
+  under hemlocks. Give each plant you use a note of what it needs (wet or dry,
+  region, elevation) and check the list of a habitat against itself before painting.</li>
+<li><strong>Seasons.</strong> Many plants ship in a green and a fall version, and the names do not
+  always say which. Of the game&rsquo;s cattails, <code>cane_a</code> and <code>cane_b</code> are orange fall
+  reeds and <code>cane_c</code> and <code>cane_d</code> are summer green. Tan, cured grasses read as fall
+  beside green trees. One fall plant in a summer marsh is what makes it look wrong.
+  <span class="prov prov-unver">measured</span></li>
+<li><strong>Live and dead, unless you mean it.</strong> A dead stand is its own habitat. The game
+  has no dead fir; its dead conifers are a dry pine, dry larches, a dry hemlock and
+  the windthrown dead trees, and the <code>TreesDryAz</code> brush is dead aspen and sugar
+  maple.</li>
+</ul>
+<p>Some shipped winter brushes also name plants left over from SnowRunner that are not
+in Expeditions (<code>grass_winter_a</code>, <code>grass_winter_b</code> and <code>us_tsuga_dry_02</code>), so a
+brush from the list can come up short. <span class="prov prov-unver">measured</span></p>
+<h3 id="keeping-layers-in-proportion">Keeping layers in proportion<a class="headerlink" href="#keeping-layers-in-proportion" title="Permanent link">#</a></h3>
+<p><strong>The editor does not balance layers for you.</strong> No brush setting keeps shrubs out
+from under trees; that was checked against every shipped brush. A closed canopy over
+thick shrubs over a carpet of flowers is a stand that could not exist, and the only
+way to avoid it is to set the counts yourself. <span class="prov prov-unver">measured</span></p>
+<p>Two things the game does provide:</p>
+<ul>
+<li><strong>A forest floor linked to the trees.</strong> A tree brush can carry
+  <code>LinkedGrassBrush</code>, a grass brush tied to it. The game&rsquo;s own tree brushes use it
+  for what lies under the trees: <code>Birches</code> links <code>GrassTallSummerB</code>, <code>Pines</code> and
+  <code>Firs</code> link <code>LeavesFirs</code>, <code>Aspens</code> links <code>LeavesAutumn</code>. It is on 100 shipped
+  brushes and is not documented, so copy the shipped pattern: needles under
+  conifers, the season&rsquo;s leaves under broadleaf trees, nothing under desert trees.
+  <span class="prov prov-unver">measured</span></li>
+<li><strong>Grass thinning under trees.</strong> See <a href="#grass-under-trees">Grass under trees</a>.</li>
+</ul>
+<p>For a sense of scale: <code>PlantsPerBlock</code> counts plants in one 79 ft (24 m) square at
+full density, about a seventh of an acre. The game&rsquo;s ordinary tree brushes run 13 to
+32 per block (<code>Pines</code> 13, <code>Birches</code> 28, <code>Spruces</code> 32), which is about 90 to 225
+trees per acre. Its dense forest brush, <code>PinesFirsHighDensity</code>, is 300. On one map a
+custom conifer brush at 60 looked sparse and at 300 read as a forest.
+<span class="prov prov-unver">measured</span></p>
+<h2 id="tree-sizes-and-spacing">Tree sizes and spacing<a class="headerlink" href="#tree-sizes-and-spacing" title="Permanent link">#</a></h2>
+<h3 id="the-games-trees-are-not-to-scale-with-each-other">The game&rsquo;s trees are not to scale with each other<a class="headerlink" href="#the-games-trees-are-not-to-scale-with-each-other" title="Permanent link">#</a></h3>
+<p>Measured from the models themselves (December 2026):
+<span class="prov prov-unver">measured</span></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Height as modeled</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>conifer_01</code> to <code>conifer_05</code> (hemlock type)</td>
+<td>77 to 117 ft (23.5 to 35.7 m)</td>
+</tr>
+<tr>
+<td>the aspens</td>
+<td>28 to 37 ft (8.5 to 11.3 m)</td>
+</tr>
+<tr>
+<td>the sugar maples</td>
+<td>26 to 32 ft (7.9 to 9.8 m)</td>
+</tr>
+<tr>
+<td><code>spruce_01</code></td>
+<td>36 ft (11 m)</td>
+</tr>
+<tr>
+<td><code>spruce_04</code></td>
+<td>13 ft (4 m)</td>
+</tr>
+</tbody>
+</table></div>
+<p>A real aspen stand is 40 to 70 ft (12 to 21 m) tall and a real sugar maple 60 to
+100 ft (18 to 30 m). Put the models in one brush at size 1 and the maples are
+shrubs under conifers three times their height.</p>
+<p>Saber corrects this inside each brush, one plant at a time. <code>MinSize</code> and <code>MaxSize</code>
+sit on each <code>PlantType</code>, and they <strong>multiply the model&rsquo;s own size</strong>:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Shipped brush</th>
+<th>Plant</th>
+<th>Size</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TsugasBig</code></td>
+<td><code>us_tsuga_02</code></td>
+<td>2.5 to 3.3</td>
+<td>130 to 171 ft (40 to 52 m)</td>
+</tr>
+<tr>
+<td><code>FoliarSpringMaine</code></td>
+<td><code>aspen_01_rus</code></td>
+<td>1.5 to 2.0</td>
+<td>a real aspen&rsquo;s height</td>
+</tr>
+<tr>
+<td><code>Conifers</code></td>
+<td>the <code>conifer_0x</code> models</td>
+<td>0.7 to 1.2</td>
+<td>held near their modeled height</td>
+</tr>
+</tbody>
+</table></div>
+<p>Across every shipped brush the sizes run from 0.2 to 4.0.</p>
+<p><strong>So size each plant, never the layer.</strong> For every tree in a brush of your own:</p>
+<ol>
+<li>Look up the species&rsquo; typical mature height. Use a forestry source, not record
+   trees.</li>
+<li>Get the model&rsquo;s height. A converted plant mesh carries its bounding box, and the
+   billboard picture shows its shape.</li>
+<li>Divide. A 30 ft (9 m) aspen model that should stand 45 to 60 ft (14 to 18 m)
+   gets <code>MinSize="1.5" MaxSize="2.0"</code>.</li>
+<li>Stay inside 0.2 to 4.0, the range the game&rsquo;s own brushes use. If a model needs
+   more than that, it is the wrong model for the species.</li>
+</ol>
+<p>One size range for a whole layer is what goes wrong: every tree is scaled alike, so
+the models&rsquo; mismatch goes straight onto the map. Fitting sizes per plant took one
+library of habitats from 84 wrong-height trees to none.</p>
+<h3 id="spacing-lives-on-the-plant-not-the-brush">Spacing lives on the plant, not the brush<a class="headerlink" href="#spacing-lives-on-the-plant-not-the-brush" title="Permanent link">#</a></h3>
+<p>Every plant class carries <code>PlantingMinSpacing</code> (in meters) and <code>PlantingGroups</code>,
+either its own or from its template in the game&rsquo;s <code>_templates\environment.xml</code>.
+<span class="prov prov-unver">measured</span></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Kind of plant</th>
+<th><code>PlantingMinSpacing</code></th>
+<th>Group</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>big trees (template)</td>
+<td>8.2 ft (2.5 m)</td>
+<td></td>
+</tr>
+<tr>
+<td>conifers with their own value</td>
+<td>7.9 to 17.7 ft (2.4 to 5.4 m)</td>
+<td></td>
+</tr>
+<tr>
+<td>small trees, including birch and aspen</td>
+<td>8.2 ft (2.5 m)</td>
+<td></td>
+</tr>
+<tr>
+<td>ferns and wood chunks</td>
+<td>3.1 ft (0.95 m)</td>
+<td><code>Bush,SmallTree</code></td>
+</tr>
+<tr>
+<td>flowers</td>
+<td>8 in (0.2 m)</td>
+<td><code>Flower</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Plants that share a group keep that distance from each other. What this means for
+painting:</p>
+<ul>
+<li><strong>There is a ceiling on density.</strong> Ask a brush for more trees than fit at 8.2 ft
+  (2.5 m) apart and you do not get them. Raising <code>PlantsPerBlock</code> past that point
+  changes nothing you can see.</li>
+<li><strong>You cannot pack trees tighter with a brush.</strong> The limit is on the plant class.</li>
+<li>Whether the editor drops a plant that lands too close or tries another spot has
+  not been watched.</li>
+</ul>
 <h2 id="keeping-it-out-of-roads-water-and-mud">Keeping it out of roads, water and mud<a class="headerlink" href="#keeping-it-out-of-roads-water-and-mud" title="Permanent link">#</a></h2>
 <p>Each distribution has three switches: <span class="prov prov-doc">documented</span></p>
 <div class="table-scroll"><table>
@@ -498,6 +840,32 @@ erased on the summit stays open.</p>
 <p>Leave them <code>false</code> unless you really want grass through a road. This only covers the
 distribution. Rocks and objects placed individually are not kept off roads by it;
 see <a href="models.html#scattering-by-script">Models, rocks and cliffs</a>.</p>
+<h3 id="what-the-switches-do-not-clear">What the switches do not clear<a class="headerlink" href="#what-the-switches-do-not-clear" title="Permanent link">#</a></h3>
+<p>The switches know about road overlays, water and mud. They know nothing else, so
+these places keep their plants until you erase them yourself:</p>
+<ul>
+<li><strong>Lots, yards, driveways and building aprons.</strong> A parking lot is not an overlay. A
+  building set down in a painted forest has trees through its walls and brush across
+  its apron. Erase every plant layer over the whole footprint of each built place,
+  building and lot together, with a margin to drive around it.</li>
+<li><strong>A road with no overlay under it,</strong> and the verge of a road that is wider on the
+  ground than its overlay.</li>
+<li><strong>Banks and bars beside water.</strong> The water switch stops at the water&rsquo;s edge. A
+  rocky stream bed and its gravel bars need their own clearing, or reeds and
+  saplings grow out of bare stone.</li>
+<li><strong>Fallen-tree and deadfall layers on open roads.</strong> A log brush painted across a
+  trail is an obstacle the player did not expect. Keep deadfall on the courses meant
+  to have it and erase it along ordinary roads.</li>
+<li><strong>Plants placed one at a time.</strong> A hand-laid log is not part of any distribution.</li>
+</ul>
+<p>To erase by hand, paint Density with a Value below <code>0.50</code> and rebuild. To erase by
+script, set the same area to zero in every <code>dstr_*.tga</code> (see below); the toolkit&rsquo;s
+<code>clear_roadway.py</code> does this along a road. Either way, do it again after a road, a
+lot or a stream moves: the old clearing stays bare and the new ground is still
+planted.</p>
+<p><strong>Order matters.</strong> Paint plants after the terrain, water, roads and buildings are
+settled. Flora painted first has to be cleared and repainted every time something
+under it moves.</p>
 <h2 id="making-it-look-natural">Making it look natural<a class="headerlink" href="#making-it-look-natural" title="Permanent link">#</a></h2>
 <p><strong>Nothing in nature is evenly spaced, and evenly spaced scatter reads as artificial
 straight away.</strong> Real vegetation clumps where conditions suit it, with gaps between.
@@ -507,8 +875,7 @@ A flat, even density across a hillside looks machine-made however good the plant
 <li><strong>Vary the density as you paint.</strong> Denser in hollows, thinner on ridges and dry
   ground, gaps around rock and clearings. Use <strong>Randomize</strong> for unevenness at small
   scale.</li>
-<li><strong>Mix brushes on one map.</strong> One distribution can carry several brushes, so one
-  painted area grows trees and small trees together in the brushes&rsquo; own proportions.</li>
+<li><strong>Mix brushes on one map.</strong> See <a href="#paint-habitats-not-plants">Paint habitats, not plants</a>.</li>
 <li><strong>Use several variants of a plant.</strong> A brush picks among its plant types for each
   instance, so four variants read far better than one repeated.</li>
 <li><strong>Change the Seed to reshuffle.</strong> Each distribution has a <code>Seed</code>. A new one
@@ -517,7 +884,28 @@ A flat, even density across a hillside looks machine-made however good the plant
   version: names ending <code>_g</code> are the green variant, so <code>MaplesGreen</code> is the green
   form of <code>Maples</code>. On one map, green maple and hemlock on cool north slopes against
   gold oak on dry south slopes matched what those hills look like in autumn.</li>
+<li><strong>Cover enough of the map.</strong> One mountain map looked barren because only about
+  11% of it grew trees and bare rock texture covered half of it. Painting forest
+  over 41 to 70% of each tile, rock only on the steep faces and grass on gentle dry
+  ground is what made it read as a mountainside.
+  <span class="prov prov-unver">seen in the editor</span></li>
 </ul>
+<h3 id="fallen-trees-and-logs">Fallen trees and logs<a class="headerlink" href="#fallen-trees-and-logs" title="Permanent link">#</a></h3>
+<p>Deadfall is what makes a forest floor and a stream bank look old. Use the natural
+fallen-tree brushes: <code>WindthrowMossy</code>, <code>LyingSpruces</code>, <code>LyingFirs</code>, <code>LyingPinesBig</code>,
+<code>Stumps</code>, <code>PineStumps</code> and <code>WoodChunk</code>. The model <code>rus_log_lying_1</code> is a hewn log, a
+cut timber, and looks wrong lying in a creek.</p>
+<p>A log whose position matters can be laid by hand as a plant. It goes in its own file
+in <code>subgroups\</code> as a <code>&lt;Plant Brand="..."&gt;</code> with a position and a
+<code>&lt;Placing Perpendicularity="0" Land="false"/&gt;</code> child. Lying trees lie along their
+own x axis with the origin near the middle. This form was read from a working map;
+logs written this way by script have not been checked in the game.
+<span class="prov prov-unver">unverified</span></p>
+<p>The best-looking shipped trees are in no brush at all. <code>yew_tree_01</code> and
+<code>arizona_methuselah_tree_01</code> and <code>_02</code> are gnarled desert trees placed by hand on the
+stock maps. A brush of your own can name them. Find trees like these by looking, not
+by name: a search for &ldquo;cedar&rdquo; returns three straight northern conifers and misses
+every one of these.</p>
 <h3 id="density-is-also-drivability">Density is also drivability<a class="headerlink" href="#density-is-also-drivability" title="Permanent link">#</a></h3>
 <p>A truck cannot push through trees. A forest painted uniformly dense is a map with no
 offroad route through it. Thin the canopy where a player should be able to pick a
@@ -525,16 +913,76 @@ line, and keep it closed where they should not.</p>
 <h3 id="slope">Slope<a class="headerlink" href="#slope" title="Permanent link">#</a></h3>
 <p>No slope limit is documented for a distribution. Two things are available:</p>
 <ul>
-<li>in a brush, <code>Perpendicularity</code> decides whether plants stand upright (<code>1.0</code>) or
-  lean with the ground (<code>0</code>), and <code>Divergence</code> adds random lean</li>
-<li>the density map is a plain image, so it can in principle be generated from a slope
-  or elevation band rather than painted. <span class="prov prov-unver">unverified</span>
-  as a finished workflow</li>
+<li>in a brush, <code>Perpendicularity</code> sets how far a plant tilts with the ground, and
+  <code>Divergence</code> adds random lean. Going by the shipped brushes, a low value stands
+  upright and a high one lies with the slope: <code>Aspens</code> use <code>0.1</code>, <code>Ferns</code> and
+  <code>Stumps</code> <code>0.5</code>, and <code>WindthrowMossy</code> and the huge rocks <code>1.0</code>. This was read from
+  the shipped values and has not been watched in the game.
+  <span class="prov prov-unver">unverified</span></li>
+<li>the density map is a plain image, so it can be written from a slope or elevation
+  band rather than painted. See the next section.</li>
 </ul>
 <h3 id="grass-under-trees">Grass under trees<a class="headerlink" href="#grass-under-trees" title="Permanent link">#</a></h3>
 <p>Expeditions&rsquo; Terrain Properties have an <strong>Obstructed grass persistence multiplier</strong>,
 which affects grass planted by distributions inside large groups of trees.
 <span class="prov prov-doc">documented</span></p>
+<h2 id="writing-the-density-map-by-script">Writing the density map by script<a class="headerlink" href="#writing-the-density-map-by-script" title="Permanent link">#</a></h2>
+<p>The density map is one uncompressed 32-bit TGA per terrain tile, 1008 by 1008
+pixels, with the last row and column of tiles one pixel larger for the shared edge.
+That is 48 pixels per 79 ft (24 m) block, the same grid as the height tiles.
+<span class="prov prov-unver">measured</span></p>
+<p>Anything that can make a mask can therefore plant a map: a slope band, an elevation
+band, distance from water, a vegetation index from aerial imagery.</p>
+<p>How to do it:</p>
+<ol>
+<li><strong>Close the editor.</strong> It holds the tiles and writes over your changes when it
+   closes.</li>
+<li>Make sure the distribution exists and note its <code>Map</code> name.</li>
+<li>Build the mask for the whole map, then cut it into tiles.</li>
+<li>Write values above the middle (128 of 255) where plants should grow and zero
+   where they should not. The middle is the same <code>0.50</code> the brush uses, and the
+   density is the red channel.</li>
+<li><strong>Write the file into every tile folder,</strong> including tiles where nothing grows.
+   One missing tile makes the editor fail to load that map on all of them
+   (<code>Cant open file ... dstr_&lt;map&gt;.tga</code> in the Output panel), and nothing in the
+   layer grows.</li>
+<li><strong>Merge, do not replace.</strong> Take the larger of your value and what is already
+   there, or hand painting on that layer is lost.</li>
+<li>Open the editor, <strong>Rebuild Terrain</strong>, and look.</li>
+</ol>
+<p>A forest layer written this way across a whole mountain map has been seen growing
+in the editor.
+<span class="prov prov-unver">seen in the editor</span></p>
+<p>Array rows in these files run down the map, so a picture drawn from them is
+upside down north to south unless you flip it. Check a script&rsquo;s output against a
+landmark before trusting it.</p>
+<h2 id="every-layer-costs-space-painted-or-not">Every layer costs space, painted or not<a class="headerlink" href="#every-layer-costs-space-painted-or-not" title="Permanent link">#</a></h2>
+<p><strong>Each density map costs about 65 MB on a 16-tile map whether it grows a forest or
+nothing at all.</strong> It is an uncompressed 4 MB image in every tile, so the cost comes
+with the file, not with the paint. <span class="prov prov-unver">measured</span></p>
+<p>Layers pile up without anyone meaning them to: a distribution added to try a brush,
+a layer a script created and then cleared, a map name retyped. In November 2026 one
+map carried 21 layers that grew nothing, 1.37 GB of it, and six maps together gave
+back 3.0 GB when their empty layers were removed. Copying a map without its plant
+layers made a 415 MB project where the full copy was 5.3 GB.</p>
+<p>What to do:</p>
+<ul>
+<li><strong>Do not add a distribution until you are about to paint it.</strong> This is the other
+  reason to paint habitats: seven layers of a community in one density map cost
+  65 MB, and the same seven as single-plant layers cost 455 MB.</li>
+<li><strong>When you clear a layer for good, remove it,</strong> the distribution entry and its
+  <code>dstr_</code> files together.</li>
+<li><strong>Check after every dressing pass.</strong> The toolkit&rsquo;s <code>clean_dead_layers.py</code> does it:</li>
+</ul>
+<div class="hl"><pre><span></span><code>python clean_dead_layers.py plan &lt;level&gt;       report only
+python clean_dead_layers.py build &lt;level&gt;      remove the empty layers (backs up first)
+python clean_dead_layers.py restore &lt;level&gt;    put every file back
+</code></pre></div>
+
+<p>Run it with the editor closed. A layer counts as empty when no pixel on any tile is
+above the middle value, so it places nothing. Read the <code>plan</code> report before you run
+<code>build</code>: a layer you added and mean to paint tomorrow is empty too, and the tool
+cannot tell the difference. See <a href="../80-ai-tools/toolkit.html">The toolkit</a>.</p>
 <h2 id="where-it-is-all-stored">Where it is all stored<a class="headerlink" href="#where-it-is-all-stored" title="Permanent link">#</a></h2>
 <div class="table-scroll"><table>
 <thead>
@@ -546,11 +994,11 @@ which affects grass planted by distributions inside large groups of trees.
 <tbody>
 <tr>
 <td>a brush</td>
-<td>the game&rsquo;s <code>brushes.xml</code>, plus your own in <code>Media\classes\editor\brushes_custom.xml</code>. The editor lists both together</td>
+<td>the game&rsquo;s <code>brushes.xml</code> (124 plant and 88 grass brushes), plus your own in <code>Media\classes\editor\brushes_custom.xml</code>. The editor lists both together</td>
 </tr>
 <tr>
 <td>a distribution</td>
-<td><code>Media\prebuild\&lt;level&gt;\subgroups\Distribution_&lt;name&gt;.xml</code></td>
+<td><code>Media\prebuild\&lt;level&gt;\subgroups\Distribution_&lt;name&gt;.xml</code>, or the <code>&lt;Distributions&gt;</code> block of the level XML</td>
 </tr>
 <tr>
 <td>its density map</td>
@@ -558,21 +1006,40 @@ which affects grass planted by distributions inside large groups of trees.
 </tr>
 </tbody>
 </table></div>
-<p>Three things here mislead people:</p>
+<p>Things here that mislead people:</p>
 <ul>
-<li><strong>Distributions are not in the level XML.</strong> It holds an empty <code>&lt;Distributions/&gt;</code> on
-  every map, shipped ones included. They live in <code>subgroups\</code>. Looking in the level
-  file finds nothing and reads as &ldquo;the editor lost them&rdquo;.</li>
+<li><strong>Distributions can be in two places. Check both.</strong> The shipped reference maps
+  keep them in <code>subgroups\</code>, one <code>&lt;SubGroup&gt;</code> per file, and leave the level XML with
+  an empty <code>&lt;Distributions/&gt;</code>. But on one map the editor wrote four distributions
+  into the level XML&rsquo;s <code>&lt;Distributions&gt;</code> block, with nothing in <code>subgroups\</code>.
+  Looking in only one place reads as &ldquo;the editor lost them&rdquo;.
+  <span class="prov prov-unver">measured</span></li>
 <li><strong>The map name is free-form, and nothing checks it.</strong> A typo paints into a map no
   distribution reads, which looks exactly like &ldquo;the plant does not work&rdquo;.</li>
 <li><strong>Close the editor before touching any of these files.</strong> It holds them and writes
   over your changes when it closes. Subgroup files must also keep LF line endings,
   and a backup left in <code>subgroups\</code> is loaded as an empty group. See
   <a href="models.html#where-placed-models-are-stored">Models, rocks and cliffs</a>.</li>
+<li><strong>A packed map does not carry brushes or density maps.</strong> A stock map pak holds the
+  compiled scene and nothing of either, so painted plants are baked in when the
+  editor packs the map. The editor&rsquo;s packer adds <code>brushes_custom.xml</code> to a mod map&rsquo;s
+  pak by itself. There is nothing extra to ship for plants that come with the game.
+  <span class="prov prov-unver">measured</span></li>
 </ul>
-<p>A brush entry looks like this. <code>PlantsPerBlock</code> is the count per 24 m block at full
-density, and <code>MinSize</code>/<code>MaxSize</code> <strong>multiply</strong> the plant&rsquo;s own size, they do not
-normalize it:</p>
+<p>A subgroup file holds as many distributions as you like:</p>
+<div class="hl"><pre><span></span><code><span class="nt">&lt;SubGroup</span><span class="w"> </span><span class="na">Name=</span><span class="s">&quot;canyon cover&quot;</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;Distribution</span><span class="w"> </span><span class="na">Seed=</span><span class="s">&quot;511&quot;</span><span class="w"> </span><span class="na">IgnoreOverlays=</span><span class="s">&quot;false&quot;</span><span class="w"> </span><span class="na">IgnoreWater=</span><span class="s">&quot;false&quot;</span>
+<span class="w">                </span><span class="na">IgnoreMud=</span><span class="s">&quot;false&quot;</span><span class="w"> </span><span class="na">Map=</span><span class="s">&quot;trees&quot;</span>
+<span class="w">                </span><span class="na">Brushes=</span><span class="s">&quot;TreesDryAz,SmallTreesDry&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;Distribution</span><span class="w"> </span><span class="na">Seed=</span><span class="s">&quot;437&quot;</span><span class="w"> </span><span class="na">IgnoreOverlays=</span><span class="s">&quot;false&quot;</span><span class="w"> </span><span class="na">IgnoreWater=</span><span class="s">&quot;false&quot;</span>
+<span class="w">                </span><span class="na">IgnoreMud=</span><span class="s">&quot;false&quot;</span><span class="w"> </span><span class="na">Map=</span><span class="s">&quot;grass1&quot;</span>
+<span class="w">                </span><span class="na">Brushes=</span><span class="s">&quot;GrassWildAriz,GrassWildBigAriz,AtriplexAmnicolaAriz&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/SubGroup&gt;</span>
+</code></pre></div>
+
+<p>A brush entry looks like this. <code>PlantsPerBlock</code> is the count per 79 ft (24 m) block
+at full density, and <code>MinSize</code>/<code>MaxSize</code> <strong>multiply</strong> the plant&rsquo;s own size, they do
+not normalize it:</p>
 <div class="hl"><pre><span></span><code><span class="nt">&lt;DistributionBrushes&gt;</span>
 <span class="w">  </span><span class="nt">&lt;Plants&gt;</span>
 <span class="w">    </span><span class="nt">&lt;Mullein</span><span class="w"> </span><span class="na">PlantsPerBlock=</span><span class="s">&quot;700&quot;</span><span class="nt">&gt;</span>
@@ -583,40 +1050,130 @@ normalize it:</p>
 <span class="nt">&lt;/DistributionBrushes&gt;</span>
 </code></pre></div>
 
+<p>That count is a small-plant count. A tree brush wants a tree count: the shipped
+<code>SmallTreesAriz</code> is <code>PlantsPerBlock="24"</code> with sizes <code>0.6</code> to <code>1.0</code>, and carries
+neither <code>MaxMapScale</code> nor <code>Perpendicularity</code>.</p>
 <h2 id="your-own-plants">Your own plants<a class="headerlink" href="#your-own-plants" title="Permanent link">#</a></h2>
-<p>A plant from outside the game can be added as a brand and given a brush. What has
-been learned building them:</p>
+<p>A plant from outside the game can be added as a brand and given a brush. Start by
+not needing one.</p>
+<h3 id="look-at-what-ships-first">Look at what ships first<a class="headerlink" href="#look-at-what-ships-first" title="Permanent link">#</a></h3>
+<p>The game ships 391 plants and their names mislead in both directions, so survey by
+look, not by name. Every shipped plant has a billboard picture in <code>editor.pak</code>
+(<code>[textures]/dds/billboard_plants_&lt;name&gt;__d_a.dds</code>). Decode the large ones into one
+sheet and look at all of them before deciding a species is missing.</p>
+<h3 id="what-does-not-work">What does not work<a class="headerlink" href="#what-does-not-work" title="Permanent link">#</a></h3>
+<p>Two cheap ways to make a plant have both been built, converted, and rejected on
+sight:</p>
 <ul>
-<li><strong>Foliage is flat cards, not solid geometry.</strong> An image-to-3D generator makes a
-  solid lump with a photo wrapped round it. One generated plant was 58,226 triangles
-  and 18 times the size of the median shipped plant; the same species built from
-  alpha-cut photo cards was 26 triangles. Build plants from cards.</li>
+<li><strong>Image-to-3D generators.</strong> A generator makes a solid lump with a photograph
+  wrapped round it. One generated plant was 58,226 triangles and 18 times the size
+  of the median shipped plant, larger than the biggest plant in the game. Generated
+  trees look like toys next to the game&rsquo;s own. No prompt fixes it, because the
+  output is the wrong kind of object.</li>
+<li><strong>Flat photo cards.</strong> A plant assembled from a few alpha-cut rectangles is tiny
+  (26 triangles for the same species) and converts cleanly, but up close each leaf
+  is visibly a flat rectangle with a picture on it. It passes at a distance and
+  fails exactly where the player parks.</li>
+</ul>
+<p>A plant that looks wrong at arm&rsquo;s length spoils the habitat it is painted into,
+because a distribution puts hundreds of copies beside the road.</p>
+<h3 id="what-to-use-instead">What to use instead<a class="headerlink" href="#what-to-use-instead" title="Permanent link">#</a></h3>
+<p>A <strong>real 3D plant model</strong>: one with leaves, fronds and branches that have actual
+shape, modeled or scanned, under a license that lets you ship it.</p>
+<ul>
+<li><strong>CC0 or CC BY only.</strong> Share-alike attaches to everything shipped beside it. A CC
+  BY credit is a license condition, so it has to travel with the map.</li>
+<li><strong>Look at every model before using it.</strong> Of the first eight picked by name from a
+  model library, three failed on sight: one was in a plastic pot, one untextured,
+  one a faceted blob. Render each one alone and judge it by eye.</li>
+<li><strong>Prefer models already under 65,534 triangles.</strong> Cutting a model down to fit is
+  what breaks it.</li>
+<li><strong>Stay realistic.</strong> One cartoon palm among thirty photoreal plants is what makes a
+  set look amateur. A library by one author shares a look.</li>
+<li><strong>If no good model exists for a species, do without it.</strong> Build the habitat from
+  the plants that do exist. A missing shrub is not noticed; a bad one is.</li>
+</ul>
+<h3 id="getting-a-plant-model-into-the-game">Getting a plant model into the game<a class="headerlink" href="#getting-a-plant-model-into-the-game" title="Permanent link">#</a></h3>
+<ul>
 <li><strong>Export Z-up and rotate nothing.</strong> The engine is Y-up, but the converter does the
   conversion itself, so give it Blender&rsquo;s native Z-up with no rotation on the nodes.
   Both obvious &ldquo;fixes&rdquo; laid plants on their sides. The tell is not a missing top: it
   is upright parts lying flat <strong>and</strong> flat parts standing up.</li>
-<li><strong>A plant at distance is a billboard, which needs two copies.</strong> If a plant looks
-  perfect up close and turns into a <strong>solid red cone</strong> further away, its billboard
-  texture is missing from <code>prebuild\textures\dds\</code>. And a billboard is a render of
-  the mesh, so after rebuilding the mesh, rebuild the billboard too.</li>
 <li><strong>Name the mesh object <code>plant</code></strong>, and give it one more LOD distance than the same
   geometry would have as a model, because the billboard is generated as an extra LOD.</li>
-<li><strong>Wind is on by default.</strong> Anything marked as foliage sways. <code>WindAnimation="false"</code>
-  is how the game switches it <strong>off</strong>, for debris that must not move.</li>
-<li><strong>Declare real heights.</strong> Because <code>MinSize</code>/<code>MaxSize</code> multiply, variants built at
-  different sizes come out visibly mismatched in one brush.</li>
+<li><strong>A tree needs bark.</strong> Every shipped tree has a bark material on solid trunk
+  geometry beside its foliage.</li>
+<li><strong>Declare real heights.</strong> Downloaded models arrive at any scale: one philodendron
+  measured 2 in (0.05 m) tall and one fern 26.8 ft (8.16 m) wide. Because
+  <code>MinSize</code>/<code>MaxSize</code> multiply, a model at the wrong scale is invisible or absurd,
+  and variants built at different sizes come out mismatched in one brush.</li>
+<li><strong>Only the converter&rsquo;s verdict counts, and then only the editor&rsquo;s.</strong> Files being
+  on disk proves nothing: eight plants were once installed, brushed and reported
+  good while none of them had converted. And a model can pass the converter and
+  still crash the editor.</li>
 </ul>
-<p><strong>A custom card plant in the editor, before and after the fix.</strong> The same patch of a
-distribution first drew as red cones where the custom plant could not be drawn, then,
-rebuilt, as Mullein plants standing with their flower spikes up.</p>
+<h3 id="billboards-two-copies-and-they-go-stale">Billboards: two copies, and they go stale<a class="headerlink" href="#billboards-two-copies-and-they-go-stale" title="Permanent link">#</a></h3>
+<p>A plant at distance is drawn as a billboard, a baked picture of the mesh. <strong>Two
+different things read it, from two different places:</strong>
+<span class="prov prov-unver">measured</span></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Read by</th>
+<th>File</th>
+<th>If it is missing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the converter</td>
+<td><code>prebuild\billboard\plants_&lt;name&gt;__d_a.dds</code></td>
+<td>the mesh fails to convert at all</td>
+</tr>
+<tr>
+<td>the editor and the game, at distance</td>
+<td><code>prebuild\textures\dds\billboard_plants_&lt;name&gt;__d_a.dds</code></td>
+<td>the plant looks perfect up close and turns into a <strong>solid red cone</strong> further away</td>
+</tr>
+</tbody>
+</table></div>
+<p>The converter bakes the billboard into <code>textures\billboard\</code> and puts it in neither
+place, so both copies have to be made. The bake is already in the right format; only
+the location and the name differ.</p>
+<p><strong>A billboard is a picture of the mesh, so it is out of date the moment the mesh is
+rebuilt.</strong> Nothing warns you: an old billboard lets the conversion pass, the plant
+reports good, and at distance it shows the old shape. Eight plants rebuilt to fix
+their orientation went on showing eight sideways billboards. After any change to a
+plant&rsquo;s mesh, delete its billboard and its converted mesh
+(<code>prebuild\meshes\plants_&lt;brand&gt;</code>) and convert again.</p>
+<p><strong>A custom plant in the editor, before and after its billboard was published.</strong> The
+same patch of a distribution first drew as red cones, then, rebuilt, as plants
+standing with their flower spikes up.</p>
 <p><img alt="A cluster of red cones in the editor where a custom plant failed to draw" src="../assets/dressing/custom-plant-red-cones.jpg" /></p>
-<p><img alt="The same patch with the custom Mullein card plants standing upright in the editor" src="../assets/dressing/custom-plant-mullein-standing.jpg" /></p>
-<p>The toolkit builds card plants and checks these for you; see
-<a href="../80-ai-tools/toolkit.html">The toolkit</a>.</p>
+<p><img alt="The same patch with the custom plants standing upright in the editor" src="../assets/dressing/custom-plant-mullein-standing.jpg" /></p>
+<h3 id="wind">Wind<a class="headerlink" href="#wind" title="Permanent link">#</a></h3>
+<p><strong>Sway is on by default and there is nothing to switch on.</strong> Anything whose material
+is marked <code>&lt;PlantMaterial IsFoliage="true" /&gt;</code> sways.
+<span class="prov prov-unver">measured</span></p>
+<p><code>WindAnimation</code> is how the game switches sway <strong>off</strong>. Across the 391 shipped plants
+and 103 grasses it is set <code>false</code> 159 times, on stones, chunks and debris planted
+through the plant system, and <code>true</code> only 13 times, all of them fireflies and
+glowing mushrooms. So:</p>
+<ul>
+<li>a plant that leaves <code>WindAnimation</code> out sways</li>
+<li>a rock, log or debris piece planted by a brush needs <code>WindAnimation="false"</code>, or
+  it waves in the breeze</li>
+</ul>
+<p>No file exposes wind strength for vegetation. The <code>WindFlutter</code> settings belong to
+cloth on vehicles.</p>
 <h2 id="what-is-not-known-yet">What is not known yet<a class="headerlink" href="#what-is-not-known-yet" title="Permanent link">#</a></h2>
 <ul>
-<li>what a packed map needs for a custom plant&rsquo;s billboard to appear in game</li>
-<li>whether a scripted density map from a slope band works end to end</li>
+<li>whether a packed map carries a custom plant&rsquo;s model and billboard to players</li>
+<li>whether a season&rsquo;s plants draw for a player who does not own that season</li>
+<li>whether the editor drops or re-places a plant that lands inside another&rsquo;s
+  <code>PlantingMinSpacing</code></li>
+<li>what <code>LinkedGrassBrush</code> does beyond what the shipped brushes show</li>
+<li>which way <code>Perpendicularity</code> runs, as watched in the game</li>
 <li>how stable Density subgroup mode is in practice</li>
 </ul></article>
 
@@ -628,7 +1185,10 @@ rebuilt, as Mullein plants standing with their flower spikes up.</p>
     <p>On this page</p>
     <div class="toc">
 <ul>
-<li><a href="#what-a-distribution-is">What a distribution is</a></li>
+<li><a href="#what-a-distribution-is">What a distribution is</a><ul>
+<li><a href="#the-chain">The chain</a></li>
+</ul>
+</li>
 <li><a href="#making-one">Making one</a><ul>
 <li><a href="#add-it">Add it</a></li>
 <li><a href="#create-its-map">Create its map</a></li>
@@ -640,15 +1200,48 @@ rebuilt, as Mullein plants standing with their flower spikes up.</p>
 <li><a href="#sabers-recommended-values">Saber&rsquo;s recommended values</a></li>
 </ul>
 </li>
-<li><a href="#keeping-it-out-of-roads-water-and-mud">Keeping it out of roads, water and mud</a></li>
+<li><a href="#paint-habitats-not-plants">Paint habitats, not plants</a><ul>
+<li><a href="#the-layers-of-a-habitat">The layers of a habitat</a></li>
+</ul>
+</li>
+<li><a href="#assembling-a-habitat-by-hand">Assembling a habitat by hand</a><ul>
+<li><a href="#pick-a-real-place-and-a-season">Pick a real place and a season</a></li>
+<li><a href="#choose-one-brush-per-layer">Choose one brush per layer</a></li>
+<li><a href="#put-them-all-on-one-distribution">Put them all on one distribution</a></li>
+<li><a href="#paint-a-test-patch-and-look-at-it-from-the-ground">Paint a test patch and look at it from the ground</a></li>
+<li><a href="#fix-proportions-with-your-own-brushes">Fix proportions with your own brushes</a></li>
+<li><a href="#what-must-not-be-mixed">What must not be mixed</a></li>
+<li><a href="#keeping-layers-in-proportion">Keeping layers in proportion</a></li>
+</ul>
+</li>
+<li><a href="#tree-sizes-and-spacing">Tree sizes and spacing</a><ul>
+<li><a href="#the-games-trees-are-not-to-scale-with-each-other">The game&rsquo;s trees are not to scale with each other</a></li>
+<li><a href="#spacing-lives-on-the-plant-not-the-brush">Spacing lives on the plant, not the brush</a></li>
+</ul>
+</li>
+<li><a href="#keeping-it-out-of-roads-water-and-mud">Keeping it out of roads, water and mud</a><ul>
+<li><a href="#what-the-switches-do-not-clear">What the switches do not clear</a></li>
+</ul>
+</li>
 <li><a href="#making-it-look-natural">Making it look natural</a><ul>
+<li><a href="#fallen-trees-and-logs">Fallen trees and logs</a></li>
 <li><a href="#density-is-also-drivability">Density is also drivability</a></li>
 <li><a href="#slope">Slope</a></li>
 <li><a href="#grass-under-trees">Grass under trees</a></li>
 </ul>
 </li>
+<li><a href="#writing-the-density-map-by-script">Writing the density map by script</a></li>
+<li><a href="#every-layer-costs-space-painted-or-not">Every layer costs space, painted or not</a></li>
 <li><a href="#where-it-is-all-stored">Where it is all stored</a></li>
-<li><a href="#your-own-plants">Your own plants</a></li>
+<li><a href="#your-own-plants">Your own plants</a><ul>
+<li><a href="#look-at-what-ships-first">Look at what ships first</a></li>
+<li><a href="#what-does-not-work">What does not work</a></li>
+<li><a href="#what-to-use-instead">What to use instead</a></li>
+<li><a href="#getting-a-plant-model-into-the-game">Getting a plant model into the game</a></li>
+<li><a href="#billboards-two-copies-and-they-go-stale">Billboards: two copies, and they go stale</a></li>
+<li><a href="#wind">Wind</a></li>
+</ul>
+</li>
 <li><a href="#what-is-not-known-yet">What is not known yet</a></li>
 </ul>
 </div>

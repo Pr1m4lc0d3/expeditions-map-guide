@@ -51,7 +51,7 @@ Start from the stock scout drone class and scale it by one factor *k* (0.5 for h
 | suspension `Height`, `SuspensionMin`, `SuspensionMax` | *k* |
 | suspension `Strength` | *k*² |
 
-Keep the body's collision box about 6 cm above the tops of the tires, or it grabs the tires. Then
+Keep the body's collision box about 2.4 in (6 cm) above the tops of the tires, or it grabs the tires. Then
 put any body you like on top as the drawn mesh.
 
 ## 4. Stop the ruts
@@ -63,13 +63,13 @@ nothing in a class file reaches them:
 - **Mud sink.** A tire sinks half the painted mud's thickness before the mud starts holding it up.
   That's a few centimeters for any truck, and most of a small tire.
 - **Ground digging.** Each contact on soft ground can lower the ground under the tire by up to
-  15.6 cm.
-- **The rut stamp.** The mark pressed into mud is never smaller than 0.3 m wide and 0.4 m in radius,
+  6.1 in (15.6 cm).
+- **The rut stamp.** The mark pressed into mud is never smaller than 12 in (0.3 m) wide and 16 in (0.4 m) in radius,
   however small the tire. Normal soil often carries a thin layer of mud you can't see, so this fires
   even where the ground looks dry.
 
 **Do this:** four small patches to `Expeditions.exe` that scale those amounts to the tire. They act
-only on tires under 0.33 m in radius (the stock drone's tire), so every truck and stock drone runs
+only on tires under 13 in (0.33 m) in radius (the stock drone's tire), so every truck and stock drone runs
 exactly as before.
 
 1. The mud sink shrinks with the tire, by (radius ÷ 0.33)⁴.

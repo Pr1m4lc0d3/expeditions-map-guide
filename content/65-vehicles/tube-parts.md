@@ -75,14 +75,14 @@ Before sending a render, run the self-check on every joint:
 A clearance or "how far did it move" number is only as good as the code that measures it. Before
 believing one, run it on two cases where you already know the answer:
 
-- the part against **itself**: the answer must be 0.0 mm;
-- the part against **a copy moved 3 mm**: the answer must be 3.0 mm.
+- the part against **itself**: the answer must be 0 in (0.0 mm);
+- the part against **a copy moved 0.12 in (3 mm)**: the answer must be 0.12 in (3.0 mm).
 
-On this project a point-to-surface measurer read 3.8 mm for a part against itself. It only checked
+On this project a point-to-surface measurer read 0.15 in (3.8 mm) for a part against itself. It only checked
 the few triangles whose centers were nearest each point; a large flat face (a sheet, a foot plate)
 has its center far from points on its own edge, and dozens of tiny weld-bead faces crowded out the
-right one. The fix was to split every face down to edges of 2 cm or less and check more candidates
-(128). The proof it worked was the two controls reading 0.00 and 3.00 mm, not the code looking
+right one. The fix was to split every face down to edges of 0.79 in (2 cm) or less and check more candidates
+(128). The proof it worked was the two controls reading 0.00 and 0.12 in (3.00 mm), not the code looking
 right. A number from an untested measurer that "passes" proves nothing.
 
 ## Installing over a mod that other tools have patched

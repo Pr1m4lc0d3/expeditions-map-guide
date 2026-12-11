@@ -47,7 +47,7 @@ could not be painted, so **black ground is your warning sign.**
 ## Step 2: place the gateway zones
 
 Place a zone on each map and give it a `ZonePropertyGateway` prop. The tested zones
-were round, 30 m across. Keep the target zone clear of models and plants with
+were round, 98 ft (30 m) across. Keep the target zone clear of models and plants with
 collision, because trucks arrive inside it. <span class="prov prov-doc">documented</span>
 
 | Field | What to set |

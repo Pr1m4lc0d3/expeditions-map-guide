@@ -55,11 +55,11 @@ pin and the pair on the shackle's bow, so the slot only has to be right where th
 The tool reads the truck's converted mesh out of the mod and looks for the lowest solid underside near the back of
 the truck, on its centerline:
 
-1. It shoots rays straight up from under the truck, every 5 mm along the centerline, starting at the very back.
-2. A spot counts only if five rays across the tab's 8 x 12 mm footprint all hit within 12 mm of each other: the
+1. It shoots rays straight up from under the truck, every 0.2 in (5 mm) along the centerline, starting at the very back.
+2. A spot counts only if five rays across the tab's 0.31 x 0.47 in (8 x 12 mm) footprint all hit within 0.47 in (12 mm) of each other: the
    tab needs flat steel to sit on.
 3. Of those spots, it takes the lowest one nearest the back (a hitch, a crossmember or a bumper's underside), and
-   puts the shackle pin 20.5 mm under it.
+   puts the shackle pin 0.81 in (20.5 mm) under it.
 
 Some truck builders store the whole body relative to the chassis bone rather than where the game draws it. The
 tool catches that: if the steel would reach far below the ground the truck's own wheels stand on, it adds the

@@ -57,6 +57,9 @@
         <li>
           <a href="../00-start/downloads.html">Downloads</a>
         </li>
+        <li>
+          <a href="../00-start/building-order.html">The order to build a map in</a>
+        </li>
       </ul>
     </section>
     <section>
@@ -78,6 +81,9 @@
           <a href="../20-land/water.html">Rivers, lakes and waterfalls</a>
         </li>
         <li>
+          <a href="../20-land/streams-and-ponds.html">Streams, ponds and drainage</a>
+        </li>
+        <li>
           <a href="../20-land/real-terrain.html">Using real-world terrain</a>
         </li>
       </ul>
@@ -89,6 +95,9 @@
           <a href="../30-dressing/models.html">Models, rocks and cliffs</a>
         </li>
         <li>
+          <a href="../30-dressing/built-places.html">Built places - homes, farms, shops and towns</a>
+        </li>
+        <li>
           <a href="../30-dressing/making-models.html">Making and importing your own models</a>
         </li>
         <li>
@@ -96,10 +105,10 @@
         </li>
         <li>
           <a href="../30-dressing/fence-lines.html">Breakable fences and guardrails from a line</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../30-dressing/colour.html">Color and textures</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../30-dressing/sound.html">Music and sound</a>
         </li>
@@ -119,10 +128,10 @@
         </li>
         <li>
           <a href="../40-zones/construction-zones.html">Construction zones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../40-zones/discoverability.html">Hiding and revealing zones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../40-zones/gateways.html">Gateways between maps</a>
         </li>
@@ -133,7 +142,7 @@
       <ul>
         <li>
           <a href="../50-missions/objective-system-map.html">The objective system map</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../50-missions/objectives-overview.html">Objectives in one page</a>
         </li>
@@ -517,8 +526,102 @@ that, and keep the hand stroke as its test: the tool must reproduce it.</p>
 <li><strong>WaterMud</strong> only changes the color of a river, blending its clean and muddy
   colors. It does not make ground muddy.</li>
 <li><strong>Mud</strong> and <strong>Wetness</strong> are separate brushes. Saber says the wetter a surface,
-  the more a vehicle gets stuck, even where no mud is painted.</li>
+  the more a vehicle gets stuck, even where no mud is painted. They get their own
+  section below.</li>
 </ul>
+<h2 id="habits-from-hand-work">Habits from hand work<a class="headerlink" href="#habits-from-hand-work" title="Permanent link">#</a></h2>
+<p>These come from the tutorial videos of remoh667, who builds SnowRunner and Expeditions
+maps in this editor. They are his stated practice. None has been measured for this guide.</p>
+<ul>
+<li><strong>Click for height; do not hold.</strong> A single click of the Height brush applies its full
+  lift. Holding and dragging adds little after the first moment, so hills are built with
+  repeated clicks. Hold-and-drag is useful for a small change over a wide area.</li>
+<li><strong>Flatten is the fastest earth-mover.</strong> Pick up a height, drag it across, then pick the
+  target height again and rough it back in. The stepped edges Flatten leaves are useful:
+  a Smooth pass over them gives natural variation in the ground.</li>
+<li><strong>Let moved ground settle before smoothing it.</strong> Release the stroke and let the editor
+  draw the result first.</li>
+<li><strong>Erosion is rounded.</strong> Leave no sharp, abrupt transitions. Go back with a small
+  negative Height brush and cut ditches where water would have washed down.</li>
+<li><strong>The editor makes everything look smaller.</strong> A drop beside a road and a hill both feel
+  much bigger in the game than they look from editor height. Go back and forth between
+  the editor and the game to judge scale.</li>
+<li><strong>Paint brushes have a midpoint.</strong> His figures are on the editor&rsquo;s <code>0</code> to <code>100</code> scale,
+  where above <code>50</code> adds and below <code>50</code> removes. That is the same midpoint as the <code>0.50</code>
+  described above, and his Falloff figures are on the same <code>0</code> to <code>100</code> scale.</li>
+</ul>
+<h2 id="mud-and-wetness">Mud and wetness<a class="headerlink" href="#mud-and-wetness" title="Permanent link">#</a></h2>
+<p>The editor has two kinds of mud, and they do different jobs.
+<span class="prov prov-unver">measured</span></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>layer</th>
+<th>what it is</th>
+<th>where it belongs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Quick Mud</strong></td>
+<td>surface mud: ruts, loose soil, tire tracks</td>
+<td>slopes and climbs, with wetness</td>
+</tr>
+<tr>
+<td><strong>Mud</strong></td>
+<td>the depth a truck sinks into</td>
+<td>mud holes, pits and swamp bottoms</td>
+</tr>
+</tbody>
+</table></div>
+<p>A wet climb wants Quick Mud and wetness and no deep Mud. A pit or a hole needs thick deep
+Mud. That split was driven in the game in
+December 2026 on a test map whose holes carried Mud depth values of <code>165</code> to <code>185</code>, and it
+drove well. The Mud layer&rsquo;s file is described in <a href="terrain.html#the-mud-layer-file">how terrain
+works</a>.</p>
+<div class="admonition warning">
+<p class="admonition-title">A mud hole is a puddle, not a box</p>
+<p>Deep mud laid in from a plan of rectangles comes out as rectangles. Round the corners
+of every deep patch, let its outline wander, and let the depth shelve down from the rim
+with no step at the edge.</p>
+</div>
+<p>The Mud brush itself has modes. As remoh667 describes them:</p>
+<ul>
+<li><strong>Automatic</strong> paints visible mud at the surface and depth with it. It is how he draws
+  tire tracks along a mud road, at about Size <code>1.1</code> and Value <code>60</code>, wiggling off the line
+  because not everyone drives straight.</li>
+<li><strong>Extrude</strong> paints <strong>hidden</strong> mud: the ground looks normal and the wheels sink. He paints
+  it at about Value <code>70</code> with a brush Size of <code>3</code> to <code>8</code>. A Value below <code>50</code> takes depth
+  back out.</li>
+<li><strong>Quick Mud</strong> spreads random tracks over a wide area. He prefers painting by hand for
+  control.</li>
+</ul>
+<p>His rules for depth, which match what the white depth bars on the editor&rsquo;s mud markers
+show (one bar is easy, two bars is about half a wheel and stops most trucks, three bars is
+hood-deep and stops everything):</p>
+<ul>
+<li><strong>Never one depth everywhere.</strong> Uniform mud is boring to drive. Put a two- or three-bar
+  spot beside a one-bar spot, so one tire finds grip while the others spin. Paint a base
+  with a larger brush, then vary it with a very small one.</li>
+<li><strong>Mud goes where mud would be, not only on the trail.</strong> Mud on the trail alone leaves the
+  ground beside it suspiciously clean, and players drive there in place of the trail. Water
+  spots are muddier than the dry humps between them.</li>
+<li><strong>Leave the exits firmer</strong> so a truck can climb out, and plan at least one recovery where
+  the middle can stop a truck dead.</li>
+<li><strong>Budget the time.</strong> He gives about an hour and a half of small-brush work to the mud
+  depth of one swamp.</li>
+</ul>
+<p><strong>Wetness is what makes mud behave like mud.</strong> It gives the wet look and it makes the mud
+thicker; without it, he says, mud does not act like mud. His order inside a swamp is mud
+depth first, then wetness. Keep the Value at the edges no higher than about <code>56</code> to <code>58</code>,
+with a wide brush, Falloff of <code>75</code> or more and single clicks, then turn it up for the
+middle. A hard edge to the wet area is, in his words, the most common failure, though
+grass and plants hide some of it once they spawn.</p>
+<p><strong>WaterMud at <code>100</code> over a swamp</strong> makes the water opaque in the game, so the player
+cannot see how deep it is. Under all standing water, paint a mud or gravel material, never
+grass. Do mud before plants: a rebuild after mud respawns the plants anyway.</p>
+<p>Where mud and wetness fall among the other jobs is on <a href="../00-start/building-order.html">the order to build a map
+in</a>.</p>
 <p>Saber&rsquo;s pages cover each one. With the toolkit:</p>
 <div class="hl"><pre><span></span><code>python wiki.py howto terrain
 </code></pre></div></article>
@@ -543,6 +646,8 @@ that, and keep the hand stroke as its test: the tool must reproduce it.</p>
 <li><a href="#sculpting-is-iterative">Sculpting is iterative</a></li>
 <li><a href="#when-a-script-is-genuinely-the-only-option">When a script is genuinely the only option</a></li>
 <li><a href="#the-other-geometry-brushes">The other Geometry brushes</a></li>
+<li><a href="#habits-from-hand-work">Habits from hand work</a></li>
+<li><a href="#mud-and-wetness">Mud and wetness</a></li>
 </ul>
 </div>
 

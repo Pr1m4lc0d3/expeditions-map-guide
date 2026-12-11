@@ -86,15 +86,23 @@ python wiki.py schema <type>          # the editor's own type definitions
 | push heights into tiles | `push_heights.py` |
 | clear scatter from a road | `clear_roadway.py`, `sync_tiles.py` |
 | rivers | `paint_river.py`, `shape_river.py` |
+| read a map's rivers, falls and pools | `river_report.py <level>` |
+| a river with dozens of nodes, falls as two pieces | `thin_rivers.py plan <level>` / `build` / `restore` |
+| join two road overlays into one | `merge_overlays.py <level> plan <IdA> <IdB>` / `write` ([how](../20-land/roads.html)) |
+| what is standing on a road, by its true curve and width | `road_check.py <level>` |
 | build a whole map from real terrain | `build_map.py` |
 
 !!! warning "A push into tiles is a merge, never a copy"
     Tiles hold hand sculpting done after the master was written. Protect water
     channels and take explicit no-go areas for ground you reshaped by hand.
 
-Cap terrain movement near 3 m. Forcing a gradient onto a bad alignment once
-produced 30 m embankments, and a surface 30 m different from its surroundings has
+Cap terrain movement near 10 ft (3 m). Forcing a gradient onto a bad alignment once
+produced 100 ft (30 m) embankments, and a surface that far from its surroundings has
 a cliff at every boundary.
+
+A road overlay is a smooth curve through its nodes, not straight lines, and it is as
+wide as its class says. `road_check.py` measures on that curve; one highway bend sat
+32 ft (10 m) off the straight line between its nodes.
 
 ## Models
 
@@ -103,6 +111,9 @@ a cliff at every boundary.
 | what models exist | `stock_models.py`, `list_installed_models.py` |
 | re-seat placements | `reseat_models.py` |
 | move a group | `move_cluster.py` |
+| script-written subgroup files the editor will not load | `fix_subgroups.py <level>` / `--apply` |
+| duplicate placements stacked on one spot | `dedupe_tiles.py <level>` / `--apply` |
+| plant layers that grow nothing (about 65 MB each) | `clean_dead_layers.py plan <level>` / `build` / `restore` |
 | check a custom model converts and loads | `verify_model.py` |
 | import a .glb as a placeable model | `import_model.py <file.glb> --name <name> --height <m>` (published, `map-models`) |
 | make custom models load in a packed map | `after_pack.py` after every pack, or `fix_map_model_brands.py <level> --apply` for one map (published, `map-models`) |
@@ -113,9 +124,9 @@ placement. The script converts, keeps the output, and inspects the artifact the
 engine actually reads.
 
 !!! warning "Scale is meaningless without the mesh"
-    Read the bounding box out of the mesh and specify sizes in meters. Copying a
-    scale distribution across a different mix of brands once turned a 6.84 m
-    boulder into a 227 m potato stuck to a cliff.
+    Read the bounding box out of the mesh and specify real sizes. Copying a
+    scale distribution across a different mix of brands once turned a 22 ft (6.84 m)
+    boulder into a 745 ft (227 m) potato stuck to a cliff.
 
 ## Missions and zones
 
@@ -139,6 +150,7 @@ hangs Deploy with no popup and no log line.
 | patch one member in place | `patch_member.py` |
 | identify a pak | `pak_fingerprint.py` |
 | a map misbehaves | `check_pack.py <Level>` |
+| is the editor still packing or frozen | `pack_watch.py <level>` ([what a pack does](../70-shipping/packing.html)) |
 
 **`check_pack.py` comes before any theory.** When a map misbehaves, run it first
 and read what it says, rather than reasoning about what might be wrong.

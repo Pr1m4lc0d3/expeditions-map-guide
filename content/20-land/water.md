@@ -11,6 +11,11 @@ provide the bed and the banks.
 
 Get those three things to agree first. Foam can wait.
 
+This page is about the water object: its settings, its fit, lakes, waterfalls,
+flow and repair. Building a whole system of streams and ponds that drains, with
+outlets, fords and unbroken beds, is on the next page,
+[Streams, ponds and drainage](streams-and-ponds.html).
+
 ## What a water object is
 
 All water in a map, flowing or still, is a **River** object.
@@ -32,7 +37,13 @@ On disk a point looks like this: <span class="prov prov-unver">measured</span>
 ```
 
 The middle number, `y`, is the water height. Unlike an overlay, the points are
-direct children of `<River>`, with no `<Curve>` around them.
+direct children of `<River>`, with no `<Curve>` around them. The numbers in the
+file are meters.
+
+!!! warning "Write river files with plain LF line endings"
+    If a script writes a river's subgroup file, end its lines with a bare LF. A
+    subgroup file saved with Windows CRLF line endings was silently ignored: no
+    error, no water. <span class="prov prov-unver">measured</span>
 
 ### The settings that matter
 
@@ -54,15 +65,31 @@ file, UseFlowMap appears as `NeedFlowMapLoading`.
 The color types are classes in the game files, such as `emerald`,
 `emerald_deep`, `green`, `brown`, `clay-orange`, `clay-red`, `blue`,
 `blue_shallow`, `turquoise`, `dark` and `black`. They differ in how far down you
-can see: `emerald` shows about `1.9 m` deep, `green` about `0.3 m`.
+can see: `emerald` shows about `6.2 ft (1.9 m)` deep, `green` about
+`1 ft (0.3 m)`. <span class="prov prov-unver">measured</span>
+
+Check the color against the bed it lies on. `blue_shallow` was invisible over a
+gray stone stream bed in the editor; `emerald` read clearly on the same bed.
 <span class="prov prov-unver">measured</span>
 
 !!! warning "Rivers in the same block must match"
-    Two rivers inside one `24 m` terrain block must have the same settings. You
+    Two rivers inside one `79 ft (24 m)` terrain block must have the same settings. You
     cannot merge a river that uses a flow map with one that does not, and merged
     rivers need the same Clean and Muddy types. Otherwise one takes the other's
     colors and a hard color edge appears at the block border.
     <span class="prov prov-doc">documented</span>
+
+### Connected water keeps one type and color
+
+Pick **one** water look for each connected system: everything that drains into
+the same open water gets the same Clean type, Muddy type and flow setting. Only
+separate systems, with no water joining them, may differ.
+
+Blue water flowing into murky water does not look natural. Where two joined
+rivers or a river and a lake carry different color settings, the join shows as a
+seam. So choose the look per system, never per piece, and check it at every
+mouth and outlet after adding a river. The warning above is the same rule at the
+scale of one terrain block.
 
 ## The mistake that looks wrong immediately
 
@@ -78,10 +105,22 @@ the water, not the same height. Where they are level, the join looks bad; the
 usual fix is to raise the terrain slightly. <span class="prov prov-doc">documented</span>
 
 Two measurements show what "contained" means in practice. On two custom maps
-whose rivers look right, the water's edge sat `0.48 m` and `3.70 m` **below** the
-bank (median per map). On a generated network that looked wrong, one edge point
-in five floated more than `0.15 m` above the soil.
-<span class="prov prov-unver">measured</span>
+whose rivers look right, the water's edge sat `1.6 ft (0.48 m)` and
+`12.1 ft (3.70 m)` **below** the bank (median per map). On a generated network
+that looked wrong, one edge point in five floated more than `6 in (0.15 m)`
+above the soil. <span class="prov prov-unver">measured</span>
+
+Three numbers describe how badly a river misses its channel. Measure all three
+along every river, not at the points only, because the water between two points
+is a straight span and the ground under it is not:
+
+- **bed above water:** the share of the centerline where the ground stands more
+  than `6 in (0.15 m)` above the surface. The river is dry there.
+- **bank below water:** the share where the ground just outside the edge is more
+  than `6 in` below the surface. The water spills down a hillside there.
+- **floating:** the share where the surface stands more than `1 ft (0.3 m)` over
+  the ground at the center **and** at an edge. That is a slab of water in the
+  air.
 
 !!! note "The jagged edge is partly a resolution limit"
     The built water surface is stored much more coarsely than the ground: on a
@@ -164,11 +203,21 @@ small index linking labels, IDs, source files and upstream/downstream neighbors.
 7. Pack and drive it. Then extend it.
 
 In hand-built work the width changes from point to point to fit the channel.
-On two custom maps whose rivers look right, the median width was about `5.5 m`
-and `18 m`, with points about `5` and `12 m` apart. A small mountain stream is
-about `5` to `6 m` wide; a `33 m` desert-wash width used on an alpine map turned
+On two custom maps whose rivers look right, the median width was about
+`18 ft (5.5 m)` and `59 ft (18 m)`, with points about `16 ft (5 m)` and
+`39 ft (12 m)` apart. A small mountain stream is about `16` to `20 ft` (`5` to
+`6 m`) wide; a `108 ft (33 m)` desert-wash width used on an alpine map turned
 streams into corridors covering almost a quarter of the ground.
 <span class="prov prov-unver">measured</span>
+
+!!! warning "Use few points"
+    A river with a point every few feet cannot be edited by hand. One generated
+    network had 4,304 points on 186 rivers, a median `7 ft (2 m)` apart; a
+    single `620 ft (189 m)` stream had 190. The rivers at five hand-built
+    waterfalls that work have points a median `42.5 ft (13 m)` apart. Keep a
+    point only where the course bends, the level changes or the width changes.
+    A repair that refitted that network with about 1,500 points improved every
+    fit measure. <span class="prov prov-unver">measured</span>
 
 See [Saber's river
 instructions](https://expeditions-guides.saber.games/map_modding/creating_a_map/rivers_and_water_objects/adding_rivers_and_water_objects/)
@@ -181,8 +230,8 @@ must contain that level. A low saddle is an outlet, not a bank you can ignore:
 read the level off that **spill point**, and dig the basin before you add water.
 
 In maps that load, a lake or pool is a River with **3 or 4 points, the same
-height on every point**, and a large width, for example 3 points at `55.8 m`
-wide. <span class="prov prov-unver">measured</span> Shape it to cover the basin
+height on every point**, and a large width, for example 3 points at
+`183 ft (55.8 m)` wide. <span class="prov prov-unver">measured</span> Shape it to cover the basin
 and hide its outside edges under the surrounding terrain. Check the bed depth
 separately from the surface height, especially anywhere a truck can enter.
 
@@ -190,6 +239,10 @@ separately from the surface height, especially anywhere a truck can enter.
     A basin cut into ground that falls further across its own width than the cut
     is deep cannot hold water. In one generated map, seven of eleven basins
     failed this way. <span class="prov prov-unver">measured</span>
+
+Set the level at the spill point and give the lake an outlet that really drains
+it. [Streams, ponds and drainage](streams-and-ponds.html#ponds-and-their-outlets)
+has the outlet procedure and the water-sheet mistakes that go with it.
 
 ### Water beyond the map edge
 
@@ -201,7 +254,7 @@ water surface past the edge of the map, for a coast or a lakeshore.
 2. In the terrain's Background Water fields, set **Height** to that river's Y
    and **Type (Clean)** to its Clean type, and enable the edge or edges it
    should extend from.
-3. Keep the river's edge more than `64 m` from the map edge, or the player sees
+3. Keep the river's edge more than `210 ft (64 m)` from the map edge, or the player sees
    the "No entry" signs.
 4. Hide the corners, where the surface looks odd, behind rocks or terrain, or
    enable the neighboring edge too.
@@ -219,10 +272,25 @@ road terrain; raising it to become visible would defeat the crossing.
 The culvert model and its opening still need placement and collision checks.
 Drawing water through solid ground does not cut a tunnel. A ford or washout is a
 different design, not an excuse to apply this exception everywhere.
-<span class="prov prov-unver">unverified</span> This crossing method has not
-yet been confirmed in game.
+<span class="prov prov-unver">unverified</span> This crossing method was not
+confirmed in the game as of December 2026.
 
-**Culvert pipes placed where a wash crosses a road**, in the editor. Not yet confirmed in game, as the note above says.
+Three things learned from generated crossings:
+<span class="prov prov-unver">measured</span>
+
+- **The road is not a sill.** A tool that sets the water level from the lowest
+  ground across the channel finds the road embankment at a crossing and backs
+  the water up behind it; one roadside ditch filled `5.7 ft (1.7 m)` deep, above
+  the road surface. Through the crossing, take the bed level in a straight line
+  from the inlet to the outlet.
+- **A simpler layout than water under the road:** end one River at the inlet and
+  start the next at the outlet, with no water inside the road band.
+- **Build the culvert you planned.** A crossing marked "culvert" in a plan, with
+  no model ever placed, showed up as water that stopped on both sides of a dirt
+  road for no reason. If there is no culvert, build a ford. The steps are in
+  [Streams, ponds and drainage](streams-and-ponds.html#where-a-road-crosses-a-stream).
+
+**Culvert pipes placed where a wash crosses a road**, in the editor. Not confirmed in the game, as the note above says.
 
 ![Two culvert pipe models set under a road where a wash crosses, in the editor](../assets/land/culverts-under-road-editor.jpg)
 
@@ -236,17 +304,20 @@ A single River cannot be made to fall. A waterfall is built from **two**:
 
 The engine joins two rivers whose ends are close together horizontally and
 ignores the height between them, pulling the water down as a fall. On five
-hand-built falls that work:
+hand-built falls that work in the game:
 
 | | range |
 |---|---|
-| horizontal gap between the two ends | `2.6` to `13.8 m`, median `6.0 m` |
-| drop | `15` to `43 m` |
+| horizontal gap between the two ends | `8.5` to `45 ft` (`2.6` to `13.8 m`), median `20 ft (6.0 m)` |
+| drop | `49` to `142 ft` (`15` to `43 m`) |
 
 The gap and the drop are **unrelated**: the tallest fall had the tightest gap.
 Do not scale one with the other. Other things those falls had in common:
 
-- both rivers sit in **one** subgroup file
+- both rivers sit in **one** subgroup file, as two `<River>` elements
+- both have `AvoidEffectOpacity="false"`, `Flow="0"` and
+  `NeedFlowMapLoading="false"`, with the same Clean and Muddy type
+- their points are far apart, a median `42.5 ft (13 m)`
 - the lower river often **starts flat** for a few points, a plunge pool, and
   only then descends
 - the widths do not have to match across the break
@@ -254,12 +325,52 @@ Do not scale one with the other. Other things those falls had in common:
 
 !!! danger "A waterfall needs a cliff"
     Two generated falls dropped the water two to four times further than the
-    ground fell, `31 m` of water over `6.9 m` of ground, and rendered as water
-    pouring down an open hillside. Build the drop in the terrain first, and
-    check it, before you build the water. <span class="prov prov-unver">measured</span>
+    ground fell, `102 ft (31 m)` of water over `23 ft (6.9 m)` of ground, and
+    rendered as water pouring down an open hillside. Build the drop in the
+    terrain first, and check it, before you build the water.
+    <span class="prov prov-unver">measured</span>
 
-A repeatable procedure for falls, including effects and foam, is still being
-tested.
+### When generated falls do not work
+
+A generated network had 294 pairs of rivers meant as falls, and they did not
+work. Compared with the five working falls, they differed in three ways:
+<span class="prov prov-unver">measured, December 2026</span>
+
+| | working falls | generated falls |
+|---|---|---|
+| upper and lower river in one subgroup file | 5 of 5 | 0 of 294 |
+| `AvoidEffectOpacity` | `false` | `true` |
+| point spacing, median | `42.5 ft (13 m)` | `7 ft (2 m)` |
+
+Which of the three the engine needs is **not known**. Until someone tests them
+one at a time, copy all three.
+
+To find the falls a map already has, pair the end of each River with the start
+of every other: a horizontal distance under about `100 ft (30 m)` and a drop of
+more than `10 ft (3 m)` found all five working falls with no false matches.
+
+Where the fall belongs is read from the ground, not chosen. A steep pitch up to
+about `165 ft (50 m)` long is a real fall on surveyed mountain streams; a longer
+one is not a fall but a cascade.
+
+!!! warning "No straight span down a curved chute"
+    Water between two points is a straight, flat-sided span. Down a steep chute
+    that curves in a ravine, a long span leaves the bed and stands in the air
+    as a slab. One repair left 127 such spans. Either end the upper river at the
+    top of the steep run and start the lower one at its foot, or keep the water
+    and put a point about every `7 ft (2 m)` so the sheet follows the steps.
+    The longest gap proven in the game is `45 ft (13.8 m)`; longer gaps were
+    written but not seen working.
+    <span class="prov prov-unver">measured</span>
+
+Another map maker, remoh667, reports a second way to join the two rivers: run
+the upper river a little past the lip so it **overlaps** the lower one, and the
+higher water snaps down. Both joins, a `13 ft (4 m)` gap and a `7 ft (2 m)`
+overlap, were written to a test map side by side. Which one reads better was not
+decided. <span class="prov prov-unver">unverified</span>
+
+Foam and effects at a fall are covered below under flow; a tested recipe for
+them does not exist.
 
 ## Make it move after it fits
 
@@ -294,6 +405,60 @@ where water is. <span class="prov prov-unver">measured</span>
 Use the editor's brushes and verify a small painted sample before asking a script
 to write masks.
 
+### How the flow map is encoded
+
+For anyone writing `_water_flow.tga` with a script:
+<span class="prov prov-unver">measured</span>
+
+| channel | holds |
+|---|---|
+| R | the flow direction's +x part: `128 + 127 × component` |
+| G | the flow direction's +z part, same scale |
+| B | `0` |
+| A | `255` |
+
+`128, 128` is no movement. A blank tile is `0, 0`, which decodes as a
+full-strength vector pointing toward -x and -z, not as "no data". So once a
+river uses the flow map, paint or write **all** of its water.
+
+This encoding was decoded from one hand-painted river by comparing the paint
+with the river's point order: it agreed at +0.57 for this reading and at 0.11 or
+less for the other seven axis and sign combinations. It was **not** confirmed by
+watching generated water move in the game. If water written this way runs
+backwards, flip the sign: `128 - 127 × component`.
+
+A `_water.tga` tile is 651 pixels across, about `2.5 ft (0.77 m)` per pixel on a
+full-size map.
+
+In the River's XML, the flow map is switched on by `NeedFlowMapLoading="true"`.
+The one hand-made river found using it also had `Flow="3"` where every other
+river has `Flow="0"`. What `Flow` means is unknown; copy the pair from a river
+that works. <span class="prov prov-unver">unverified</span>
+
+A still lake has no reason to use a flow map. But a flow-mapped stream meeting a
+lake without one is the mixed-settings case from the warning near the top of
+this page, and may show a seam at the mouth. Check every mouth.
+<span class="prov prov-unver">unverified</span>
+
+### Generating flow, speed and foam from the river's shape
+
+One recipe, written to a mountain valley map's files in November 2026 and not
+seen in the editor or the game:
+
+- **Flow:** the channel's direction at each pixel, turned inward where the water
+  narrows and outward where it widens.
+- **Speed:** from the slope of the water surface, as the square root of the
+  grade divided by 0.15, and faster in mid-channel than at the edges.
+- **Foam:** on the first `46 ft (14 m)` below a fall, where the grade is over 10
+  percent, below steps higher than `1.3 ft (0.4 m)`, and faintly along fast
+  edges.
+
+The toolkit's `paint_river.py` writes speed, foam and mud masks from the river's
+slope by its own method. It deliberately writes no flow map: with the flow map
+off, the water already follows the river's points, and a generated flow map can
+only replace that with something worse. Turn the flow map on for a river only
+where you need water to move differently from its point order.
+
 **A river built in the editor, driven through in the game.** The surface fits its channel and moves.
 
 ![A truck driving through flowing river water among sandstone rocks in the game](../assets/land/river-drivable-in-game.jpg)
@@ -320,6 +485,74 @@ From the Geometry node's context menu: <span class="prov prov-doc">documented</s
   editor works out from each river's points and curvature. Edit it, rename it to
   `_water_flow.tga`, and set UseFlowMap to true to use it.
 
+## Repairing rivers that are already there
+
+A map can end up with rivers that do not sit in their beds: generated streams,
+or hand-built ones whose ground was changed afterward. One such map had 186
+rivers; the bed stood above the water on 8 percent of the stream length, the
+bank sat below it on 10 percent, and 9 percent floated.
+<span class="prov prov-unver">measured, December 2026</span>
+
+Check first that the ground under the rivers is what changed. On that map the
+terrain under every river was identical before and after the suspected pass; the
+rivers themselves had been wrong from the day they were generated.
+
+Work on a copy of the map, back up the river files and the height tiles
+together, and repair one stream at a time, receiving water first:
+
+1. **Join the pieces of each stream into one course.** A piece continues the one
+   whose end lies within about `100 ft (30 m)` of its start.
+2. **Sample the course every `3 ft (1 m)`.** Take the bed as the lowest ground
+   across the channel and the bank as the lower side just outside it.
+3. **Find the falls in the ground:** a run of bed steeper than 40 percent that
+   drops at least `3 ft (1 m)`. The upper river ends at the top of the run, the
+   lower starts at its foot, at least `8.5 ft (2.6 m)` away, and no water is
+   drawn down the run.
+4. **Fit the surface between falls.** It never rises downstream. It pools over a
+   rise in the bed, as water fills a hollow until it spills. It stays about an
+   inch (0.03 m) under the lower bank. A tributary ends at the level of the
+   water it runs into.
+5. **Cut the bed only where water cannot pass:** at a rise the surface cannot
+   top, or where the channel floor tilts sideways. Cap the cut at `5 ft (1.5 m)`
+   and never cut on a road. A spring head that would have to climb more than
+   `5 ft` is trimmed back to the top of the rise instead.
+6. **Fit again on the cut ground.** A cut lowers the banks too. Checking the
+   surface against the banks as they were before the cut left 46 spans standing
+   above their new banks.
+7. **Set the widths** to where the ground rises out of the water on each side.
+8. **Hillsides get a thin film.** Where one side has no shore at all, the course
+   is on an open slope and no level can be right. Draw the water no more than
+   `4 in (0.10 m)` deep and narrow, and list that stretch for rerouting.
+9. **Lay the points as far apart as the ground allows,** up to about
+   `130 ft (40 m)`. Every straight span between two points must stay wet over
+   the ground under it, stay inside the channel, and never stand above the
+   fitted surface.
+10. **Write one subgroup file per stream,** holding every reach and fall of it,
+    with `AvoidEffectOpacity="false"`.
+11. **Leave lakes and ponds at their level.** Thin their points only.
+
+Measured result on the copy: floating `9.2` to `1.6` percent of stream length,
+bed above water `8.0` to `5.3`, bank below water `10.3` to `5.2`, and 4,304
+points down to 1,496, with 109 falls each in one file with its stream. The copy
+was not judged in the editor or the game. Twenty-six of the falls have gaps
+longer than `45 ft (13.8 m)`, beyond any gap proven to work. Lake levels were
+not repaired: lake arms still spilled on about half their length.
+<span class="prov prov-unver">measured, unverified in game</span>
+
+!!! warning "The first version passed its tests and stood in the air"
+    The first repair drew water down long chutes, and in the editor slabs of
+    water stood in the air. Its tests used straight ramps and tilted floors,
+    which never reproduce the fault. A **curved chute in a ravine** does. Test a
+    river tool against the shape that fails, and measure the floating share
+    before writing. <span class="prov prov-unver">measured</span>
+
+What did not work: nudging each course up to `20 ft (6 m)` sideways onto the
+lowest line. Smoothing the nudged course dragged it onto ravine walls, and the
+share spilling down a side slope went from `13.9` to `22` percent. Most courses
+were already on the low line. What is left after a repair is courses that cross
+true hillsides, and those need a new route, not a better fit.
+<span class="prov prov-unver">measured</span>
+
 ## Ask AI for measurements, not reassurance
 
 A useful request looks like this:
@@ -345,9 +578,11 @@ python paint_river.py level_<name>
 python shape_river.py level_<name>
 ```
 
-Neither is an automatic river designer. Waterway tooling for AI agents is still
-a preview: one short reach has received a positive visual review, while bends,
-junctions, naming and exporting a full network still need validation.
+Neither is an automatic river designer. Generated waterways have been reviewed
+well on short reaches and badly on whole networks: each rule on the
+[Streams, ponds and drainage](streams-and-ponds.html) page is a fault found in a
+generated network after its own checks had passed. Render the whole result and
+look at it before you accept it.
 <span class="prov prov-unver">unverified</span>
 
 !!! tip "Keep the change small enough to blame"
@@ -360,7 +595,13 @@ junctions, naming and exporting a full network still need validation.
 
 - How to label a single river so the editor shows the name.
 - Whether the culvert crossing above works in game.
-- A repeatable procedure for waterfalls, with foam and effects.
+- Which of the three waterfall differences the engine needs: one file, the
+  `AvoidEffectOpacity` setting, or point spacing.
+- Whether a waterfall gap longer than `45 ft (13.8 m)` works, and whether a gap
+  or an overlap reads better.
+- Whether the flow map encoding above moves water the right way in the game,
+  and what `Flow="3"` does.
+- Foam and effects at a waterfall.
 - How bends and junctions behave when generated by a tool.
 
 Read Saber's pages first:

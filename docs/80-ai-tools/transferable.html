@@ -57,6 +57,9 @@
         <li>
           <a href="../00-start/downloads.html">Downloads</a>
         </li>
+        <li>
+          <a href="../00-start/building-order.html">The order to build a map in</a>
+        </li>
       </ul>
     </section>
     <section>
@@ -78,6 +81,9 @@
           <a href="../20-land/water.html">Rivers, lakes and waterfalls</a>
         </li>
         <li>
+          <a href="../20-land/streams-and-ponds.html">Streams, ponds and drainage</a>
+        </li>
+        <li>
           <a href="../20-land/real-terrain.html">Using real-world terrain</a>
         </li>
       </ul>
@@ -89,6 +95,9 @@
           <a href="../30-dressing/models.html">Models, rocks and cliffs</a>
         </li>
         <li>
+          <a href="../30-dressing/built-places.html">Built places - homes, farms, shops and towns</a>
+        </li>
+        <li>
           <a href="../30-dressing/making-models.html">Making and importing your own models</a>
         </li>
         <li>
@@ -96,10 +105,10 @@
         </li>
         <li>
           <a href="../30-dressing/fence-lines.html">Breakable fences and guardrails from a line</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../30-dressing/colour.html">Color and textures</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../30-dressing/sound.html">Music and sound</a>
         </li>
@@ -119,10 +128,10 @@
         </li>
         <li>
           <a href="../40-zones/construction-zones.html">Construction zones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../40-zones/discoverability.html">Hiding and revealing zones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../40-zones/gateways.html">Gateways between maps</a>
         </li>
@@ -133,7 +142,7 @@
       <ul>
         <li>
           <a href="../50-missions/objective-system-map.html">The objective system map</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../50-missions/objectives-overview.html">Objectives in one page</a>
         </li>
@@ -422,7 +431,7 @@ floating above the ground or buried in it, the tool reported:</p>
 
 <p>A clean bill of health. After reading the elevation from the map descriptor
 instead of assuming it, the same command on the same unchanged files reported
-<strong>6,637 buried over 0.30 m and 2,425 floating over 0.10 m, worst 2.12 m.</strong></p>
+<strong>6,637 buried over 12 in (0.30 m) and 2,425 floating over 3.9 in (0.10 m), worst 7 ft (2.12 m).</strong></p>
 <p>The bug had been silently corrupting object placement across eleven of twelve
 maps for as long as the tools existed, and it had been reporting zero defects
 the whole time. Nothing crashed. Nothing warned.</p>
@@ -481,7 +490,7 @@ chased its own output. The process diverges, and one pass is the best it gets.</
 <p>Two things transfer. <strong>Write the measurement before the fix</strong>, so &ldquo;better&rdquo; is a
 number rather than an impression. And know the floor: heights here are 16-bit
 floats over the map&rsquo;s elevation, which puts the smallest representable step at
-25 cm on a 512 m map, so a perfectly graded road still measures about 0.12 m of
+9.8 in (25 cm) on a 1,680 ft (512 m) map, so a perfectly graded road still measures about 4.7 in (0.12 m) of
 roughness. Four of those passes were spent chasing quantisation.</p>
 <h2 id="one-backup-is-correct-for-one-change-and-wrong-for-a-loop">One backup is correct for one change and wrong for a loop<a class="headerlink" href="#one-backup-is-correct-for-one-change-and-wrong-for-a-loop" title="Permanent link">#</a></h2>
 <p>The grader wrote one backup per file under a fixed name, overwritten each run.

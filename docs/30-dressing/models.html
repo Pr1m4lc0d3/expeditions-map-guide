@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Models, rocks and cliffs &middot; Expeditions Map Making</title>
-<meta name="description" content="Placing objects, and telling a deliberately buried rock apart from a mistake."><link rel="preconnect" href="https://fonts.googleapis.com">
+<meta name="description" content="Placing objects, knowing their real size and facing, setting them on the ground, and telling a deliberately buried rock apart from a mistake."><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/guide.css">
@@ -57,6 +57,9 @@
         <li>
           <a href="../00-start/downloads.html">Downloads</a>
         </li>
+        <li>
+          <a href="../00-start/building-order.html">The order to build a map in</a>
+        </li>
       </ul>
     </section>
     <section>
@@ -78,6 +81,9 @@
           <a href="../20-land/water.html">Rivers, lakes and waterfalls</a>
         </li>
         <li>
+          <a href="../20-land/streams-and-ponds.html">Streams, ponds and drainage</a>
+        </li>
+        <li>
           <a href="../20-land/real-terrain.html">Using real-world terrain</a>
         </li>
       </ul>
@@ -89,6 +95,9 @@
           <a href="../30-dressing/models.html" aria-current="page">Models, rocks and cliffs</a>
         </li>
         <li>
+          <a href="../30-dressing/built-places.html">Built places - homes, farms, shops and towns</a>
+        </li>
+        <li>
           <a href="../30-dressing/making-models.html">Making and importing your own models</a>
         </li>
         <li>
@@ -96,10 +105,10 @@
         </li>
         <li>
           <a href="../30-dressing/fence-lines.html">Breakable fences and guardrails from a line</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../30-dressing/colour.html">Color and textures</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../30-dressing/sound.html">Music and sound</a>
         </li>
@@ -119,10 +128,10 @@
         </li>
         <li>
           <a href="../40-zones/construction-zones.html">Construction zones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../40-zones/discoverability.html">Hiding and revealing zones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../40-zones/gateways.html">Gateways between maps</a>
         </li>
@@ -133,7 +142,7 @@
       <ul>
         <li>
           <a href="../50-missions/objective-system-map.html">The objective system map</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../50-missions/objectives-overview.html">Objectives in one page</a>
         </li>
@@ -346,18 +355,23 @@
       <div class="page-head">
         <p class="eyebrow">Dressing the map</p>
         <h1>Models, rocks and cliffs</h1>
-<p class="lede">Placing objects, and telling a deliberately buried rock apart from a mistake.</p>      </div>
+<p class="lede">Placing objects, knowing their real size and facing, setting them on the ground, and telling a deliberately buried rock apart from a mistake.</p>      </div>
       <article class="prose"><p>A model is any single object you place on the map: a rock, a cabin, a fence, a
 wreck. This page covers placing them by hand, the physics types that decide how they
-behave when a truck hits them, rock and cliff work, and bringing in models of your
-own.</p>
+behave when a truck hits them, how to find a model&rsquo;s real size and which way it
+faces, how to set it on the ground, rock and cliff work, and bringing in models of
+your own.</p>
 <p>For scattering thousands of plants or stones at once, use a distribution instead.
-See <a href="vegetation.html">Vegetation and distributions</a>.</p>
+See <a href="vegetation.html">Vegetation and distributions</a>. For homes, farms, shops and
+towns, read this page first and then
+<a href="built-places.html">Built places - homes, farms, shops and towns</a>.</p>
 <div class="admonition note">
 <p class="admonition-title">How much of this is tested</p>
 <p>Placing, physics types and the Freeze Physics option are from Saber&rsquo;s guides.
 The rock and cliff rules, the subgroup traps and the custom model recipe come
-from work on real maps and are measured. A custom model has been loaded <strong>in a
+from work on real maps and are measured. The mesh-header size, the facing rule
+and the texture check were read from the game&rsquo;s files and checked against
+hand-placed models on real maps. A custom model has been loaded <strong>in a
 running game</strong> on a map installed locally, after the brand fix described in
 <a href="#custom-models-in-a-map-the-step-after-every-pack">Custom models in a map</a>.
 Maps installed from mod.io have not been tested.</p>
@@ -393,15 +407,39 @@ and the axes follow the map&rsquo;s grid. <span class="prov prov-doc">documented
 </ul>
 <p>These come from reading the editor itself, not from Saber&rsquo;s guides.</p>
 <h3 id="where-placed-models-are-stored">Where placed models are stored<a class="headerlink" href="#where-placed-models-are-stored" title="Permanent link">#</a></h3>
-<p>Hand-placed models are saved one group per file, as
-<code>Media\prebuild\&lt;level&gt;\subgroups\Model_*.xml</code>. Two limits matter if you ever touch
-those files:</p>
+<p>Placed models are saved as plain XML in two places:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Media\prebuild\&lt;level&gt;\subgroups\Model_&lt;group&gt;.xml</code></td>
+<td>one file per named group</td>
+</tr>
+<tr>
+<td><code>Media\prebuild\&lt;level&gt;\data\&lt;col&gt;_&lt;row&gt;\Model.xml</code></td>
+<td>the editor&rsquo;s main group: every model that is in no named group, one file per terrain tile</td>
+</tr>
+</tbody>
+</table></div>
+<p>A check or a script that reads only <code>subgroups\</code> misses every ungrouped model. Read
+both. The editor writes each model&rsquo;s position on one line,
+<code>&lt;Position Org="(x; y; z)" Dir="(...)" /&gt;</code>, and leaves out <code>Up</code> and <code>Scale</code> when they
+are the defaults.</p>
+<p>Three limits matter if you ever touch those files:</p>
 <ul>
 <li><strong>They must use LF line endings.</strong> A subgroup file with Windows (CRLF) line
   endings is ignored without any warning. Over eleven thousand models once vanished
   from a map this way. Every file the editor writes itself is LF.</li>
 <li><strong>Keep a subgroup under about 3,000 models.</strong> The largest one proven to load here
   held 3,852. That is a measured working limit, not a documented one.</li>
+<li><strong>A group the map maker has saved in the editor is theirs.</strong> If a script wrote a
+  group and the map has since been opened, edited and saved, do not run the script
+  over it again: it throws away every hand correction. Put changes in a new group.</li>
 </ul>
 <div class="admonition danger">
 <p class="admonition-title">Never put a backup inside a folder the editor scans</p>
@@ -449,12 +487,134 @@ Frozen models are drawn with a black box instead of a gray one.</p>
 <p><strong>Collision Notification</strong> on the toolbar highlights bad placements: a <strong>violet</strong>
 box where a dynamic model or hand-placed plant cuts into terrain, snow or mud, and a
 <strong>red</strong> box where it cuts into another model. <span class="prov prov-doc">documented</span></p>
+<h2 id="real-size-and-facing">Real size and facing<a class="headerlink" href="#real-size-and-facing" title="Permanent link">#</a></h2>
+<p>Two numbers decide every placement: how big the model really is, and which way its
+front points. Neither is shown in the Select Asset window, and guessing either one is
+what puts a truck&rsquo;s nose through a wall.</p>
+<h3 id="size-read-it-from-the-mesh-header">Size: read it from the mesh header<a class="headerlink" href="#size-read-it-from-the-mesh-header" title="Permanent link">#</a></h3>
+<p>The exact box of any base-game model is stored in its mesh file. The meshes are in
+the game&rsquo;s paks (<code>preload\paks\client</code>, ordinary zip archives) under the name
+<code>[meshes]/models_&lt;name&gt;</code>. Each file opens with a readable XML header that ends
+<code>&lt;/CombineXMesh&gt;</code>, then a line break and one zero byte. Skip the next 8 bytes; the
+6 little-endian floats after them are the box: minimum x, y, z, then maximum x, y, z,
+in meters, with y up.</p>
+<p>That gives the model&rsquo;s width, length and height, and also where its pivot sits: the
+minimum y is how far the mesh reaches below the pivot. Checked on <code>pickup_rusty_01</code>,
+whose box bottom is 0.8 in (0.02 m) under the pivot: the pivot is the bottom of the
+wheels, and a pickup placed with its pivot on the ground stands on the ground.</p>
+<p>For a custom model, open the installed FBX in Blender and read the bounding box
+there, leaving out the <code>cdt</code> collision object. Game x is Blender X, game z is Blender
+Y, and game up is Blender Z.</p>
+<div class="admonition warning">
+<p class="admonition-title">Do not guess a size from the vertex data</p>
+<p>An earlier reader that guessed where the vertices start was right on the rocks
+it was tested on and wrong elsewhere: it called one rock 426 ft (130 m) long and
+turned a rusty pickup into a 14 ft (4.3 m) cube. A pickup seated from that size
+ended up 5 ft (1.6 m) in the air. Use the header box, and compare every size
+with the real object before trusting a placement made from it.</p>
+</div>
+<h3 id="facing-which-way-dir-points">Facing: which way Dir points<a class="headerlink" href="#facing-which-way-dir-points" title="Permanent link">#</a></h3>
+<p><code>Dir</code> in the <code>&lt;Position&gt;</code> line is the direction the model&rsquo;s own <strong>+z</strong> axis points.
+The model&rsquo;s +x axis is then <code>(Dir.z, 0, -Dir.x)</code>. A <code>Dir</code> of <code>(0; 0; 1)</code> is the
+unturned model.</p>
+<p>Game z is Blender Y. So a building modeled with its front, the side with the door,
+toward Blender +Y has its front on model +z, and <code>Dir</code> is the way the front door
+looks. Check your own models once; a pack built facing another way needs its own
+rule. This was proven against a gate and an arch placed by hand in the editor:
+the arch only sits on the middle of the gate under this rule.</p>
+<p>Small props have no such convention. Measured from the mesh silhouettes of the
+base-game chairs and benches:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Which way it faces</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>chair_01</code></td>
+<td>a sitter faces -x</td>
+</tr>
+<tr>
+<td><code>chair_us07</code></td>
+<td>a sitter faces -z</td>
+</tr>
+<tr>
+<td><code>folding_chair_01</code> to <code>_03</code></td>
+<td>a sitter faces +x</td>
+</tr>
+<tr>
+<td><code>rus_bench_01</code></td>
+<td>front is -z</td>
+</tr>
+<tr>
+<td><code>rus_wood_boards_01</code> to <code>_03</code></td>
+<td>the side that leans on a wall is -x</td>
+</tr>
+<tr>
+<td><code>tire_2_us07</code>, <code>tire_3_us07</code></td>
+<td>axle along x, pivot at the center</td>
+</tr>
+</tbody>
+</table></div>
+<p>For any other prop, draw its vertices from above and look, or place one in the
+editor and note which way it points before placing fifty.</p>
+<div class="admonition warning">
+<p class="admonition-title">One picture that fits is not proof</p>
+<p>A facing rule worked out from two screenshots that happened to agree was a
+quarter turn wrong, and a third picture disproved it. Before trusting a facing,
+look for the placement that would break the rule: a part that must meet
+something else, such as an arch on a gate or a shoreline on a map edge.</p>
+</div>
+<h2 id="setting-a-model-on-the-ground">Setting a model on the ground<a class="headerlink" href="#setting-a-model-on-the-ground" title="Permanent link">#</a></h2>
+<p><strong>The ground is the saved height map</strong>, <code>Media\levels\&lt;level&gt;\height_map.dds</code>
+(16-bit, value times the level&rsquo;s <code>MaxHeight</code>, rows running along z). It is the
+built terrain, including what road overlays with Flatten did to it. On a test map
+the prebuild height tiles matched it with a median difference of zero.</p>
+<p>Three rules, each learned from a model left floating or buried:</p>
+<ol>
+<li><strong>Sample the whole footprint, never one point.</strong> Take the ground height under
+   every corner of the model&rsquo;s box (and across it for a large building), not only
+   under the pivot. One point under the pivot says nothing about the corner that
+   hangs over a bank.</li>
+<li><strong>Know where the pivot is.</strong> A base-game prop&rsquo;s pivot is its ground line, even
+   when the mesh reaches below it: table legs and bed frames are meant to bite a few
+   inches into the soil. Only models with the pivot at their center, such as tires
+   and some boxes and concrete blocks, are set by their lowest point instead. A
+   rule of &ldquo;lowest point on the ground&rdquo; for everything floats the first kind.</li>
+<li><strong>Test the final position.</strong> Run the footprint check again on what you actually
+   wrote, after every sink, tilt or nudge. Report a model as floating when its
+   lowest corner is clear of the ground and as buried when it is sunk deeper than
+   you intended, and read the list before you call the work done.</li>
+</ol>
+<p>The best reference of all, when one exists, is a placement already proven right.
+The height of a model&rsquo;s pivot above its own ground on a map where it stands
+correctly carries over to any other map.</p>
+<div class="admonition warning">
+<p class="admonition-title">The saved height map goes stale</p>
+<p>If you change the height tiles by script, <code>height_map.dds</code> keeps the old ground
+until the map is opened and saved in the editor. Anything seated on the saved
+map in between sits on ground that is no longer there. After a terrain write,
+seat on the tiles; after a save in the editor, either works.</p>
+</div>
+<p><strong>When the terrain moves, models do not follow.</strong> A model stores an absolute height.
+The toolkit&rsquo;s <code>reseat_models.py</code> reports models in the named groups that are buried
+or floating against the height tiles and, with <code>--apply</code>, moves them back to the
+ground. It checks the height at the pivot only and does not read the per-tile
+<code>Model.xml</code> files, so treat it as a first pass, not as the footprint check above.</p>
+<p><strong>Move only what floats.</strong> A model that touches the ground somewhere was usually
+placed that way on purpose. Forcing every model down to the lowest ground under it
+buried a log 4 ft (1.3 m) into a bank in a dry run. Rocks heaped around a built
+thing move with it, not separately.</p>
+<p>Buildings need more than seating: the ground under them has to be cut level first.
+That is on <a href="built-places.html#a-flat-level-lot-for-every-property">Built places</a>.</p>
 <h2 id="sitting-rocks-on-a-slope">Sitting rocks on a slope<a class="headerlink" href="#sitting-rocks-on-a-slope" title="Permanent link">#</a></h2>
 <p>A model&rsquo;s orientation is stored as an <code>Up</code> and a <code>Dir</code> vector. For a rock, <strong><code>Up</code>
 should be the surface normal</strong>. Placed with a straight-up <code>Up</code>, a rock keeps its flat
 base level while the ground falls away beneath it, so its downhill edge lifts and its
 underside shows. Measured on one map before fixing it: at the median slope of 26
-degrees, 46% of rocks showed more than half a meter of underside. Tilt it to the
+degrees, 46% of rocks showed more than 20 in (0.5 m) of underside. Tilt it to the
 ground and settle it in by about half the fall across its footprint.</p>
 <p>Living things are the opposite. A tree grows straight up on a hillside, so give
 trees and plants a vertical <code>Up</code>.</p>
@@ -465,7 +625,8 @@ past whatever slope limit you placed it under.</p>
 <p>On a cliff, a large share of the rocks will look wrong to any automatic check, and
 most of them are right.</p>
 <p><strong>A model set deep into a rock face is usually correct.</strong> Bluff and talus pieces are
-sunk into the cliff on purpose, by as much as 15 m, so that only their face shows.
+sunk into the cliff on purpose, by as much as 49 ft (15 m), so that only their face
+shows.
 On one map, a check found 2,761 &ldquo;buried&rdquo; models. That was not 2,761 mistakes. It was
 the cliff.</p>
 <p>So the rule is:</p>
@@ -478,12 +639,67 @@ the cliff.</p>
 <ul>
 <li><strong>Scale means nothing without the mesh.</strong> A scale of 3 on one rock and on another
   can give wildly different sizes. Copying a set of scale values onto a different mix
-  of rocks once turned a 6.84 m boulder into a 227 m lump stuck to a cliff. Know each
-  model&rsquo;s real size in meters before choosing a scale.</li>
+  of rocks once turned a 22 ft (6.84 m) boulder into a 745 ft (227 m) lump stuck to a
+  cliff. Read each model&rsquo;s real size from its
+  <a href="#size-read-it-from-the-mesh-header">mesh header</a> before choosing a scale, and
+  work out the placed size (box times scale) for every piece.</li>
 <li><strong>Steep walls want faceted rock, not boulders.</strong> A hand-built reference wall used
   mostly one sandstone face piece, and placed no rounded rock or rock pile on ground
   steeper than 55 degrees.</li>
 </ul>
+<h3 id="linings-and-outcrops-are-built-differently">Linings and outcrops are built differently<a class="headerlink" href="#linings-and-outcrops-are-built-differently" title="Permanent link">#</a></h3>
+<p>Measured on a mountain map where 134 large rocks were placed by hand, and confirmed
+by the person who placed them. There were two jobs, done two ways:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th>Cliff lining</th>
+<th>Outcrop</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>purpose</td>
+<td>cover a steep face with rock</td>
+<td>a feature that stands out of the slope</td>
+</tr>
+<tr>
+<td>models</td>
+<td><strong>one</strong> model per stretch</td>
+<td>many pieces</td>
+</tr>
+<tr>
+<td>scale</td>
+<td>one or two scales</td>
+<td>many scales, here 3.5 to 26 times</td>
+</tr>
+<tr>
+<td>rotation</td>
+<td>the <strong>same face</strong> turned out, every time, all the way down the slope</td>
+<td>varied turns, most pieces tilted</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both kinds were sunk deep, a median of about 43 ft (13 m), scaled 2.5 to 26 times,
+and stood on faces of 30 to 85 degrees. Most were within 130 ft (40 m) of the road
+and uphill of it, where the player sees them.</p>
+<p>A lining works because each rock model has one face that covers well. Find it, turn
+it out, and repeat it; a lining of randomly turned rocks reads as a pile. An outcrop
+is the opposite, and repeating one pose there reads as copies.</p>
+<p><strong>Pick the stone by the water.</strong> Mossy green rock stood near water and plain rock on
+the mountainsides: the mossy pieces were a median of 82 ft (25 m) from a water edge
+(60 of 64 within 164 ft (50 m)), the plain ones a median of 223 ft (68 m).</p>
+<p><strong>Weather rocks in.</strong> Around a rock or outcrop set on open ground, raise the soil a
+little against it so it looks like the ground formed around it, and bring grass and
+trees up to where they would grow. A rock set on top of unchanged ground looks
+dropped there.</p>
+<p><strong>The game&rsquo;s flat rock slabs are sandstone only.</strong> <code>arizona_sandstone_01</code>
+(13.1 x 11.8 ft and 5.3 ft thick; 3.99 x 3.61 x 1.63 m) and <code>arizona_sandstone_02</code>
+(15.4 x 12.6 ft and 5.0 ft thick; 4.70 x 3.84 x 1.51 m) are flat on top and bottom
+with their detail on the edges, which makes them good ledges and steps. There is no
+gray granite equivalent among the Russian-style rocks, so a gray mountain map needs
+custom plates for the same job.</p>
 <p><strong>The difference faceted rock makes, on one real canyon wall.</strong> On the left, the bare
 terrain cliff with its texture stretched down the face; on the right, the same wall
 built from stacked sandstone models.</p>
@@ -503,13 +719,84 @@ road before the placement masks were fixed.</p>
 use the bare name. A custom one is <code>Brand="&lt;name&gt;\Media"</code>. A script that writes a bare custom
 name gets a red missing-model box for every placement, and the editor never even tries to convert
 the model: there is no rebuild log entry and nothing in <code>Media\prebuild</code>. After writing, count
-the custom <code>Brand</code>s and check that each one ends in <code>\Media</code>.</p>
+the custom <code>Brand</code>s and check that each one ends in <code>\Media</code>. A check that only asks whether
+each named model is installed does not catch this; it passed a file in which all 20 placements
+were red boxes.</p>
+<p><strong>Label a test layout on the map itself.</strong> When you lay out test variants for someone to
+inspect in the editor, put a readable marker at each one: a lettered sign (the toolkit&rsquo;s
+<code>make_sign.py</code> makes them), or a named model or zone that the Scene View lists, and name the
+groups by station. A plan picture with coordinates is useless to a person flying around the
+editor; fourteen unlabeled test stations read as one mess.</p>
 <h2 id="models-that-are-not-really-there">Models that are not really there<a class="headerlink" href="#models-that-are-not-really-there" title="Permanent link">#</a></h2>
 <p>Expeditions ships the class files for a lot of SnowRunner content whose meshes are
 missing. A class file under <code>classes\models\</code> is <strong>not</strong> proof a model is usable. The
 editor accepts the placement, then logs <code>Prebuild data for model brand 'X' not found</code>
 once per instance and stops on a dialog for each. 1,250 placements produced 3,016
 dialogs.</p>
+<p>Counted in December 2026: the Expeditions paks hold 1,876 model meshes and the
+SnowRunner paks 5,009. Class files with <strong>no mesh at all</strong> in Expeditions include
+<code>sedan_01</code> and its color versions, <code>suv_01</code> and its versions, <code>car_crashed_01</code> and
+<code>_02</code>, <code>rus_autojunk_01</code> to <code>_07</code>, <code>caravan_01</code>, <code>tractor</code>, <code>us_airplane_01</code> and
+<code>vhc_excavator_01</code>. The base game also has no hay bale. To say a model exists in this
+game, find its mesh, <code>[meshes]/models_&lt;name&gt;</code>, in the paks. Comparing class names
+proves nothing.</p>
+<h3 id="models-that-draw-glowing-red">Models that draw glowing red<a class="headerlink" href="#models-that-draw-glowing-red" title="Permanent link">#</a></h3>
+<p>A second group has a mesh but not all of its textures. The parts whose textures are
+missing draw flat red and bloom like a light, glass included, while parts whose
+textures are present draw normally. It is easy to mistake for a stray light source.</p>
+<p>Found this way: <code>chevrolet_ck1500_menu</code> (a SnowRunner menu leftover that names 25
+truck textures no Expeditions pak holds), <code>ford_ltl9000_base_01</code> (7 missing),
+<code>cargo_unit_big_drill_4</code>, cargo models that use <code>semitrailer_sideboard_4</code>, and
+<code>cargo_unit_barrels_1_static</code>, <code>cargo_unit_bricks</code>, <code>cargo_unit_crate_large_1_static</code>,
+<code>cargo_unit_vehicles_spare_parts</code> and <code>cargo_unit_bags_1</code> (3 missing each).</p>
+<p><strong>How to check before placing.</strong> The readable header of the mesh file (see
+<a href="#size-read-it-from-the-mesh-header">Size</a>) names every texture as
+<code>Map="folder/name.tga"</code>. Each must exist in the game&rsquo;s texture paks as
+<code>[textures]/pct/folder_name.pct</code>: the path with its slashes turned into underscores
+and <code>.tga</code> dropped. One missing name means a red part. The check takes a second per
+model and the fault cannot be fixed from the map side, so run it on every base-game
+model you have not used before.</p>
+<p>Checked clean with this test:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Models</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>parked vehicles</td>
+<td><code>pickup_rusty_01</code> to <code>_03</code>, <code>ru01_abandoned_aro244_car_01</code> to <code>_03</code>, the <code>caravan_01..._short</code> models</td>
+</tr>
+<tr>
+<td>containers and crates</td>
+<td><code>container_01</code>, <code>container_04</code>, <code>cargo_unit_container_large</code>, <code>cargo_unit_container_small_2_static</code>, <code>fob_box_big</code>, <code>rus_woodenbox_02</code>, <code>rus_woodenbox_05</code>, <code>portable_toilet_01_lr</code></td>
+</tr>
+<tr>
+<td>seating and tables</td>
+<td><code>chair_01</code>, <code>chair_us07</code>, <code>folding_chair_01</code> to <code>_03</code>, the <code>folding_table_</code> models, <code>table_benches_01</code>, <code>table_us07</code>, <code>rus_table_01</code>, <code>bbq_01</code></td>
+</tr>
+<tr>
+<td>drums and cans</td>
+<td><code>barrel_02</code> to <code>_06</code>, <code>barrel_bb_01</code>, <code>fob_barrel_oil</code>, <code>fob_barrel_fuel</code>, <code>can_01</code>, <code>can_02</code>, <code>gas_cylinders_us07</code></td>
+</tr>
+<tr>
+<td>tires and wheels</td>
+<td><code>tire_2_us07</code>, <code>tire_3_us07</code>, <code>wheel</code>, <code>wheels_01</code>, <code>wheels_shelf_us07</code></td>
+</tr>
+<tr>
+<td>wood</td>
+<td><code>rus_wood_boards_01</code> to <code>_03</code>, the <code>cargo_unit_wooden_planks_..._static</code> models, <code>us_pallet_03</code>, <code>forest_house_stump</code>, <code>forest_house_axe</code>, <code>forest_house_firewood</code></td>
+</tr>
+<tr>
+<td>yard odds and ends</td>
+<td><code>us_wheelbarrow</code>, <code>us_trash_small</code>, <code>us_dumpster</code>, <code>rus_autojunk_08</code>, <code>toolbox_03_us07</code>, <code>generator_only_us07</code>, <code>antenna_01</code>, <code>rus_seedbed_01</code>, the <code>campfire_</code> models</td>
+</tr>
+</tbody>
+</table></div>
+<p>These were checked in the files. Not every one has been looked at in a running game.</p>
+<h3 id="models-that-fail-with-a-dialog">Models that fail with a dialog<a class="headerlink" href="#models-that-fail-with-a-dialog" title="Permanent link">#</a></h3>
 <p>Check new models by placing one before placing hundreds. From one test, these vanilla
 models failed: <code>icelandic_mossy_rock_06</code> to <code>_12</code>, <code>rock_04</code>, <code>rock_08</code>. These
 worked: <code>boulder_small</code>, <code>boulder_medium</code>, <code>boulder_large</code>, <code>rock_01</code> to <code>_03</code>,
@@ -550,8 +837,8 @@ not fail.</p>
 </tr>
 </tbody>
 </table></div>
-<p>Some creature models are visible only between certain distances, for example 50 to
-150 m. Those ending <code>_notshy</code> do not vanish up close. Saber documents this for
+<p>Some creature models are visible only between certain distances, for example 164 to
+492 ft (50 to 150 m). Those ending <code>_notshy</code> do not vanish up close. Saber documents this for
 SnowRunner&rsquo;s creature list; whether every Expeditions creature behaves the same is
 <span class="prov prov-unver">unverified</span>.</p>
 <h2 id="your-own-models">Your own models<a class="headerlink" href="#your-own-models" title="Permanent link">#</a></h2>
@@ -566,6 +853,12 @@ Media\textures\models\&lt;name&gt;_&lt;material&gt;__d.tga   textures
 <p>The name uses lowercase letters, digits and underscores only. In Select Asset,
 search for the <strong>bare name</strong>. Custom models list with a <code>\Media</code> suffix, and
 searching for the suffixed name finds nothing.</p>
+<p><strong>Check what the game already has before making a model.</strong> Search the class names in
+the game&rsquo;s <code>initial.pak</code>, and then confirm the mesh exists as described under
+<a href="#models-that-are-not-really-there">Models that are not really there</a>. The game
+already carries a bonfire, braziers, torches, campfires and several fences; a
+near-copy of one of those is wasted work and clutters the library. A campfire pit
+concept was scrapped for exactly that reason.</p>
 <p>The rules that cost the most to learn:</p>
 <ul>
 <li><strong>Keep the hierarchy flat.</strong> FBX already has a root node called <code>RootNode</code>. The
@@ -587,12 +880,32 @@ searching for the suffixed name finds nothing.</p>
 <li><strong>Dark triangles or a scrambled-looking texture are usually faces seen from behind.</strong>
   Turn the camera: a flaw that stays fixed on the model from every angle is geometry,
   not shading. Compare against the original file before trying texture fixes.</li>
-<li><strong>Imported models arrive at any scale.</strong> One downloaded plant measured 0.05 m tall,
-  another 8.16 m wide. Set the real height in meters when converting.</li>
+<li><strong>Imported models arrive at any scale.</strong> One downloaded plant measured 2 in
+  (0.05 m) tall, another 27 ft (8.16 m) wide. Set the real height when converting.</li>
 </ul>
 <p><strong>A custom model shows pure white in the editor until the editor has converted it
 itself.</strong> This cabin was white with every file in place. Click <strong>Rebuild terrain</strong> and it
 comes up textured; there is no need to close and reopen the editor.</p>
+<p>Three things keep a model white, in the order to check them:</p>
+<ol>
+<li><strong>Converted files left in <code>Media\prebuild</code> by your own converter run.</strong> The editor
+   will not convert a model while they exist, and they render white. Delete them and
+   let the editor convert the model itself. It writes one rebuild log entry per model
+   when it does.</li>
+<li><strong>Not rebuilt yet.</strong> Click <strong>Rebuild terrain</strong>.</li>
+<li><strong>Converted during this editor session and still white after several rebuilds.</strong>
+   The editor&rsquo;s log then says <code>Cant open find file [textures]\dds\models_&lt;name&gt;_*.dds</code>
+   for files that are on disk. Save, close and reopen the editor. This was needed
+   once, after five rebuilds had changed nothing.</li>
+</ol>
+<p>Before calling a white model a broken asset, compare its files with those of a model
+that shows textured. If they match, the model is fine and the editor is behind.</p>
+<div class="admonition warning">
+<p class="admonition-title">Many new models at once look like a frozen editor</p>
+<p>The editor converts every new model on the next level load. 262 new models took
+12 minutes, with no progress shown. Install large packs in batches, or expect the
+wait.</p>
+</div>
 <p><img alt="A custom log cabin selected in the editor, rendered completely white" src="../assets/dressing/custom-model-white-in-editor.jpg" /></p>
 <p><img alt="Seven custom cabins on a slope in the editor, all textured" src="../assets/dressing/custom-models-textured-in-editor.jpg" /></p>
 <p>The toolkit&rsquo;s <code>import_model.py</code> does the conversion and these checks in one command; see
@@ -671,6 +984,12 @@ map never got past the loading screen.</p>
 <p><img alt="Custom two-story cabin, woodshed and workshop in a running game" src="../assets/models/custom-models-in-game_cabins-1.jpg" /></p>
 <p><img alt="Three weathered custom cabins in a running game" src="../assets/models/custom-models-in-game_cabins-2.jpg" /></p>
 <p><img alt="Custom cabins seen from the workshop in a running game" src="../assets/models/custom-models-in-game_cabins-3.jpg" /></p>
+<p><strong>Red boxes on the deploy screen are a different thing.</strong> The deploy and preview
+screen looks up a map&rsquo;s custom classes before the game has registered them; the
+classes register only when Deploy is pressed. Measured in a running game in November
+2026: the lookups failed for about half a minute on the preview, the classes
+registered on Deploy, and the map then loaded correctly. So missing custom models or
+roads on the preview are not a naming fault, and no rename fixes them.</p>
 <div class="admonition warning">
 <p class="admonition-title">Not yet known</p>
 <ul>
@@ -688,16 +1007,44 @@ map never got past the loading screen.</p>
 goes, so a map that ships one needs its credits shipped too. Avoid CC BY-SA,
 which would attach its terms to everything around it, and NonCommercial.</p>
 </div>
+<h2 id="before-and-after-cleaning-up-installed-models">Before and after cleaning up installed models<a class="headerlink" href="#before-and-after-cleaning-up-installed-models" title="Permanent link">#</a></h2>
+<p>Custom models live in your own <code>Media</code> folder, and every map that places one needs it
+to stay there. Deleting unused models to free disk space is reasonable. Deleting by
+&ldquo;what I am working on&rdquo; is not: a cleanup that kept only the models of two maps left
+three other maps with 16 missing models between them, and it was ten days before
+anyone opened one of those maps and found out.</p>
+<p>Run this check <strong>before</strong> the cleanup, to build the keep list, and <strong>again after</strong>,
+to prove nothing was lost:</p>
+<ol>
+<li>For every map under <code>Media\prebuild\level_*</code>, read every file in <code>subgroups\</code> and
+   every XML under <code>data\</code> (the per-tile <code>Model.xml</code> files hold the ungrouped
+   models).</li>
+<li>Collect every <code>Brand="..."</code> and <code>Type="..."</code> value that ends in <code>\Media</code>. Those
+   are the custom models and custom overlays the map places. Drop the suffix.</li>
+<li>For each name, check that <code>Media\classes\models\&lt;name&gt;.xml</code> or
+   <code>Media\classes\overlays\&lt;name&gt;.xml</code> exists.</li>
+<li>List every miss by map. A miss after the cleanup means a model to reinstall from
+   its package before that map is opened.</li>
+</ol>
+<p>The toolkit&rsquo;s <code>list_installed_models.py</code> lists what is installed; the per-map
+comparison above is the part to do by script or by hand. Remember that the installed
+library is not a record of what you own: keep each model&rsquo;s source package somewhere
+else, so that a model can be put back.</p>
+<p>Models converted once can be kept converted. Saving a model&rsquo;s files from
+<code>Media\prebuild</code> along with its package, and copying them back when the model is
+reinstalled, lets the library open without converting them again. Do this only with
+files the editor converted itself.</p>
 <h2 id="what-is-not-known-yet">What is not known yet<a class="headerlink" href="#what-is-not-known-yet" title="Permanent link">#</a></h2>
 <ul>
 <li>whether a map with custom models works after being installed from mod.io</li>
+<li>whether every model in the checked-clean table draws correctly in a running game</li>
 <li>whether a custom model&rsquo;s landmark shows on the navigation map</li>
 <li>grouping and selection tools in the editor&rsquo;s interface beyond what is above</li>
 <li>whether Saber&rsquo;s distance-visibility rules apply to every Expeditions creature</li>
 </ul></article>
 
       <nav class="seq" aria-label="Previous and next page">
-<a class="seq-prev" href="../20-land/real-terrain.html"><span>Previous</span>Using real-world terrain</a><a class="seq-next" href="../30-dressing/making-models.html"><span>Next</span>Making and importing your own models</a>      </nav>
+<a class="seq-prev" href="../20-land/real-terrain.html"><span>Previous</span>Using real-world terrain</a><a class="seq-next" href="../30-dressing/built-places.html"><span>Next</span>Built places - homes, farms, shops and towns</a>      </nav>
   </main>
 
   <aside class="onthispage" aria-label="On this page">
@@ -710,15 +1057,27 @@ which would attach its terms to everything around it, and NonCommercial.</p>
 </ul>
 </li>
 <li><a href="#the-three-physics-types">The three physics types</a></li>
+<li><a href="#real-size-and-facing">Real size and facing</a><ul>
+<li><a href="#size-read-it-from-the-mesh-header">Size: read it from the mesh header</a></li>
+<li><a href="#facing-which-way-dir-points">Facing: which way Dir points</a></li>
+</ul>
+</li>
+<li><a href="#setting-a-model-on-the-ground">Setting a model on the ground</a></li>
 <li><a href="#sitting-rocks-on-a-slope">Sitting rocks on a slope</a></li>
-<li><a href="#cliffs-talus-and-the-rock-that-is-meant-to-be-buried">Cliffs, talus, and the rock that is meant to be buried</a></li>
+<li><a href="#cliffs-talus-and-the-rock-that-is-meant-to-be-buried">Cliffs, talus, and the rock that is meant to be buried</a><ul>
+<li><a href="#linings-and-outcrops-are-built-differently">Linings and outcrops are built differently</a></li>
+</ul>
+</li>
 <li><a href="#scattering-by-script">Scattering by script</a></li>
 <li><a href="#models-that-are-not-really-there">Models that are not really there</a><ul>
+<li><a href="#models-that-draw-glowing-red">Models that draw glowing red</a></li>
+<li><a href="#models-that-fail-with-a-dialog">Models that fail with a dialog</a></li>
 <li><a href="#models-with-something-extra">Models with something extra</a></li>
 </ul>
 </li>
 <li><a href="#your-own-models">Your own models</a></li>
 <li><a href="#custom-models-in-a-map-the-step-after-every-pack">Custom models in a map: the step after every pack</a></li>
+<li><a href="#before-and-after-cleaning-up-installed-models">Before and after cleaning up installed models</a></li>
 <li><a href="#what-is-not-known-yet">What is not known yet</a></li>
 </ul>
 </div>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Color and textures &middot; Expeditions Map Making</title>
-<meta name="description" content="Terrain texture layers, tint maps, and getting the color of a real place right."><link rel="preconnect" href="https://fonts.googleapis.com">
+<meta name="description" content="Terrain texture layers, wetness, tint maps, where each is stored, and getting the ground of a real place right."><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/guide.css">
@@ -57,6 +57,9 @@
         <li>
           <a href="../00-start/downloads.html">Downloads</a>
         </li>
+        <li>
+          <a href="../00-start/building-order.html">The order to build a map in</a>
+        </li>
       </ul>
     </section>
     <section>
@@ -78,6 +81,9 @@
           <a href="../20-land/water.html">Rivers, lakes and waterfalls</a>
         </li>
         <li>
+          <a href="../20-land/streams-and-ponds.html">Streams, ponds and drainage</a>
+        </li>
+        <li>
           <a href="../20-land/real-terrain.html">Using real-world terrain</a>
         </li>
       </ul>
@@ -89,6 +95,9 @@
           <a href="../30-dressing/models.html">Models, rocks and cliffs</a>
         </li>
         <li>
+          <a href="../30-dressing/built-places.html">Built places - homes, farms, shops and towns</a>
+        </li>
+        <li>
           <a href="../30-dressing/making-models.html">Making and importing your own models</a>
         </li>
         <li>
@@ -96,10 +105,10 @@
         </li>
         <li>
           <a href="../30-dressing/fence-lines.html">Breakable fences and guardrails from a line</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../30-dressing/colour.html" aria-current="page">Color and textures</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../30-dressing/sound.html">Music and sound</a>
         </li>
@@ -119,10 +128,10 @@
         </li>
         <li>
           <a href="../40-zones/construction-zones.html">Construction zones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../40-zones/discoverability.html">Hiding and revealing zones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../40-zones/gateways.html">Gateways between maps</a>
         </li>
@@ -133,7 +142,7 @@
       <ul>
         <li>
           <a href="../50-missions/objective-system-map.html">The objective system map</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../50-missions/objectives-overview.html">Objectives in one page</a>
         </li>
@@ -346,13 +355,8 @@
       <div class="page-head">
         <p class="eyebrow">Dressing the map</p>
         <h1>Color and textures</h1>
-<p class="lede">Terrain texture layers, tint maps, and getting the color of a real place right.</p>      </div>
-      <div class="banner">
-        <strong>This page is draft.</strong>
-        It may be incomplete or unverified. Anything marked <em>unverified</em> has not
-        been proven in a running game.
-      </div>
-      <article class="prose"><p>The color of a map comes from three separate systems, and it helps to know which one
+<p class="lede">Terrain texture layers, wetness, tint maps, where each is stored, and getting the ground of a real place right.</p>      </div>
+      <article class="prose"><p>The color of a map comes from four separate systems, and it helps to know which one
 you are looking at before trying to change it:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -369,6 +373,11 @@ you are looking at before trying to change it:</p>
 <td>the PbrMaterials brush</td>
 </tr>
 <tr>
+<td>dark, shiny, wet-looking ground</td>
+<td><strong>wetness</strong></td>
+<td>the Wetness mode of the Geometry tool</td>
+</tr>
+<tr>
 <td>a color cast over that texture</td>
 <td><strong>tint</strong></td>
 <td>the Colorization brush</td>
@@ -380,15 +389,34 @@ you are looking at before trying to change it:</p>
 </tr>
 </tbody>
 </table></div>
-<p>Water color is a fourth, set per river. See
+<p>Water color is a fifth, set per river. See
 <a href="../20-land/water.html">Rivers, lakes and waterfalls</a>.</p>
 <div class="admonition note">
 <p class="admonition-title">How much of this is tested</p>
 <p>Materials, layers, the Colorization brush and the overlay limit are from Saber&rsquo;s
-guides. The tint file layout and the color derivation come from work on a real
-map. Custom ground textures have been worked out from the shipped files but not
-built as a finished workflow, and are labeled.</p>
+guides. The painting habits credited to remoh667 are from his video lessons and
+were not measured here. The file layouts were read from real maps: the wetness
+file was proven by painting one stroke in the editor and comparing the files
+before and after, and ground paint and wetness written by script were seen in
+the editor after a rebuild. The tint files, the second-material layout and
+custom ground textures were read from files only, and each says so where it
+appears. None of the file-level findings was checked by driving on the result
+in a running game.</p>
 </div>
+<h2 id="when-to-paint">When to paint<a class="headerlink" href="#when-to-paint" title="Permanent link">#</a></h2>
+<p>Paint comes after the ground has stopped moving and before the water goes in. The
+order that works:</p>
+<ol>
+<li>terrain, erosion, and the carved beds of streams and lakes</li>
+<li>roads, because an overlay with Flatten reshapes the ground under it</li>
+<li><strong>PBR materials</strong>, including the beds and banks of every water body</li>
+<li><strong>wetness</strong></li>
+<li>water objects, then mud</li>
+<li>models, then plants</li>
+</ol>
+<p>Paint laid before the roads gets buried or stranded when the road flattens the
+ground. Water laid before its bed is painted leaves grass showing under the surface,
+and a stream is not finished until its bed is painted along its whole length.</p>
 <h2 id="terrain-texture-layers">Terrain texture layers<a class="headerlink" href="#terrain-texture-layers" title="Permanent link">#</a></h2>
 <p>Ground textures are painted with <strong>PBR materials</strong>. <span class="prov prov-doc">documented</span></p>
 <p>Right-click the terrain (or the <strong>PbrMaterials</strong> section of the Scene View) and choose
@@ -398,13 +426,15 @@ built as a finished workflow, and are labeled.</p>
 <p>This is the part that is easy to miss. <span class="prov prov-doc">documented</span></p>
 <ol>
 <li><strong>Opacity mode</strong> paints which <strong>material</strong> a terrain block uses. It works per
-   24 m block, and each block can use <strong>one</strong> material only.</li>
+   79 ft (24 m) block, and each block can use <strong>one</strong> material only.</li>
 <li>Then the <strong>layer</strong> modes paint that material&rsquo;s layers within the blocks.</li>
 </ol>
 <p>With more than one material, do the Opacity painting first. Because a block holds
 one material, the boundary between two materials falls on a block edge and can show
 as a hard line. Saber&rsquo;s fix: use the <strong>same textures</strong> as layers on both sides of a
-boundary, so the blocks blend across it.</p>
+boundary, so the blocks blend across it. The map maker remoh667 does the same thing
+as a habit: the first two layers are identical in every material on the map, and
+only the later layers differ.</p>
 <p>As with the other brushes, holding the right mouse button paints; a Value above
 <code>0.50</code> adds the layer and below <code>0.50</code> erases it.</p>
 <p><strong>The brush window&rsquo;s dropdown is where you choose between the two levels:</strong> the
@@ -445,6 +475,10 @@ painting is predictable and boundaries do not jump. <span class="prov prov-doc">
 </tr>
 </tbody>
 </table></div>
+<p>The tiling scale is the one people leave alone and should not. A new layer starts at
+<code>1</code>, which looks blurry and low-resolution from the driver&rsquo;s seat. remoh667 sets
+grass and dirt to <code>5</code> and gravel to about <code>3.5</code>, which he says gives stones of a
+natural size.</p>
 <p>On snowy maps the third layer should always be <code>snow_layer</code>, and materials ending
 <code>_snowy</code> are made for winter.</p>
 <h3 id="what-a-ground-layer-carries-besides-color">What a ground layer carries besides color<a class="headerlink" href="#what-a-ground-layer-carries-besides-color" title="Permanent link">#</a></h3>
@@ -453,6 +487,81 @@ class does more than look like gravel. The shipped <code>arizona_gravel</code> n
 brush that grows on it, its driving sound, its impact and skid sounds, and whether it
 takes wheel tracks; <code>arizona_sand</code> adds drag and dust. So choosing a layer also
 chooses how the ground sounds and behaves.</p>
+<p>It also chooses what grows. Many plants will not spawn on a mud texture and almost
+nothing spawns on a rock texture, so pick layers with the plant result in mind, and
+click <strong>Rebuild terrain</strong> after a texture change so the grass respawns to match.</p>
+<h3 id="plan-the-four-layers-before-you-paint">Plan the four layers before you paint<a class="headerlink" href="#plan-the-four-layers-before-you-paint" title="Permanent link">#</a></h3>
+<p>Four layers is not many, and each one has a job that is hard to change later. A set
+that covered a mountain valley map was: a grass base, a pebble layer for stream and
+lake beds, a rock layer, and a dirt layer. Decide the set first, then use all of it
+across the whole terrain. A map painted with the base layer and one other reads as
+unfinished however good the terrain is.</p>
+<p>Where each goes, from a pass on a mountain map that turned a barren-looking map
+around:</p>
+<ul>
+<li><strong>rock</strong> only on ground steeper than about 30 to 40 degrees</li>
+<li><strong>bed pebbles</strong> in the water and within about 39 ft (12 m) of it</li>
+<li><strong>grass</strong> on gentle, dry ground</li>
+<li><strong>dirt</strong> on ground too steep to hold grass but not rock, in gullies and dried
+  hollows, and wherever people drive or work</li>
+</ul>
+<p>Before that pass, the rock layer covered 51% of the map at full strength. Rock paint
+grows nothing, so the paint alone left half the map bare before a single plant brush
+was considered.</p>
+<p>Two rules about which texture to choose:</p>
+<ul>
+<li><strong>Under water is always mud or gravel, never grass.</strong> Grass does not grow under
+  water, and it shows through the surface.</li>
+<li><strong>Driveway gravel is not river rock.</strong> The game&rsquo;s <code>gravel_road_rus</code> layer is small
+  crushed stone and reads as a driveway or a lot. <code>washington_river_pebbles</code> is
+  rounded creek-bed stone; laid on a driveway it looks like a dry stream running up
+  to the house. Keep bed pebbles for beds. There is a second reason on
+  <a href="built-places.html#stay-out-of-the-water">Built places</a>: bed paint is often the
+  only record of where a creek is.</li>
+</ul>
+<p>How homes, shops and farm yards should be painted is on
+<a href="built-places.html#ground-that-looks-used">Built places</a>.</p>
+<h3 id="painting-a-natural-edge">Painting a natural edge<a class="headerlink" href="#painting-a-natural-edge" title="Permanent link">#</a></h3>
+<p>From remoh667&rsquo;s lessons:</p>
+<ul>
+<li><strong>Falloff rarely under about 50.</strong> Below about 30 the edge comes out hard and
+  angular. Even the edge of asphalt needs some feather.</li>
+<li><strong>A high falloff acts as a smaller brush.</strong> Use it for fine work such as the grass
+  strip down the middle of a two-track.</li>
+<li><strong>Click, don&rsquo;t drag,</strong> when feathering grass or wetness onto an edge or an island.
+  Single clicks give a more natural, uneven boundary.</li>
+<li><strong>Paint dirt under paths, decks and the bottoms of stairs,</strong> so grass does not
+  poke up through the model.</li>
+<li><strong>Paint dirt down steep slopes and into drainage lines,</strong> running downhill, so it
+  reads as erosion; keep trees on the grass side of it.</li>
+</ul>
+<h3 id="where-the-paint-is-stored">Where the paint is stored<a class="headerlink" href="#where-the-paint-is-stored" title="Permanent link">#</a></h3>
+<p>Read from the files of real maps. Layer paint is one image per terrain tile:</p>
+<div class="hl"><pre><span></span><code>Media\prebuild\&lt;level&gt;\data\&lt;col&gt;_&lt;row&gt;\mtrl_base_blends.tga
+</code></pre></div>
+
+<p>One pixel covers about 20 in (0.5 m) of ground. The material&rsquo;s first layer is the
+base: it shows wherever nothing else is painted and has no channel of its own. On the
+maps read, the red channel held the second layer and the blue channel the fourth,
+which puts the third in green. A value of 0 is none of that layer and 255 is full
+strength.</p>
+<p>Three things to know before reading or writing these files by script:</p>
+<ul>
+<li><strong>Read each file&rsquo;s own size.</strong> Tiles on the map border can be a different size
+  from the rest; on one map their images had 1,009 rows.</li>
+<li><strong>Close the editor first,</strong> and click <strong>Rebuild terrain</strong> after opening the map
+  again. Paint written this way showed in the editor after a rebuild.</li>
+<li><strong>An undo must restore paint as well as heights.</strong> A terrain change that is taken
+  back while its paint stays leaves a painted stripe across unchanged ground.</li>
+</ul>
+<p>Which material a block uses is a second image, <code>mtrl_layout.tga</code>. In Saber&rsquo;s own
+reference scenes (plain files inside the game&rsquo;s <code>editor.pak</code>), every material of a
+map shares the single <code>mtrl_base_blends.tga</code>, and a <code>mtrl_layout.tga</code> pixel of
+(255, 0, 0, 0) marks material 0 and (0, 255, 0, 255) marks material 1, with the
+second material declared as <code>&lt;PbrMaterial MaskIndex="1"&gt;</code> in the level&rsquo;s XML. A
+second material was written to a map this way, by file, in December 2026. Whether
+the editor accepts it has <strong>not been confirmed</strong>; adding the material in the editor
+is the proven route.</p>
 <h3 id="your-own-ground-textures">Your own ground textures<a class="headerlink" href="#your-own-ground-textures" title="Permanent link">#</a></h3>
 <p>Saber documents custom materials in the PDF <em>Custom Level Entities: Models, Overlays
 and PbrMaterials</em>. Once installed correctly and the editor restarted, a custom texture
@@ -461,7 +570,43 @@ appears in the layer&rsquo;s file picker with a <code>\Media</code> suffix.
 <p>Read from the shipped files, a custom layer needs a diffuse and a relief texture in
 <code>Media\textures\tiles\</code> (<code>&lt;name&gt;__d_a.tga</code> and <code>&lt;name&gt;_relief__d_a.tga</code>), a class at
 <code>Media\classes\terrain_layers\&lt;name&gt;.xml</code>, and a layer entry in the map&rsquo;s
-<code>PbrMaterial</code>. <span class="prov prov-unver">unverified</span> as a finished workflow.</p>
+<code>PbrMaterial</code>. This has not been built and tested as a finished workflow.
+<span class="prov prov-unver">unverified</span></p>
+<h2 id="wetness">Wetness<a class="headerlink" href="#wetness" title="Permanent link">#</a></h2>
+<p>Wetness is painted with the <strong>Wetness</strong> mode of the Geometry tool. It darkens the
+ground and makes it shine, by the amounts set in <code>AlbedoWetnessMult</code> and
+<code>RoughnessWetnessMult</code> above, and it works on any material.</p>
+<p>It is not only a look. From remoh667&rsquo;s lessons: wetness makes mud thicker, and mud
+without wetness does not behave like mud. His rules:</p>
+<ul>
+<li><strong>Mud depth first, then wetness.</strong></li>
+<li><strong>Feather the edge.</strong> Keep the Value at about 56 to 58 at the edge of a wet area,
+  with a wide brush, a falloff of 75 or more, and single clicks instead of drags.
+  Then turn it up for the middle. He calls a hard wet edge the most common
+  map-maker&rsquo;s mistake.</li>
+<li><strong>Test it in the game.</strong> Too little wetness shows quickly when you drive it.</li>
+</ul>
+<p>Wet ground belongs where water is or was: lake bottoms, the shore band just above
+the waterline, stream beds and their banks, mud holes and soft spots. One scripted
+pass that was seen working in the editor painted lake bottoms at full
+strength, shores fading out about 4 ft (1.2 m) above the water, and stream beds
+with their banks about 5 ft (1.5 m) out.</p>
+<h3 id="where-wetness-is-stored">Where wetness is stored<a class="headerlink" href="#where-wetness-is-stored" title="Permanent link">#</a></h3>
+<p>Wetness is the <strong>alpha channel of <code>_base_tints.tga</code></strong> in each tile&rsquo;s <code>data</code> folder:
+0 to 255 for a brush Value of 0 to 1, one pixel per 20 in (0.5 m) of ground.</p>
+<p>This was proven by painting a single Wetness stroke in the editor, saving, and
+comparing every file in the tile before and after: 12,388 pixels of that alpha
+channel changed and nothing else did. A file named <code>_merge_mud_wetness.tga</code> sits in
+the same folder and looks like the obvious place; it was all zeros on that map and
+the stroke did not touch it.</p>
+<p>The same file&rsquo;s red, green and blue channels hold the tint color (below). So:</p>
+<div class="admonition warning">
+<p class="admonition-title">Wetness and tint share one file</p>
+<p>A script that writes wetness must leave RGB alone, and a script that writes tint
+must leave alpha alone. Rewriting the whole image for one erases the other.
+When adding wetness by script, keep the larger of the old and new value at each
+pixel, so strokes painted by hand survive.</p>
+</div>
 <h2 id="tint">Tint<a class="headerlink" href="#tint" title="Permanent link">#</a></h2>
 <p>The <strong>Colorization</strong> brush (under Geometry) paints a color cast onto the terrain.
 Pick the color with <strong>Set</strong>; the slider sets the strength. Right of center paints,
@@ -481,12 +626,17 @@ left of center erases, dead center does nothing. <span class="prov prov-doc">doc
 </tr>
 <tr>
 <td><code>_base_tints.tga</code></td>
-<td>the <strong>color</strong> applied at that strength, as RGB</td>
+<td>the <strong>color</strong> applied at that strength, as RGB. Its alpha channel is wetness</td>
 </tr>
 </tbody>
 </table></div>
+<p>On one map read for this page, on which no Colorization stroke had been painted,
+<code>_base_tints.tga</code> was a neutral 127 in all three color channels and <code>_tint.tga</code>
+held 76.</p>
 <p>That the Colorization brush writes these two files is
-<span class="prov prov-unver">unverified</span>, though it is the only tint brush.</p>
+<span class="prov prov-unver">unverified</span>, though it is the only tint brush.
+The test that settled wetness, one stroke and a file comparison, has not been done
+for Colorization, so the meaning of the strength values is not calibrated.</p>
 <h3 id="color-and-lightness-are-separate">Color and lightness are separate<a class="headerlink" href="#color-and-lightness-are-separate" title="Permanent link">#</a></h3>
 <p>A tint is a color, and color has two parts: how light it is, and how much hue it
 carries (its <strong>chroma</strong>). Brightness alone only makes the same color lighter or
@@ -498,6 +648,18 @@ pixel&rsquo;s own lightness instead, keeping the direction of its color, and re-
 on 128 gave (121, 170, 92), which reads as grass.</p>
 <p>So when a tint looks washed out or gray, check that the hue survived, not just the
 brightness.</p>
+<h2 id="if-the-whole-ground-turns-black">If the whole ground turns black<a class="headerlink" href="#if-the-whole-ground-turns-black" title="Permanent link">#</a></h2>
+<p>Seen once, after a Rebuild and Save on a large map: the entire terrain rendered
+black in the editor.</p>
+<p>What was measured: the three images the editor composes for the level,
+<code>tint_map__cmp.dds</code>, <code>blend_map__cmp.dds</code> and <code>map.dds</code> in <code>Media\levels\&lt;level&gt;\</code>,
+were zero in every channel of every pixel. The per-tile source images were intact,
+with consistent headers and none cut short, and the wetness painted just before
+still worked. So the paint was not lost; the editor&rsquo;s composing step produced empty
+textures.</p>
+<p>The cause was <strong>not found</strong>. If it happens to you, check those three files first,
+keep a copy of the editor&rsquo;s Output panel from the rebuild, and do not repaint: the
+source tiles are the real data.</p>
 <h2 id="road-overlays-carry-their-own-color">Road overlays carry their own color<a class="headerlink" href="#road-overlays-carry-their-own-color" title="Permanent link">#</a></h2>
 <p>A road is an <strong>Overlay</strong> object laid along a curve, not a change to the terrain&rsquo;s
 layers. Its look comes from its own texture, so repainting the ground under a road
@@ -517,17 +679,26 @@ such as a road and wires, can share a block.</p>
 the junction paint the ground with a PBR material that uses a similar texture as
 one of its layers. Or hide the junction under snow or mud.</p>
 </div>
+<p>remoh667 joins roads the same way: fill the junction with painted dirt, then feather
+grass back in over its edges, and make sure no distribution plants were painted
+across it.</p>
 <p>Click the terrain to see a block&rsquo;s border as a red cube. How to lay roads is covered
 on <a href="../20-land/roads.html">Roads are not carved terrain</a>.</p>
-<h2 id="what-is-not-written-yet">What is not written yet<a class="headerlink" href="#what-is-not-written-yet" title="Permanent link">#</a></h2>
-<p>Two points planned for this page have no source yet, so they are left out rather
-than guessed at:</p>
+<h2 id="what-is-not-known-yet">What is not known yet<a class="headerlink" href="#what-is-not-known-yet" title="Permanent link">#</a></h2>
 <ul>
-<li>a general rule that two surfaces should differ in chroma, not only in brightness,
-  beyond the tint example above</li>
-<li>a caution that satellite imagery providers disagree with each other on hue when
-  matching a real place, and that ground photographs are the better reference</li>
-</ul></article>
+<li>whether the Colorization brush writes <code>_tint.tga</code> and <code>_base_tints.tga</code>, and what
+  the strength values mean</li>
+<li>whether a second material added by editing <code>mtrl_layout.tga</code> and the level XML is
+  accepted by the editor</li>
+<li>custom ground textures as a finished workflow</li>
+<li>why the composed ground textures came out empty in the black-ground case</li>
+<li>how the script-written paint and wetness described here look and drive in a
+  running game; they were checked in the editor or in the files</li>
+</ul>
+<p>Two points are left out because nothing was measured for them: a general rule that
+two neighboring surfaces should differ in chroma and not only in brightness, beyond
+the tint example above; and how far satellite imagery from different providers
+disagrees on hue when matching a real place.</p></article>
 
       <nav class="seq" aria-label="Previous and next page">
 <a class="seq-prev" href="../30-dressing/fence-lines.html"><span>Previous</span>Breakable fences and guardrails from a line</a><a class="seq-next" href="../30-dressing/sound.html"><span>Next</span>Music and sound</a>      </nav>
@@ -537,19 +708,28 @@ than guessed at:</p>
     <p>On this page</p>
     <div class="toc">
 <ul>
+<li><a href="#when-to-paint">When to paint</a></li>
 <li><a href="#terrain-texture-layers">Terrain texture layers</a><ul>
 <li><a href="#two-levels-of-painting">Two levels of painting</a></li>
 <li><a href="#settings">Settings</a></li>
 <li><a href="#what-a-ground-layer-carries-besides-color">What a ground layer carries besides color</a></li>
+<li><a href="#plan-the-four-layers-before-you-paint">Plan the four layers before you paint</a></li>
+<li><a href="#painting-a-natural-edge">Painting a natural edge</a></li>
+<li><a href="#where-the-paint-is-stored">Where the paint is stored</a></li>
 <li><a href="#your-own-ground-textures">Your own ground textures</a></li>
+</ul>
+</li>
+<li><a href="#wetness">Wetness</a><ul>
+<li><a href="#where-wetness-is-stored">Where wetness is stored</a></li>
 </ul>
 </li>
 <li><a href="#tint">Tint</a><ul>
 <li><a href="#color-and-lightness-are-separate">Color and lightness are separate</a></li>
 </ul>
 </li>
+<li><a href="#if-the-whole-ground-turns-black">If the whole ground turns black</a></li>
 <li><a href="#road-overlays-carry-their-own-color">Road overlays carry their own color</a></li>
-<li><a href="#what-is-not-written-yet">What is not written yet</a></li>
+<li><a href="#what-is-not-known-yet">What is not known yet</a></li>
 </ul>
 </div>
 

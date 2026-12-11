@@ -57,6 +57,9 @@
         <li>
           <a href="../00-start/downloads.html">Downloads</a>
         </li>
+        <li>
+          <a href="../00-start/building-order.html">The order to build a map in</a>
+        </li>
       </ul>
     </section>
     <section>
@@ -78,6 +81,9 @@
           <a href="../20-land/water.html">Rivers, lakes and waterfalls</a>
         </li>
         <li>
+          <a href="../20-land/streams-and-ponds.html">Streams, ponds and drainage</a>
+        </li>
+        <li>
           <a href="../20-land/real-terrain.html">Using real-world terrain</a>
         </li>
       </ul>
@@ -89,6 +95,9 @@
           <a href="../30-dressing/models.html">Models, rocks and cliffs</a>
         </li>
         <li>
+          <a href="../30-dressing/built-places.html">Built places - homes, farms, shops and towns</a>
+        </li>
+        <li>
           <a href="../30-dressing/making-models.html">Making and importing your own models</a>
         </li>
         <li>
@@ -96,10 +105,10 @@
         </li>
         <li>
           <a href="../30-dressing/fence-lines.html" aria-current="page">Breakable fences and guardrails from a line</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../30-dressing/colour.html">Color and textures</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../30-dressing/sound.html">Music and sound</a>
         </li>
@@ -119,10 +128,10 @@
         </li>
         <li>
           <a href="../40-zones/construction-zones.html">Construction zones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../40-zones/discoverability.html">Hiding and revealing zones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../40-zones/gateways.html">Gateways between maps</a>
         </li>
@@ -133,7 +142,7 @@
       <ul>
         <li>
           <a href="../50-missions/objective-system-map.html">The objective system map</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../50-missions/objectives-overview.html">Objectives in one page</a>
         </li>
@@ -347,11 +356,6 @@
         <p class="eyebrow">Dressing the map</p>
         <h1>Breakable fences and guardrails from a line</h1>
 <p class="lede">Lay a fence or guardrail like a road, then let the Fence Lines app turn it into sections trucks can knock down.</p>      </div>
-      <div class="banner">
-        <strong>This page is draft.</strong>
-        It may be incomplete or unverified. Anything marked <em>unverified</em> has not
-        been proven in a running game.
-      </div>
       <article class="prose"><p>A fence or guardrail can go on a map two ways, and each has a catch. <strong>As a line</strong> (an
 overlay, drawn like a road), it follows your curve and the ground, but it never breaks:
 a truck stops dead against it. <strong>As models</strong> placed one section at a time, it breaks,
@@ -360,10 +364,17 @@ but a long run means placing and lining up every section by hand.</p>
 breakable sections that follow the same path.</p>
 <div class="admonition note">
 <p class="admonition-title">How much of this is tested</p>
-<p>Breakable fence sections have been knocked down <strong>in a running game</strong>. The app&rsquo;s
-placement has been checked against saved maps, and the sections it writes have passed
-the game&rsquo;s converter. The finished runs have not yet been looked at in the editor or
-driven into in a game. See <a href="#what-is-not-known-yet">What is not known yet</a>.</p>
+<p><strong>In a running game:</strong> a breakable fence section has been driven into and knocked
+down, a fence line has stopped a truck, and two of the swing gates have been driven
+through.</p>
+<p><strong>In the editor:</strong> a run placed by Fence Lines has been looked at for one style, the
+buck-and-rail fence. Its sections ran along the line, stood on the ground and joined
+up. That run was made of whole sections. The steel guardrail line and the curled end
+cap have been seen too.</p>
+<p><strong>By the game&rsquo;s converter only:</strong> the links (the sections without a far post) for
+all 14 styles, and the timber and log guardrails with their ends. As of December
+2026, runs made of links had not been looked at in the editor or driven into.</p>
+<p>What is still open is listed under <a href="#what-is-not-known">What is not known</a>.</p>
 </div>
 <h2 id="why-a-line-cant-break">Why a line can&rsquo;t break<a class="headerlink" href="#why-a-line-cant-break" title="Permanent link">#</a></h2>
 <p>The game breaks a model by its parts. A breakable fence section is built from separate
@@ -410,25 +421,66 @@ be swapped for models.</p>
 </tr>
 </tbody>
 </table></div>
+<h2 id="drawing-a-line-that-converts-well">Drawing a line that converts well<a class="headerlink" href="#drawing-a-line-that-converts-well" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>Draw in the direction you mean.</strong> A style that leans one way, such as barbed wire
+  on angled arms, leans to one side of the line. Drawing the line the other way round
+  flips it.</li>
+<li><strong>A line stops on its last whole section</strong>, so in the editor it can end up to one
+  section short of your last point. Fence Lines measures from the line&rsquo;s points, not
+  from where the drawn line stopped, and ends its run within half a section of the last
+  point.</li>
+<li><strong>Leave a gap where a gate goes.</strong> End one line and start another; the app places
+  no gates.</li>
+<li><strong>Keep the line off the road&rsquo;s true edge.</strong> A road is a curve as wide as its class
+  says, not the straight lines between its points; see <a href="../20-land/roads.html#the-road-is-a-curve-and-as-wide-as-its-class-says">The road is a curve, and as
+  wide as its class says</a>.</li>
+<li><strong>Fence what needs fencing.</strong> A fence holds stock in or marks a yard. A fence that
+  rings nothing reads as decoration.</li>
+</ul>
 <h2 id="making-a-line-breakable">Making a line breakable<a class="headerlink" href="#making-a-line-breakable" title="Permanent link">#</a></h2>
 <ol>
 <li>Draw the line in the editor, from the <strong>overlay</strong> list, the way you would draw a road.
    You can draw as many lines as you like, in any styles, on any of your maps.</li>
-<li><strong>Save</strong> the map.</li>
+<li><strong>Rebuild terrain and save</strong> the map. The app stands its sections on the saved ground.</li>
 <li><strong>Close the editor.</strong> The editor keeps the map in memory, and a save after the app
-   runs would write the old version back over its work.</li>
+   runs would write the old version back over its work. The app refuses to run while
+   the editor is open.</li>
 <li>Run <strong>Fence Lines</strong>. It lists every saved map with a fence or guardrail line and
    how many sections each will get, asks once, and places them.</li>
 <li>Open the map and click <strong>Rebuild terrain</strong>.</li>
 </ol>
+<p>Do not skip the last step. Until the terrain is rebuilt, the hidden line is still drawn
+on top of the new sections, and every joint looks as if it has two fences in it.</p>
 <p>The line is now a chain of sections standing on the ground. A curve becomes short
-straight sections, each one post spacing long (3 m, or 3.81 m for the steel W-beam),
-tilted to the slope under its posts, the way a real fence crosses a bend. The run
-stops on the last whole section, within half a section of where your line ends.</p>
+straight sections, each one post spacing long, <code>9.8 ft (3 m)</code>, or <code>12.5 ft (3.81 m)</code> for
+the steel W-beam, tilted to the slope under its two posts, the way a real fence crosses
+a bend. The run stops on the last whole section, within half a section of where your
+line ends.</p>
 <p>The line itself is hidden, not deleted, so you can change the fence later.</p>
+<h2 id="checking-a-finished-run">Checking a finished run<a class="headerlink" href="#checking-a-finished-run" title="Permanent link">#</a></h2>
+<p>Look at it in the editor after the rebuild, then drive into it in a game:</p>
+<ul>
+<li><strong>Along the line, not across it.</strong> Every section should run the way you drew.</li>
+<li><strong>One post at every joint</strong>, and a post at both ends of the run.</li>
+<li><strong>Feet on the ground</strong> at both posts of every section, on slopes too.</li>
+<li><strong>The line is gone.</strong> If a second fence still shows through the sections, rebuild
+  the terrain again.</li>
+<li><strong>Guardrail ends</strong> turn down or curl away from the rail at both ends of the run.</li>
+<li><strong>In a game</strong>, hit a section. It should come apart and let the truck through.</li>
+</ul>
+<p>If something is off, send the app&rsquo;s output to a folder and read it without touching the
+map:</p>
+<div class="hl"><pre><span></span><code>&quot;Fence Lines.exe&quot; --out C:\some\folder
+</code></pre></div>
+
+<p>That writes the sections file there and changes nothing in the map.</p>
 <h2 id="changing-a-fence-afterwards">Changing a fence afterwards<a class="headerlink" href="#changing-a-fence-afterwards" title="Permanent link">#</a></h2>
-<p>Move or reshape the hidden line, save, close the editor, and run Fence Lines again. It
-replaces that fence; it never adds a second one.</p>
+<p>Move or reshape the hidden line (the toolbar&rsquo;s <strong>Show all overlays</strong> highlights hidden
+overlays in blue), save, close the editor, and run Fence Lines again. It replaces that
+fence; it never adds a second one.</p>
+<p>If you reshape the ground under a fence, run it again as well. The sections were stood
+on the ground as it was.</p>
 <h2 id="steel-guardrail-ends">Steel guardrail ends<a class="headerlink" href="#steel-guardrail-ends" title="Permanent link">#</a></h2>
 <p>The steel W-beam gets <strong>curled</strong> ends. For the hazard or chevron plates instead, run
 the app from a command prompt in its folder:</p>
@@ -437,7 +489,10 @@ the app from a command prompt in its folder:</p>
 </code></pre></div>
 
 <p>To convert one map only, add <code>--level</code> and the map&rsquo;s folder name, for example
-<code>--level level_my_map</code>.</p>
+<code>--level level_my_map</code>. Add <code>--yes</code> to place without being asked.</p>
+<p>An end cap is a cap only: no rail and no post of its own. Its origin is the foot of the
+run&rsquo;s last post, which carries it. The same hazard and chevron caps serve the timber and
+log rails if you place them by hand.</p>
 <h2 id="how-the-sections-join">How the sections join<a class="headerlink" href="#how-the-sections-join" title="Permanent link">#</a></h2>
 <p>Each style has two section models. The <strong>link</strong> (<code>_bay</code>) is a section without its far
 post. The whole <strong>section</strong> (<code>_break</code>) has a post at both ends. A run is links, end to
@@ -445,15 +500,60 @@ end, closed by one whole section, so every joint has exactly one post and the ru
 ends on a post. Placing whole sections end to end would stand two posts on every
 joint.</p>
 <p>You can place either model by hand as well; both break.</p>
-<h2 id="what-is-not-known-yet">What is not known yet<a class="headerlink" href="#what-is-not-known-yet" title="Permanent link">#</a></h2>
+<h2 id="what-the-app-writes">What the app writes<a class="headerlink" href="#what-the-app-writes" title="Permanent link">#</a></h2>
+<p>Two things change in the map&rsquo;s folder under <code>Media\prebuild</code>:</p>
 <ul>
-<li><strong>Whether the hidden line still blocks trucks.</strong> If it does, the sections in front
-  of it would break and the truck would still stop. Until this is tested, if a run
-  doesn&rsquo;t let trucks through, delete the line in the editor after converting it (you
-  lose the easy re-run).</li>
-<li><strong>Which way the guardrail ends face at the start of a run.</strong> They are worked out
-  from the models and have not been looked at in the editor.</li>
-<li>The finished runs have not been driven into in a running game.</li>
+<li>A new file, <code>subgroups\Model_&lt;line name&gt; sections.xml</code>, holding every section as a
+  placed model. Running the app again replaces this file.</li>
+<li>In each line&rsquo;s own file under <code>data\Overlay</code>, <code>isInvisible="false"</code> becomes
+  <code>isInvisible="true"</code>.</li>
+</ul>
+<p>Both are written with bare <code>LF</code> line endings. The editor silently ignores a group file
+saved with Windows <code>CRLF</code> endings, so if you edit one by hand, keep them. Each section&rsquo;s
+model name carries <code>\Media</code>, as every custom model does on a map.</p>
+<p>Once you move sections by hand and save, that group is your work. A later run of the app
+on the same line replaces it.</p>
+<h2 id="gates">Gates<a class="headerlink" href="#gates" title="Permanent link">#</a></h2>
+<p>Fence Lines does not place gates. Leave a gap in the line and place a gate from the
+<strong>Swing Gates</strong> package by hand. A gate is <code>13 ft (4 m)</code> between its posts. The light
+gates are one leaf across the whole opening; the solid ones are a pair of leaves that
+swing away to each side.</p>
+<p>Two have been driven through in a running game, a pair and a single: the leaves swing,
+the posts hold, and they close behind the truck. The other five are built the same way
+and have not been driven. The posts are fixed and do not break.</p>
+<h2 id="building-your-own-breakable-section">Building your own breakable section<a class="headerlink" href="#building-your-own-breakable-section" title="Permanent link">#</a></h2>
+<p>Fence Lines places only the styles in the two packages. If you build your own
+breakable fence to place by hand, this is the pattern that broke in a game, taken from
+the game&rsquo;s own <code>fence_01</code>:</p>
+<ul>
+<li>A skinned mesh on four bones: a root, the first post, the panel or rail as a child
+  of the first post, and the far post as a child of the root. Each bone has its own
+  collision mesh named <code>cdt_&lt;bone&gt;</code>.</li>
+<li>In the class, the root has no mass, each part is a body, and each is held by a
+  <code>Fixed</code> constraint with a <code>BreakOffThreshold</code>. The model is marked <code>Fence="true"</code>.</li>
+<li>Set <code>Instanced="false"</code>. An instanced model is packed into the map&rsquo;s scene file,
+  where the <a href="making-models.html#after-every-pack-terrain">after-pack fix</a> cannot rename
+  it.</li>
+<li>A link is the same model without the far post&rsquo;s bone.</li>
+</ul>
+<p><a href="../20-land/making-overlays.html#a-geometric-overlay">Making your own overlays</a> covers
+the line that goes with it.</p>
+<h2 id="what-is-not-known">What is not known<a class="headerlink" href="#what-is-not-known" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>Whether the hidden line still blocks trucks.</strong> A visible line does. If a hidden one
+  does too, the sections in front of it would break and the truck would still stop. It
+  has not been tested. If a run doesn&rsquo;t let trucks through, delete the line in the
+  editor after converting it; you lose the easy re-run.</li>
+<li><strong>Which way the guardrail ends face at the start of a run.</strong> The app turns the start
+  cap round and uses the opposite hand from the end cap. That was worked out from the
+  models and has not been looked at in the editor.</li>
+<li><strong>Runs made of links</strong> have not been looked at in the editor or driven into. Only a
+  run of whole sections, in one style, has been seen.</li>
+<li><strong>The timber and log guardrails and their ends</strong> have passed the converter and have
+  not been seen in the editor or a game. The stone walls&rsquo; collision has not been
+  checked in a game.</li>
+<li><strong>A long steel guardrail line</strong> once lost large stretches after a Rebuild terrain and
+  later drew whole. The cause was never found.</li>
 </ul></article>
 
       <nav class="seq" aria-label="Previous and next page">
@@ -466,11 +566,16 @@ joint.</p>
 <ul>
 <li><a href="#why-a-line-cant-break">Why a line can&rsquo;t break</a></li>
 <li><a href="#what-you-need">What you need</a></li>
+<li><a href="#drawing-a-line-that-converts-well">Drawing a line that converts well</a></li>
 <li><a href="#making-a-line-breakable">Making a line breakable</a></li>
+<li><a href="#checking-a-finished-run">Checking a finished run</a></li>
 <li><a href="#changing-a-fence-afterwards">Changing a fence afterwards</a></li>
 <li><a href="#steel-guardrail-ends">Steel guardrail ends</a></li>
 <li><a href="#how-the-sections-join">How the sections join</a></li>
-<li><a href="#what-is-not-known-yet">What is not known yet</a></li>
+<li><a href="#what-the-app-writes">What the app writes</a></li>
+<li><a href="#gates">Gates</a></li>
+<li><a href="#building-your-own-breakable-section">Building your own breakable section</a></li>
+<li><a href="#what-is-not-known">What is not known</a></li>
 </ul>
 </div>
 

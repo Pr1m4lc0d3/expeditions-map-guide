@@ -57,6 +57,9 @@
         <li>
           <a href="../00-start/downloads.html">Downloads</a>
         </li>
+        <li>
+          <a href="../00-start/building-order.html">The order to build a map in</a>
+        </li>
       </ul>
     </section>
     <section>
@@ -78,6 +81,9 @@
           <a href="../20-land/water.html">Rivers, lakes and waterfalls</a>
         </li>
         <li>
+          <a href="../20-land/streams-and-ponds.html">Streams, ponds and drainage</a>
+        </li>
+        <li>
           <a href="../20-land/real-terrain.html">Using real-world terrain</a>
         </li>
       </ul>
@@ -89,6 +95,9 @@
           <a href="../30-dressing/models.html">Models, rocks and cliffs</a>
         </li>
         <li>
+          <a href="../30-dressing/built-places.html">Built places - homes, farms, shops and towns</a>
+        </li>
+        <li>
           <a href="../30-dressing/making-models.html">Making and importing your own models</a>
         </li>
         <li>
@@ -96,10 +105,10 @@
         </li>
         <li>
           <a href="../30-dressing/fence-lines.html">Breakable fences and guardrails from a line</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../30-dressing/colour.html">Color and textures</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../30-dressing/sound.html">Music and sound</a>
         </li>
@@ -119,10 +128,10 @@
         </li>
         <li>
           <a href="../40-zones/construction-zones.html">Construction zones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../40-zones/discoverability.html">Hiding and revealing zones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../40-zones/gateways.html">Gateways between maps</a>
         </li>
@@ -133,7 +142,7 @@
       <ul>
         <li>
           <a href="../50-missions/objective-system-map.html">The objective system map</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../50-missions/objectives-overview.html">Objectives in one page</a>
         </li>
@@ -438,10 +447,18 @@ arriving trucks do not collide with the ground. <span class="prov prov-doc">docu
 Put them on reasonably flat ground too. The working maps use a locator 33 ft by
 33 ft (10 m by 10 m) with a <code>Height</code> of 2.</p>
 <div class="admonition danger">
-<p class="admonition-title">Keep <code>Height</code> low</p>
-<p>Deploy zones on working maps have a <code>Height</code> of 2 to 4. A zone with a <code>Height</code> of 15
-destroyed the truck as it deployed. Copy zone settings from a map that works, never
-from a test map.</p>
+<p class="admonition-title">Set <code>Height</code> to 2</p>
+<p><code>Height</code> is a property of the zone locator, set in the editor and stored in
+the map&rsquo;s zone XML as <code>Height="2"</code>. Five working maps were read in
+November 2026: three use 2 on every deploy zone and two use 4. A deploy
+zone with a <code>Height</code> of 15 destroyed the truck as it deployed.</p>
+<p><strong>Use 2.</strong> The 15 came from copying a zone out of a scratch test map whose
+zones had never been deployed on. Copy zone settings from a map that has
+been played, never from a test map.</p>
+<p><strong>To check:</strong> search the map&rsquo;s zone XML for <code>Height=</code> before you pack and
+read every deploy zone&rsquo;s value. After the pack, deploy once
+<a href="../70-shipping/packing.html#testing-without-losing-your-save">on a test save slot</a>
+and look at the truck&rsquo;s damage before driving off.</p>
 </div>
 <h3 id="medium-or-small-defaultdeploypoint-picks-the-model">Medium or small: <code>defaultDeployPoint</code> picks the model<a class="headerlink" href="#medium-or-small-defaultdeploypoint-picks-the-model" title="Permanent link">#</a></h3>
 <p>Every FOB module has two models: a medium one for a main base and a small one for an
@@ -536,11 +553,11 @@ zone to both. What happens when one is missing has not been tested here.</p>
 <tbody>
 <tr>
 <td>Main base</td>
-<td>10 x 10 m</td>
+<td>33 x 33 ft (10 x 10 m)</td>
 </tr>
 <tr>
 <td>Outpost</td>
-<td>7 x 7 m</td>
+<td>23 x 23 ft (7 x 7 m)</td>
 </tr>
 </tbody>
 </table></div>
@@ -679,6 +696,7 @@ module built at the outpost makes it free.</p>
 <h2 id="checklist">Checklist<a class="headerlink" href="#checklist" title="Permanent link">#</a></h2>
 <ul>
 <li>one deploy zone with <code>defaultDeployPoint</code> on, sitting just above flat ground</li>
+<li><code>Height</code> 2 on every deploy zone</li>
 <li>an Id with no spaces, identical in the editor and in Zone Settings</li>
 <li><code>zoneDiscoverability</code> left empty unless you mean the player to find the zone</li>
 <li>for a Base module: a storage prop with <code>isAtDeployZone</code>, <code>alwaysSpawn</code> and a
@@ -686,8 +704,16 @@ module built at the outpost makes it free.</p>
 <li>for a Store: <code>supplyShopModuleInteractionZone</code> pointing at the zone itself</li>
 <li>for each module slot: an empty placement zone, an interaction zone with
   <code>ZonePropertyBaseBuilding</code> linking to it, and a <code>fobModulesZones</code> record naming both</li>
-<li>after packing, check every zone still has its props</li>
-</ul></article>
+<li>after packing, check every zone still has its props
+  (<a href="../70-shipping/packing.html#after-every-pack-the-fix-then-the-check"><code>check_pack.py</code></a>)</li>
+</ul>
+<h2 id="the-deploy-screen-preview-and-custom-models">The Deploy screen preview and custom models<a class="headerlink" href="#the-deploy-screen-preview-and-custom-models" title="Permanent link">#</a></h2>
+<p>The 3D preview behind the Deploy screen can show red boxes where your custom
+models stand and bare roadbeds where your custom road overlays run. That is not
+a fault in the map. The preview looks up the map&rsquo;s custom classes before the
+game registers them, which happens when the player presses Deploy; measured in
+a running game in November 2026. The map itself draws them, provided the
+after-pack fix has run.</p></article>
 
       <nav class="seq" aria-label="Previous and next page">
 <a class="seq-prev" href="../40-zones/what-is-a-zone.html"><span>Previous</span>What a zone is</a><a class="seq-next" href="../40-zones/storage-zones.html"><span>Next</span>Loot, storage and airdrops</a>      </nav>
@@ -712,6 +738,7 @@ module built at the outpost makes it free.</p>
 <li><a href="#the-module-ids">The module ids</a></li>
 <li><a href="#recovery">Recovery</a></li>
 <li><a href="#checklist">Checklist</a></li>
+<li><a href="#the-deploy-screen-preview-and-custom-models">The Deploy screen preview and custom models</a></li>
 </ul>
 </div>
 

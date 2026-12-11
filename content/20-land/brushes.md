@@ -163,7 +163,91 @@ The sub-nodes under Geometry work the same way and paint other layers.
 - **WaterMud** only changes the color of a river, blending its clean and muddy
   colors. It does not make ground muddy.
 - **Mud** and **Wetness** are separate brushes. Saber says the wetter a surface,
-  the more a vehicle gets stuck, even where no mud is painted.
+  the more a vehicle gets stuck, even where no mud is painted. They get their own
+  section below.
+
+## Habits from hand work
+
+These come from the tutorial videos of remoh667, who builds SnowRunner and Expeditions
+maps in this editor. They are his stated practice. None has been measured for this guide.
+
+- **Click for height; do not hold.** A single click of the Height brush applies its full
+  lift. Holding and dragging adds little after the first moment, so hills are built with
+  repeated clicks. Hold-and-drag is useful for a small change over a wide area.
+- **Flatten is the fastest earth-mover.** Pick up a height, drag it across, then pick the
+  target height again and rough it back in. The stepped edges Flatten leaves are useful:
+  a Smooth pass over them gives natural variation in the ground.
+- **Let moved ground settle before smoothing it.** Release the stroke and let the editor
+  draw the result first.
+- **Erosion is rounded.** Leave no sharp, abrupt transitions. Go back with a small
+  negative Height brush and cut ditches where water would have washed down.
+- **The editor makes everything look smaller.** A drop beside a road and a hill both feel
+  much bigger in the game than they look from editor height. Go back and forth between
+  the editor and the game to judge scale.
+- **Paint brushes have a midpoint.** His figures are on the editor's `0` to `100` scale,
+  where above `50` adds and below `50` removes. That is the same midpoint as the `0.50`
+  described above, and his Falloff figures are on the same `0` to `100` scale.
+
+## Mud and wetness
+
+The editor has two kinds of mud, and they do different jobs.
+<span class="prov prov-unver">measured</span>
+
+| layer | what it is | where it belongs |
+|---|---|---|
+| **Quick Mud** | surface mud: ruts, loose soil, tire tracks | slopes and climbs, with wetness |
+| **Mud** | the depth a truck sinks into | mud holes, pits and swamp bottoms |
+
+A wet climb wants Quick Mud and wetness and no deep Mud. A pit or a hole needs thick deep
+Mud. That split was driven in the game in
+December 2026 on a test map whose holes carried Mud depth values of `165` to `185`, and it
+drove well. The Mud layer's file is described in [how terrain
+works](terrain.html#the-mud-layer-file).
+
+!!! warning "A mud hole is a puddle, not a box"
+    Deep mud laid in from a plan of rectangles comes out as rectangles. Round the corners
+    of every deep patch, let its outline wander, and let the depth shelve down from the rim
+    with no step at the edge.
+
+The Mud brush itself has modes. As remoh667 describes them:
+
+- **Automatic** paints visible mud at the surface and depth with it. It is how he draws
+  tire tracks along a mud road, at about Size `1.1` and Value `60`, wiggling off the line
+  because not everyone drives straight.
+- **Extrude** paints **hidden** mud: the ground looks normal and the wheels sink. He paints
+  it at about Value `70` with a brush Size of `3` to `8`. A Value below `50` takes depth
+  back out.
+- **Quick Mud** spreads random tracks over a wide area. He prefers painting by hand for
+  control.
+
+His rules for depth, which match what the white depth bars on the editor's mud markers
+show (one bar is easy, two bars is about half a wheel and stops most trucks, three bars is
+hood-deep and stops everything):
+
+- **Never one depth everywhere.** Uniform mud is boring to drive. Put a two- or three-bar
+  spot beside a one-bar spot, so one tire finds grip while the others spin. Paint a base
+  with a larger brush, then vary it with a very small one.
+- **Mud goes where mud would be, not only on the trail.** Mud on the trail alone leaves the
+  ground beside it suspiciously clean, and players drive there in place of the trail. Water
+  spots are muddier than the dry humps between them.
+- **Leave the exits firmer** so a truck can climb out, and plan at least one recovery where
+  the middle can stop a truck dead.
+- **Budget the time.** He gives about an hour and a half of small-brush work to the mud
+  depth of one swamp.
+
+**Wetness is what makes mud behave like mud.** It gives the wet look and it makes the mud
+thicker; without it, he says, mud does not act like mud. His order inside a swamp is mud
+depth first, then wetness. Keep the Value at the edges no higher than about `56` to `58`,
+with a wide brush, Falloff of `75` or more and single clicks, then turn it up for the
+middle. A hard edge to the wet area is, in his words, the most common failure, though
+grass and plants hide some of it once they spawn.
+
+**WaterMud at `100` over a swamp** makes the water opaque in the game, so the player
+cannot see how deep it is. Under all standing water, paint a mud or gravel material, never
+grass. Do mud before plants: a rebuild after mud respawns the plants anyway.
+
+Where mud and wetness fall among the other jobs is on [the order to build a map
+in](../00-start/building-order.html).
 
 Saber's pages cover each one. With the toolkit:
 

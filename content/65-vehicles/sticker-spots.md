@@ -126,8 +126,8 @@ Good places, and places to avoid:
 - **Roof:** clear of where a roof rack sits, or the rack hides it.
 - **Never** on a part the truck can change in the garage, such as optional doors or a different
   hood. The sticker stays where the old part was and floats when the part changes or comes off.
-- Sizes like the stock trucks' are a good start: about 0.5 to 0.6 m on a door, 0.6 to 0.8 m on a
-  hood, up to 1.1 m on a roof. Stickers are square.
+- Sizes like the stock trucks' are a good start: about 20 to 24 in (0.5 to 0.6 m) on a door, 24 to 31 in (0.6 to 0.8 m) on a
+  hood, up to 3.6 ft (1.1 m) on a roof. Stickers are square.
 
 **5. Install it,** with the game and the map editor closed:
 

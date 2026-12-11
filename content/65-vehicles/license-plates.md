@@ -80,7 +80,7 @@ on a mod truck, the slot and the plates go into that mod's own files. The slot c
   tilted back or turned at an angle, such as the Tuz 16's reinforced bumper, which has its plate on the
   driver's corner. So each plate is measured in its own plane, with its long edge setting the picture's
   direction. The Haukka NS420 has a full-size plate only on its standard bumper; its other two bumpers
-  show a 6.6 cm strip, too thin for a plate. The Shiba Overlander's light-colored front part is a grille,
+  show a 2.6 in (6.6 cm) strip, too thin for a plate. The Shiba Overlander's light-colored front part is a grille,
   not a plate.
 - **Truck mods:** the same method works inside a truck mod's own files, over the plate that truck
   already carries: a stock bumper it reuses, or a plate piece of its own. A truck mod with no plate gets

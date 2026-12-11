@@ -23,8 +23,8 @@ Each target can optionally be reached by **drone** instead of by truck, or by dr
     were never allowed, so the zone becomes unreachable by any means.
     <span class="prov prov-doc">documented</span>
 
-    Also: the default drone cannot fly within **170 m** of the map edge, and cannot
-    climb more than **30 m** above the truck. A drone-only target outside those
+    Also: the default drone cannot fly within **558 ft (170 m)** of the map edge, and cannot
+    climb more than **98 ft (30 m)** above the truck. A drone-only target outside those
     limits is impossible. <span class="prov prov-doc">documented</span>
 
 ### takeInventory

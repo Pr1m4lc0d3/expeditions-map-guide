@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The order to build a map in &middot; Expeditions Map Making</title>
+<meta name="description" content="Fourteen steps from bare terrain to play test, and why each one comes where it does. Most rework on a map comes from doing a later step before an earlier one."><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/guide.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🗺️</text></svg>">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (t) document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark">EXP</span>
+    <span class="brand-name">Map Making<span class="brand-sub">for people who have never done it</span></span>
+  </a>
+  <div class="topbar-tools">
+    <div class="search">
+      <label class="vh" for="q">Search the guide</label>
+      <input id="q" type="search" placeholder="Search&hellip;" autocomplete="off" spellcheck="false">
+      <div id="results" role="listbox" hidden></div>
+    </div>
+    <button id="theme" type="button" aria-label="Switch between light and dark">
+      <span aria-hidden="true">◐</span>
+    </button>
+    <button id="menu" type="button" aria-expanded="false" aria-controls="sidebar">Contents</button>
+  </div>
+</header>
+
+<div class="shell">
+
+  <nav class="sidebar" id="sidebar" aria-label="Guide contents">
+    <section>
+      <h2>Start here</h2>
+      <ul>
+        <li>
+          <a href="../00-start/what-you-need.html">What you need</a>
+        </li>
+        <li>
+          <a href="../00-start/where-things-live.html">Where everything lives</a>
+        </li>
+        <li>
+          <a href="../00-start/map-that-loads.html">Make a map that loads</a>
+        </li>
+        <li>
+          <a href="../00-start/downloads.html">Downloads</a>
+        </li>
+        <li>
+          <a href="../00-start/building-order.html" aria-current="page">The order to build a map in</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>The land</h2>
+      <ul>
+        <li>
+          <a href="../20-land/terrain.html">How terrain actually works</a>
+        </li>
+        <li>
+          <a href="../20-land/brushes.html">The brushes</a>
+        </li>
+        <li>
+          <a href="../20-land/roads.html">Roads are not carved terrain</a>
+        </li>
+        <li>
+          <a href="../20-land/making-overlays.html">Making your own overlays</a>
+        </li>
+        <li>
+          <a href="../20-land/water.html">Rivers, lakes and waterfalls</a>
+        </li>
+        <li>
+          <a href="../20-land/streams-and-ponds.html">Streams, ponds and drainage</a>
+        </li>
+        <li>
+          <a href="../20-land/real-terrain.html">Using real-world terrain</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Dressing the map</h2>
+      <ul>
+        <li>
+          <a href="../30-dressing/models.html">Models, rocks and cliffs</a>
+        </li>
+        <li>
+          <a href="../30-dressing/built-places.html">Built places - homes, farms, shops and towns</a>
+        </li>
+        <li>
+          <a href="../30-dressing/making-models.html">Making and importing your own models</a>
+        </li>
+        <li>
+          <a href="../30-dressing/vegetation.html">Vegetation and distributions</a>
+        </li>
+        <li>
+          <a href="../30-dressing/fence-lines.html">Breakable fences and guardrails from a line</a>
+        </li>
+        <li>
+          <a href="../30-dressing/colour.html">Color and textures</a>
+        </li>
+        <li>
+          <a href="../30-dressing/sound.html">Music and sound</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Zones</h2>
+      <ul>
+        <li>
+          <a href="../40-zones/what-is-a-zone.html">What a zone is</a>
+        </li>
+        <li>
+          <a href="../40-zones/deploy-zones.html">Deploy zones and FOBs</a>
+        </li>
+        <li>
+          <a href="../40-zones/storage-zones.html">Loot, storage and airdrops</a>
+        </li>
+        <li>
+          <a href="../40-zones/construction-zones.html">Construction zones</a>
+        </li>
+        <li>
+          <a href="../40-zones/discoverability.html">Hiding and revealing zones</a>
+        </li>
+        <li>
+          <a href="../40-zones/gateways.html">Gateways between maps</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Missions</h2>
+      <ul>
+        <li>
+          <a href="../50-missions/objective-system-map.html">The objective system map</a>
+        </li>
+        <li>
+          <a href="../50-missions/objectives-overview.html">Objectives in one page</a>
+        </li>
+        <li>
+          <a href="../50-missions/stages.html">Stages and substages</a>
+        </li>
+        <li>
+          <a href="../50-missions/assignment-types.html">The assignment types</a>
+        </li>
+        <li>
+          <a href="../50-missions/rewards.html">Rewards</a>
+        </li>
+        <li>
+          <a href="../50-missions/building-a-story.html">Building a story</a>
+        </li>
+        <li>
+          <a href="../50-missions/vehicle-unlocks.html">Unlocking trucks and parts</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Custom content</h2>
+      <ul>
+        <li>
+          <a href="../60-custom/specialists.html">Custom specialists</a>
+        </li>
+        <li>
+          <a href="../60-custom/items.html">Custom inventory items</a>
+        </li>
+        <li>
+          <a href="../60-custom/quest-item-pipeline.html">A quest item from start to finish</a>
+        </li>
+        <li>
+          <a href="../60-custom/fob-modules.html">Custom FOB modules</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Vehicles</h2>
+      <ul>
+        <li>
+          <a href="../65-vehicles/vehicles-overview.html">Vehicles, and what this part covers</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/porting-runbook.html">Porting runbook, start to finish</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/porting-a-truck.html">Porting a SnowRunner truck</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/addons-and-wheels.html">Accessories and tires</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/store-and-garage-images.html">Store and garage artwork</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/skins-and-paint.html">Skins and paint</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/rock-lights.html">Rock lights on any truck</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/license-plates.html">Custom license plates</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/sticker-spots.html">Sticker spots on mod trucks</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/ds-nutz.html">D&#39;s Nutz on mod trucks</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/engine-ghost.html">Placing the engine ghost</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/diagnosing.html">Diagnosing a vehicle</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/rc-drones.html">Small RC drones</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/ai-built-parts.html">Building parts with AI</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/tube-parts.html">Tube parts in code</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/addon-slots.html">Add-on slots, dependencies and gear</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/electric-trucks.html">Electric trucks</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/full-size-drones.html">Drone abilities, floating and submersible drones</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/suspension-and-balance.html">Suspension and balance</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Shipping</h2>
+      <ul>
+        <li>
+          <a href="../70-shipping/packing.html">Packing your map</a>
+        </li>
+        <li>
+          <a href="../70-shipping/troubleshooting.html">Something is broken</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>AI tools</h2>
+      <ul>
+        <li>
+          <a href="../80-ai-tools/overview.html">Using AI with the editor</a>
+        </li>
+        <li>
+          <a href="../80-ai-tools/skills.html">The skills</a>
+        </li>
+        <li>
+          <a href="../80-ai-tools/toolkit.html">The toolkit</a>
+        </li>
+        <li>
+          <a href="../80-ai-tools/transferable.html">Lessons that transfer to other games</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Appendix A - base modules</h2>
+      <ul>
+        <li>
+          <a href="../60-custom/base-modules-reference.html">Module descriptor reference</a>
+        </li>
+        <li>
+          <a href="../62-modules/index.html">Every base module</a>
+        </li>
+        <li>
+          <a href="../62-modules/gas-station.html">Gas station</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/extra-storage.html">Warehouse</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/double-stock.html">Essentials storage</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/workshop.html">Workshop</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/repair-station.html">Repair station</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/service-station.html">Service station</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/generator.html">Generator</a>
+<span class="pill pill-v-broken">broken</span>        </li>
+        <li>
+          <a href="../62-modules/helicopter.html">Helipad</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/parking.html">Expanded parking</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/drone-base.html">Cargo drone</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/com-center.html">Intelligence center</a>
+<span class="pill pill-v-broken">broken</span>        </li>
+        <li>
+          <a href="../62-modules/evacuator.html">Tow truck</a>
+<span class="pill pill-v-works">works</span>        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Appendix B - specialists</h2>
+      <ul>
+        <li>
+          <a href="../64-specialists/index.html">Every specialist</a>
+        </li>
+        <li>
+          <a href="../64-specialists/mechanic.html">Mechanics</a>
+        </li>
+        <li>
+          <a href="../64-specialists/logistician.html">Logisticians</a>
+        </li>
+        <li>
+          <a href="../64-specialists/hydrologist.html">Hydrologists</a>
+        </li>
+        <li>
+          <a href="../64-specialists/jaeger.html">Jaegers</a>
+        </li>
+        <li>
+          <a href="../64-specialists/operator.html">Operators</a>
+        </li>
+        <li>
+          <a href="../64-specialists/manager.html">Managers</a>
+        </li>
+        <li>
+          <a href="../64-specialists/descriptor.html">Descriptor settings</a>
+        </li>
+        <li>
+          <a href="../64-specialists/modifiers.html">Every ability</a>
+        </li>
+      </ul>
+    </section>
+  </nav>
+
+  <main id="main">
+      <div class="page-head">
+        <p class="eyebrow">Start here</p>
+        <h1>The order to build a map in</h1>
+<p class="lede">Fourteen steps from bare terrain to play test, and why each one comes where it does. Most rework on a map comes from doing a later step before an earlier one.</p>      </div>
+      <article class="prose"><p>A map is built in layers, and each layer sits on the ones before it. Paint lies on the
+ground, so paint laid before the ground is final gets buried or stretched. Plants grow
+around roads and water, so plants laid before the roads end up standing in them. Do the
+steps out of order and you do the later ones twice.</p>
+<p>This is the order to work in. It was settled in December 2026 from the failures named
+under each step. It is an agreed plan, not the record of one map taken through all
+fourteen steps in this order. Two changes were made to the
+first draft of the list along the way, and both are worth knowing: <strong>roads moved ahead of
+ground materials</strong>, and <strong>water was split in two</strong>, planning and carving the beds early
+and adding the water objects later.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>step</th>
+<th>job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>terrain and map settings</td>
+</tr>
+<tr>
+<td>2</td>
+<td>weathering and erosion</td>
+</tr>
+<tr>
+<td>3</td>
+<td>water plan, and carving the beds</td>
+</tr>
+<tr>
+<td>4</td>
+<td>roads</td>
+</tr>
+<tr>
+<td>5</td>
+<td>ground materials</td>
+</tr>
+<tr>
+<td>6</td>
+<td>wetness</td>
+</tr>
+<tr>
+<td>7</td>
+<td>water objects</td>
+</tr>
+<tr>
+<td>8</td>
+<td>quick mud</td>
+</tr>
+<tr>
+<td>9</td>
+<td>mud</td>
+</tr>
+<tr>
+<td>10</td>
+<td>rocks, debris, models, fences</td>
+</tr>
+<tr>
+<td>11</td>
+<td>plants</td>
+</tr>
+<tr>
+<td>12</td>
+<td>sounds</td>
+</tr>
+<tr>
+<td>13</td>
+<td>zones, garages, fuel, gateways, objectives</td>
+</tr>
+<tr>
+<td>14</td>
+<td>drive test, pack, play test</td>
+</tr>
+</tbody>
+</table></div>
+<p>Check each step in the editor before starting the next. After any step that changes
+heights, press Rebuild Terrain first: until then the editor draws the old ground under the
+new paint. See <a href="../20-land/terrain.html">how terrain works</a>.</p>
+<h2 id="1-terrain-and-map-settings">1. Terrain and map settings<a class="headerlink" href="#1-terrain-and-map-settings" title="Permanent link">#</a></h2>
+<p>Create the map, bring in or shape the ground, and set the things that belong to the whole
+map: time of day, sky, weather and the far plane beyond the edge.</p>
+<p>This comes first because everything else stands on it, and because two of its choices
+cannot be changed afterwards: the number of blocks and the Max height are fixed when the
+terrain is created. The shape of the land decides where water runs and where a road can
+climb, so it has to exist before either is drawn. Lay out roads and creeks on a blank
+square before there is ground under them and they have no reason to be where they are.
+See <a href="../20-land/real-terrain.html">using real-world terrain</a>.</p>
+<p>The far plane is listed here but is fitted to the map&rsquo;s edge rows, so it has to be
+rebuilt if a later step changes the ground at the border.</p>
+<h2 id="2-weathering-and-erosion">2. Weathering and erosion<a class="headerlink" href="#2-weathering-and-erosion" title="Permanent link">#</a></h2>
+<p>Add the fine shape that water and time give to ground: gullies, fans, rounded edges.</p>
+<p>It comes straight after the landforms and before any water is planned, because erosion
+moves the low paths that creeks will follow. It also comes before everything that is
+fitted to the ground. One warning belongs to this step: erosion is detail, not repair. A
+map with wrong landforms that was eroded, and then eroded again, only got worse and had
+to be started over. Hold the result to figures measured on a real place, such as how many
+closed hollows a square mile of real valley holds, because a weathering pass can leave
+hundreds of times too many.</p>
+<h2 id="3-water-plan-and-carving-the-beds">3. Water plan, and carving the beds<a class="headerlink" href="#3-water-plan-and-carving-the-beds" title="Permanent link">#</a></h2>
+<p>Decide where every creek, river, pond and lake goes, and cut their beds and basins into
+the ground. No water objects yet.</p>
+<p>Water is planned now because it follows the finished ground: a creek goes down the lowest
+path, and a lake fills a hollow with an outlet. The beds are carved now because carving is
+a height change, and all the height changes should be finished before anything is painted.
+Planning the whole system at once is also the time to settle the things that are hard to
+change later: every stream has to reach open water by a channel that never climbs, the map
+has one background water height, and one connected body of water has one color and type
+from end to end. See <a href="../20-land/water.html">rivers, lakes and waterfalls</a>.</p>
+<h2 id="4-roads">4. Roads<a class="headerlink" href="#4-roads" title="Permanent link">#</a></h2>
+<p>Lay the roads as overlays that shape the ground.</p>
+<p>Roads come after the beds so that crossings, fords and bridges are designed against real
+channels. They come <strong>before</strong> ground materials because a road overlay with Flatten on
+reshapes the ground across its width when the terrain is rebuilt, and whatever was painted
+or placed there first is buried or left hanging. That is the reason roads were moved up the
+list. Map maker remoh667 gives a second reason from his own builds for doing road
+earthwork before water objects go in: the boundary lines of water overlays always draw
+while you use the terrain brushes and get in the way. See <a href="../20-land/roads.html">roads</a>.</p>
+<p>Route roads over the ground by grade. Do not cut road benches into the heightmap by
+script and then lay an overlay on top.</p>
+<h2 id="5-ground-materials">5. Ground materials<a class="headerlink" href="#5-ground-materials" title="Permanent link">#</a></h2>
+<p>Paint the ground: grass, dirt, rock, gravel, and the beds and banks of the water.</p>
+<p>By now the ground has its final shape, so the paint can follow it: rock on the faces too
+steep to hold grass, dirt running downhill where water washes, gravel or mud in every bed.
+Beds and banks are painted in this step, before the water objects, so that the water
+arrives on a finished bed. Nothing grows under water: what lies under a river is mud or
+gravel, never grass. See <a href="../30-dressing/colour.html">color and
+textures</a>.</p>
+<h2 id="6-wetness">6. Wetness<a class="headerlink" href="#6-wetness" title="Permanent link">#</a></h2>
+<p>Paint wetness along the beds, banks, marsh and seeps.</p>
+<p>Wetness goes on the finished paint, and it goes before the water objects so that each
+stream arrives in a bed that already reads as wet ground with a damp margin. Keep it off
+road surfaces unless the road is meant to be soft: wetness makes ground hold a truck even
+where no mud is painted.</p>
+<h2 id="7-water-objects">7. Water objects<a class="headerlink" href="#7-water-objects" title="Permanent link">#</a></h2>
+<p>Add the rivers and lakes themselves and set each one&rsquo;s color, foam, flow and speed.</p>
+<p>Water goes in only after its bed has been carved, painted and wetted. A stream written as
+heights alone, with no visible channel, no bed paint and no margin, is not a finished
+stream. Foam and flow are painted against the rocks, bends and
+drops that already exist, which is the other reason to wait.</p>
+<h2 id="8-quick-mud">8. Quick mud<a class="headerlink" href="#8-quick-mud" title="Permanent link">#</a></h2>
+<p>Paint the surface mud: ruts, tire tracks and loose soil on climbs and trails.</p>
+<p>Quick mud follows the roads and the wet ground, so both have to be there first. The
+agreed list does not record why quick mud comes before deep mud. The working reason is
+that quick mud covers the wider area and marks where the soft going is, and the deep
+holes are then placed inside it.</p>
+<h2 id="9-mud">9. Mud<a class="headerlink" href="#9-mud" title="Permanent link">#</a></h2>
+<p>Paint the deep Mud layer in the holes, pits and swamp bottoms.</p>
+<p>Deep mud is the layer a truck sinks into and the slowest one to get right. It goes down
+last of the ground layers, after the water that decides where the swamp bottoms and
+puddles are. Make each hole a round puddle of varying depth, never a box. When the mud is
+down, go back over it with wetness: within a swamp remoh667 paints mud depth first and
+wetness after, and says mud without wetness does not behave like mud. The list puts the
+map-wide wetness pass at step 6 for the sake of the water, so treat this as a second,
+local pass. See <a href="../20-land/brushes.html#mud-and-wetness">mud and wetness</a>.</p>
+<p>Mud also comes before plants. A rebuild after mud respawns the plants, and the ground is
+easier to see without them.</p>
+<h2 id="10-rocks-debris-models-fences">10. Rocks, debris, models, fences<a class="headerlink" href="#10-rocks-debris-models-fences" title="Permanent link">#</a></h2>
+<p>Place the solid things: rock faces and outcrops, deadfall, buildings, props, and the
+overlays that are decoration and not road, such as fences and wires.</p>
+<p>Models are fitted to the ground and to the roads, so they wait until neither will move
+again. A building placed before its road was flattened ends up buried or floating. Rocks
+on steep faces are sunk deep and chosen by how far they are from water, which needs the
+water in place. See <a href="../30-dressing/models.html">models</a> and <a href="../30-dressing/fence-lines.html">fence
+lines</a>.</p>
+<h2 id="11-plants">11. Plants<a class="headerlink" href="#11-plants" title="Permanent link">#</a></h2>
+<p>Paint trees, bushes and grass, clear of roads and water.</p>
+<p>Plants come after everything they have to avoid. Whether a plant spawns depends on the
+material under it, on water, on mud and on overlays, so every one of those has to be final
+first. Plants are also the heaviest thing on the map for frame rate and the worst for
+getting in the way of the camera and of selecting things, which is one more reason to
+leave them late. See <a href="../30-dressing/vegetation.html">vegetation</a>.</p>
+<h2 id="12-sounds">12. Sounds<a class="headerlink" href="#12-sounds" title="Permanent link">#</a></h2>
+<p>Lay the sound domains and ambient sources.</p>
+<p>Sound follows what is on the ground, such as water where the water is and forest where
+the trees are, so it waits until those exist. See
+<a href="../30-dressing/sound.html">sound</a>.</p>
+<h2 id="13-zones-garages-fuel-gateways-objectives">13. Zones, garages, fuel, gateways, objectives<a class="headerlink" href="#13-zones-garages-fuel-gateways-objectives" title="Permanent link">#</a></h2>
+<p>Add everything the game logic needs: zones, garage and fuel points, gateways to other
+maps, and the objectives. A Deploy objective and a Free Roam objective are required.</p>
+<p>Zones are tied to places, and the places are only final now. A zone has no height of its
+own and sits on whatever ground is under it, so a zone laid before the terrain work ends
+up over the wrong spot or inside a hill. Objectives name zones and models by exact name,
+so they come last of all. See <a href="../40-zones/what-is-a-zone.html">what a zone is</a>, <a href="../40-zones/deploy-zones.html">deploy
+zones</a>, <a href="../40-zones/gateways.html">gateways</a> and <a href="../50-missions/objectives-overview.html">the
+objectives overview</a>.</p>
+<h2 id="14-drive-test-pack-play-test">14. Drive test, pack, play test<a class="headerlink" href="#14-drive-test-pack-play-test" title="Permanent link">#</a></h2>
+<p>Drive the map, pack it, and play it from the start as a player would.</p>
+<p>The editor does not show the map as the game does. Drops and hills feel bigger in the
+game, mud and wetness can only be judged by driving them, and a script&rsquo;s edits can be
+silently reverted on the way to a pack. Rebuild Terrain and save before packing. Then go
+back to whichever step the test sends you to, and remember that everything after that
+step may need another look. See <a href="../70-shipping/packing.html">packing</a>.</p>
+<h2 id="when-you-have-to-go-back">When you have to go back<a class="headerlink" href="#when-you-have-to-go-back" title="Permanent link">#</a></h2>
+<p>Going back is normal. What matters is knowing what a change disturbs:</p>
+<ul>
+<li><strong>A height change</strong> (steps 1 to 4) disturbs the paint, wetness, mud, models and plants
+  on that ground, and the far plane if it touches the border.</li>
+<li><strong>Moving a stream or a road</strong> needs its old bed or bench filled in and its old paint
+  cleared, not only the new one made.</li>
+<li><strong>Paint and wetness changes</strong> (steps 5 and 6) disturb where plants spawn.</li>
+</ul>
+<p>Keep a backup of the tiles before every scripted change, so going back means putting the
+saved ground back and not rebuilding it.</p></article>
+
+      <nav class="seq" aria-label="Previous and next page">
+<a class="seq-prev" href="../00-start/downloads.html"><span>Previous</span>Downloads</a><a class="seq-next" href="../20-land/terrain.html"><span>Next</span>How terrain actually works</a>      </nav>
+  </main>
+
+  <aside class="onthispage" aria-label="On this page">
+    <p>On this page</p>
+    <div class="toc">
+<ul>
+<li><a href="#1-terrain-and-map-settings">1. Terrain and map settings</a></li>
+<li><a href="#2-weathering-and-erosion">2. Weathering and erosion</a></li>
+<li><a href="#3-water-plan-and-carving-the-beds">3. Water plan, and carving the beds</a></li>
+<li><a href="#4-roads">4. Roads</a></li>
+<li><a href="#5-ground-materials">5. Ground materials</a></li>
+<li><a href="#6-wetness">6. Wetness</a></li>
+<li><a href="#7-water-objects">7. Water objects</a></li>
+<li><a href="#8-quick-mud">8. Quick mud</a></li>
+<li><a href="#9-mud">9. Mud</a></li>
+<li><a href="#10-rocks-debris-models-fences">10. Rocks, debris, models, fences</a></li>
+<li><a href="#11-plants">11. Plants</a></li>
+<li><a href="#12-sounds">12. Sounds</a></li>
+<li><a href="#13-zones-garages-fuel-gateways-objectives">13. Zones, garages, fuel, gateways, objectives</a></li>
+<li><a href="#14-drive-test-pack-play-test">14. Drive test, pack, play test</a></li>
+<li><a href="#when-you-have-to-go-back">When you have to go back</a></li>
+</ul>
+</div>
+
+  </aside>
+
+</div>
+
+<footer class="sitefoot">
+  <p>
+    A community guide to building maps for <em>Expeditions: A MudRunner Game</em>.
+    Not affiliated with or endorsed by Saber Interactive. Facts here are checked
+    against the editor's own type schema and against working maps; where a claim has
+    not been proven in a running game it says so.
+  </p>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById("theme");
+  btn.addEventListener("click", function () {
+    var cur = root.getAttribute("data-theme");
+    if (!cur) {
+      cur = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    var next = cur === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+
+  var menu = document.getElementById("menu");
+  var side = document.getElementById("sidebar");
+  menu.addEventListener("click", function () {
+    var open = side.classList.toggle("open");
+    menu.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+
+  var q = document.getElementById("q");
+  var out = document.getElementById("results");
+  var idx = null;
+
+  function load() {
+    if (idx) return Promise.resolve(idx);
+    return fetch("../search.json").then(function (r) { return r.json(); })
+      .then(function (j) { idx = j; return j; });
+  }
+  q.addEventListener("focus", load);
+
+  function score(page, terms) {
+    var t = page.t.toLowerCase(), s = (page.s || "").toLowerCase(), x = (page.x || "").toLowerCase();
+    var total = 0;
+    for (var i = 0; i < terms.length; i++) {
+      var k = terms[i];
+      if (!k) continue;
+      var hit = 0;
+      if (t.indexOf(k) > -1) hit += 12;
+      if (s.indexOf(k) > -1) hit += 4;
+      if (x.indexOf(k) > -1) hit += 1;
+      if (!hit) return 0;          // every term must appear somewhere
+      total += hit;
+    }
+    return total;
+  }
+
+  function render(list) {
+    if (!list.length) {
+      out.innerHTML = '<p class="nohit">Nothing matched. Try a shorter word.</p>';
+      out.hidden = false;
+      return;
+    }
+    out.innerHTML = list.map(function (p) {
+      return '<a href="../' + p.u + '"><strong>' + p.t + '</strong>' +
+             '<em>' + p.p + '</em>' + (p.s ? '<span>' + p.s + '</span>' : '') + '</a>';
+    }).join("");
+    out.hidden = false;
+  }
+
+  q.addEventListener("input", function () {
+    var v = q.value.trim().toLowerCase();
+    if (v.length < 2) { out.hidden = true; return; }
+    load().then(function (pages) {
+      var terms = v.split(/\s+/);
+      var hits = pages.map(function (p) { return { p: p, n: score(p, terms) }; })
+                      .filter(function (h) { return h.n > 0; })
+                      .sort(function (a, b) { return b.n - a.n; })
+                      .slice(0, 8)
+                      .map(function (h) { return h.p; });
+      render(hits);
+    });
+  });
+
+  document.addEventListener("click", function (e) {
+    if (!out.contains(e.target) && e.target !== q) out.hidden = true;
+  });
+  q.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { out.hidden = true; q.blur(); }
+  });
+})();
+</script>
+
+
+<script>
+/* Keep the sidebar where the reader left it.
+   Every page is its own HTML file, so the nav is re-created on each
+   navigation and starts at the top. Scrolling back down to pick the next
+   module makes a 14-page appendix tedious. Persist the offset for the tab. */
+(function () {
+  var nav = document.getElementById('sidebar');
+  if (!nav) return;
+  var KEY = 'guide.sidebar.scroll';
+  try {
+    var saved = sessionStorage.getItem(KEY);
+    if (saved !== null) nav.scrollTop = parseInt(saved, 10) || 0;
+  } catch (e) {}
+  var pending = null;
+  nav.addEventListener('scroll', function () {
+    if (pending) return;
+    pending = setTimeout(function () {
+      pending = null;
+      try { sessionStorage.setItem(KEY, String(nav.scrollTop)); } catch (e) {}
+    }, 120);
+  }, {passive: true});
+  /* save immediately on the way out, so a click is never missed */
+  nav.addEventListener('click', function () {
+    try { sessionStorage.setItem(KEY, String(nav.scrollTop)); } catch (e) {}
+  }, true);
+  /* and bring the current page into view if it is off-screen */
+  var cur = nav.querySelector('a[aria-current], a.current, .current a');
+  if (cur && cur.getBoundingClientRect) {
+    var r = cur.getBoundingClientRect(), n = nav.getBoundingClientRect();
+    if (r.top < n.top || r.bottom > n.bottom) {
+      cur.scrollIntoView({block: 'center'});
+    }
+  }
+})();
+</script>
+</body>
+</html>

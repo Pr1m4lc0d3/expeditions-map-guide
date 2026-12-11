@@ -57,6 +57,9 @@
         <li>
           <a href="../00-start/downloads.html">Downloads</a>
         </li>
+        <li>
+          <a href="../00-start/building-order.html">The order to build a map in</a>
+        </li>
       </ul>
     </section>
     <section>
@@ -78,6 +81,9 @@
           <a href="../20-land/water.html">Rivers, lakes and waterfalls</a>
         </li>
         <li>
+          <a href="../20-land/streams-and-ponds.html">Streams, ponds and drainage</a>
+        </li>
+        <li>
           <a href="../20-land/real-terrain.html">Using real-world terrain</a>
         </li>
       </ul>
@@ -89,6 +95,9 @@
           <a href="../30-dressing/models.html">Models, rocks and cliffs</a>
         </li>
         <li>
+          <a href="../30-dressing/built-places.html">Built places - homes, farms, shops and towns</a>
+        </li>
+        <li>
           <a href="../30-dressing/making-models.html">Making and importing your own models</a>
         </li>
         <li>
@@ -96,10 +105,10 @@
         </li>
         <li>
           <a href="../30-dressing/fence-lines.html">Breakable fences and guardrails from a line</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../30-dressing/colour.html">Color and textures</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../30-dressing/sound.html">Music and sound</a>
         </li>
@@ -119,10 +128,10 @@
         </li>
         <li>
           <a href="../40-zones/construction-zones.html">Construction zones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../40-zones/discoverability.html">Hiding and revealing zones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../40-zones/gateways.html">Gateways between maps</a>
         </li>
@@ -133,7 +142,7 @@
       <ul>
         <li>
           <a href="../50-missions/objective-system-map.html">The objective system map</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../50-missions/objectives-overview.html">Objectives in one page</a>
         </li>
@@ -361,10 +370,48 @@ ones such as <code>animal_tracks</code>, <code>cracked_mud</code> and <code>log_
 <div class="admonition warning">
 <p class="admonition-title">Digging roads by hand goes badly</p>
 <p>Excavating a road into the heightmap produced a bare scar on a sidehill.
-Forcing a drivable gradient across <code>150 m</code> of relief moved <code>30 m</code> of earth,
-which leaves a cliff wherever the cut meets untouched ground.
-<span class="prov prov-unver">measured</span></p>
+Forcing a drivable gradient across <code>492 ft (150 m)</code> of relief moved
+<code>98 ft (30 m)</code> of earth, which leaves a cliff wherever the cut meets untouched
+ground. <span class="prov prov-unver">measured</span></p>
 </div>
+<h2 id="route-by-the-ground-then-draw">Route by the ground, then draw<a class="headerlink" href="#route-by-the-ground-then-draw" title="Permanent link">#</a></h2>
+<p>A real road is where the ground lets a truck climb, and a real creek is where the
+ground drains. Lines drawn before the topography have no reason to be where they
+are, and they look fake however much they wiggle.</p>
+<p>Work in this order:</p>
+<ol>
+<li><strong>Ground first.</strong> Ridges, valleys and drainage. A real elevation survey is the
+   best base; see <a href="real-terrain.html">real-world terrain</a>.</li>
+<li><strong>Water second.</strong> Creeks fall out of the drainage.</li>
+<li><strong>Roads third</strong>, routed over that ground by grade, crossing water at as few
+   places as you can.</li>
+<li><strong>Places last</strong>, sited where the land and the roads suit them.</li>
+</ol>
+<p>Draw every route plan over contours or a hillshade, never on a blank square, and
+turn the plan the way the editor shows the map. Which file axis is &ldquo;north&rdquo; in
+the editor differs from what a script&rsquo;s picture assumes by default, and a plan
+drawn the other way round gets built in the wrong place.</p>
+<p>A road layout woven from sine curves on a blank map was rejected on sight as
+random scribbles, and hand-drawn lines on invented terrain measured <code>101%</code> and
+<code>160%</code> grade at their worst. <span class="prov prov-unver">measured</span></p>
+<h2 id="keep-road-marks-out-of-the-ground">Keep road marks out of the ground<a class="headerlink" href="#keep-road-marks-out-of-the-ground" title="Permanent link">#</a></h2>
+<p><strong>The ground itself should carry no road marks.</strong> A road exists only as an
+overlay; the overlay&rsquo;s own Flatten does the ground work under it.</p>
+<ul>
+<li>Do not cut a road bench into the heightmap ahead of the overlay. A bench
+  fixes the route before you have chosen it, and any stretch you later move
+  the road off is left as a &ldquo;road stain&rdquo; that ends at nothing.</li>
+<li>Real survey terrain contains its real roads, pads and campgrounds. Unless your
+  road follows the real one exactly, those are stains too. Look at a hillshade
+  of the <strong>whole</strong> map, not only the spots you already suspect, and smooth them
+  out before you lay anything.</li>
+<li>Draw the line, lay the overlay with Flatten on, Rebuild Terrain, and look.
+  Sculpt only what the overlay cannot do, under the overlay; see
+  <a href="#when-to-sculpt-as-well">When to sculpt as well</a>.</li>
+</ul>
+<p>This is a rule learned by looking at finished ground in the editor: benches cut
+by script and benches inherited from survey data both read as scars once the
+road went somewhere else.</p>
 <h2 id="laying-an-overlay">Laying an overlay<a class="headerlink" href="#laying-an-overlay" title="Permanent link">#</a></h2>
 <ol>
 <li>Right-click the terrain, or the Overlays node in the Scene View, and choose
@@ -384,6 +431,14 @@ which leaves a cliff wherever the cut meets untouched ground.
 markers when they get in the way. Keep <strong>Change rotation basis</strong> off while you
 work on points: Saber warns that it blocks selecting individual overlay points.
 <span class="prov prov-doc">documented</span></p>
+<div class="admonition warning">
+<p class="admonition-title">Roads that draw only ruts: check the Hide Overlays switch first</p>
+<p>With the toolbar&rsquo;s <strong>Hide Overlays</strong> switch on, every road loses its surface
+but keeps its shape: the leveled bed and the ruts are still there. It looks
+exactly like a broken road class or a missing texture. A day went into
+chasing classes, paint and textures before the switch was found.
+<span class="prov prov-unver">measured</span></p>
+</div>
 <h2 id="what-an-overlay-is-on-disk">What an overlay is on disk<a class="headerlink" href="#what-an-overlay-is-on-disk" title="Permanent link">#</a></h2>
 <p>The editor saves each overlay as its own file,
 <code>Media\prebuild\&lt;map&gt;\data\Overlay\Overlay_&lt;ID&gt;.xml</code>. This one was written by the
@@ -396,16 +451,55 @@ editor itself: <span class="prov prov-unver">measured</span></p>
 <span class="nt">&lt;/Overlay&gt;</span>
 </code></pre></div>
 
-<p>Two details matter if you ever write one with a script:</p>
+<p>Details that matter if you ever write one with a script:</p>
 <ul>
 <li>The points sit inside a <code>&lt;Curve&gt;</code> element. River points do not.</li>
 <li><code>Position</code> has <strong>two</strong> numbers, x and z. <strong>There is no height.</strong> The road
   follows whatever ground is under it, which is the whole reason it is the right
   tool.</li>
+<li>The <code>Id</code> is twelve hexadecimal digits, and the file name repeats it.</li>
+<li>A <strong>custom</strong> road type is written with <code>\Media</code> after its name:
+  <code>Type="my_gravel_road\Media"</code>. A bare <code>my_gravel_road</code> written by a script
+  showed in the Scene View as <strong>BROKEN OVERLAY</strong>, the log said <code>Prebuild data
+  for overlay type ... not found</code>, the road vanished, and trees grew across
+  where it had been. <span class="prov prov-unver">measured</span></li>
+<li>The file has <strong>bare <code>LF</code> line endings</strong>, as the editor writes it. An overlay
+  file saved with Windows <code>CRLF</code> endings is not loaded. Many text editors and
+  most scripting languages switch to <code>CRLF</code> on Windows unless told not to.</li>
 </ul>
-<p>Positions are in meters from the center of the map, so on a full-size map they
-run from <code>-1008</code> to <code>+1008</code>. x runs along the heightmap&rsquo;s columns and z along its
-rows. <span class="prov prov-unver">measured</span></p>
+<p>Positions and widths are stored in meters. Positions count from the center of
+the map, so on a full-size map, <code>6,614 ft (2,016 m)</code> across, they run from
+<code>-1008</code> to <code>+1008</code>. x runs along the heightmap&rsquo;s columns and z along its rows.
+<span class="prov prov-unver">measured</span></p>
+<h2 id="the-road-is-a-curve-and-as-wide-as-its-class-says">The road is a curve, and as wide as its class says<a class="headerlink" href="#the-road-is-a-curve-and-as-wide-as-its-class-says" title="Permanent link">#</a></h2>
+<p><strong>The points of an overlay are spline points.</strong> The editor draws a smooth curve
+through them, not straight lines from one to the next. On one map, measured in
+December 2026, the drawn road sat up to <code>31.7 ft (9.7 m)</code> off the straight line
+between its points. <span class="prov prov-unver">measured</span></p>
+<p><strong>Its width comes from the road type&rsquo;s class</strong>, the <code>DefaultWidth</code> in
+<code>classes\overlays\&lt;type&gt;.xml</code> (your own types are in your <code>Media</code> folder, the
+game&rsquo;s are in its paks). A class with <code>IsClampV="true"</code> is locked to that width.
+On a class without it, each point&rsquo;s own <code>Width</code> applies.
+<a href="making-overlays.html#the-class">Making your own overlays</a> shows the class file.</p>
+<p>This matters to anything that asks &ldquo;is this on the road?&rdquo;: a script that places
+buildings, scatters rocks, clears trees, or draws a plan picture.</p>
+<ol>
+<li>Read the overlay&rsquo;s points and its type.</li>
+<li>Run a smooth curve through the points and sample it every foot or two. A
+   Catmull-Rom spline through the points is close to what the editor draws. The
+   editor&rsquo;s exact formula has not been confirmed.</li>
+<li>Read the width from the class, strip <code>\Media</code> from a custom type&rsquo;s name to
+   find its file, and take half to each side of the curve.</li>
+<li>Add a shoulder: <code>20 ft (6 m)</code> for buildings, <code>5 ft (1.5 m)</code> for loose things.</li>
+<li>Test each object&rsquo;s <strong>whole outline</strong> against that band, not its center point.</li>
+</ol>
+<p>How to check it: draw the band from the curve and the class width over your
+placement plan and look at it. If the plan picture is drawn from the same wrong
+data as the placement, it cannot show the fault.</p>
+<p>What goes wrong if you don&rsquo;t: a placement script that took the road as straight
+lines between its points, and guessed a <code>36 ft (10.97 m)</code> highway as <code>30 ft
+(9 m)</code> wide, stood a workshop in the middle of that highway, and its own plan
+picture showed nothing wrong.</p>
 <h2 id="two-defaults-are-backwards">Two defaults are backwards<a class="headerlink" href="#two-defaults-are-backwards" title="Permanent link">#</a></h2>
 <p>A fresh overlay comes with two settings that suit an abandoned track, not a
 road you mean to drive.</p>
@@ -441,17 +535,43 @@ want a road.</p>
 <h3 id="what-flatten-does-and-does-not-do">What Flatten does and does not do<a class="headerlink" href="#what-flatten-does-and-does-not-do" title="Permanent link">#</a></h3>
 <p>Flatten removes <strong>cross-slope</strong>: no more road tilted from one edge to the other.
 It does <strong>not</strong> level the road along its length. Saber is explicit that the road
-may stay uneven lengthwise. <span class="prov prov-doc">documented</span></p>
-<p>Flatten also does not change the heightmap. The leveling is applied when the
-terrain is built, so your height tiles are untouched.
+may stay uneven lengthwise. <span class="prov prov-doc">documented</span> A
+Flatten road laid by script down a scarp kept its grade and came out at <code>31%</code>.
+<span class="prov prov-unver">measured</span></p>
+<p>Flatten also does not change the heightmap tiles. The leveling is applied when
+the terrain is built, so your height tiles are untouched.
 <span class="prov prov-doc">documented</span></p>
+<p>The built ground is saved somewhere else. After <strong>Rebuild Terrain and Save</strong>, the
+editor writes the leveled heights to <code>Media\levels\&lt;map&gt;\height_map.dds</code>; the
+copy under <code>prebuild</code> stays as it was. Rebuild alone does not write it.
+<span class="prov prov-unver">measured</span> So anything a script seats on a
+road (rocks, signs, a bridge) should read that file, and only after you have
+rebuilt and saved with the roads in their final places. Seat them earlier and
+they stand on ground the road has yet to move.</p>
 <p>That has a practical side effect. Once the camber is gone, the only thing left
 varying is the lengthwise profile, so any hump along the road becomes easier to
 feel. <span class="prov prov-unver">measured</span></p>
+<h3 id="flatten-works-on-everything-under-the-road">Flatten works on everything under the road<a class="headerlink" href="#flatten-works-on-everything-under-the-road" title="Permanent link">#</a></h3>
+<p>Flatten does not know what the road is crossing. Carry a Flatten road across a
+gap, such as a stream channel where a culvert or a ford will go, and it levels
+that ground across the road&rsquo;s width like any other. Over a culvert that is what
+you want: the road bed closes over the pipe. At a ford it is not: end the road
+at each bank instead, as in <a href="#crossing-water">Crossing water</a>. After joining two
+roads across a gap, Rebuild Terrain and look at the gap. This follows from how
+Flatten works and from roads joined across a culvert in the files; the result
+has not been driven in a game.</p>
+<p>Two more things measured about Flatten:</p>
+<ul>
+<li>Where two Flatten roads cross, the leveling does not add up. One overwrites
+  the other. <span class="prov prov-unver">measured</span></li>
+<li>On a side slope, a very wide Flatten road throws up a ridge along its low
+  edge. A <code>171 ft (52 m)</code> class with ditches built into it did this, and was
+  replaced by a narrower one with the ditches drawn by hand.</li>
+</ul>
 <h2 id="one-road-surface-per-terrain-block">One road surface per terrain block<a class="headerlink" href="#one-road-surface-per-terrain-block" title="Permanent link">#</a></h2>
 <p>The engine can draw only <strong>one</strong> textural overlay, a road painted onto the
-ground, in each <code>24 m</code> terrain block. Put two road types in one block and part of
-one of them can vanish. <span class="prov prov-doc">documented</span></p>
+ground, in each <code>79 ft (24 m)</code> terrain block. Put two road types in one block
+and part of one of them can vanish. <span class="prov prov-doc">documented</span></p>
 <p>Left-click the terrain and a red cube marks the block&rsquo;s border. Textural and
 non-textural overlays can share a block, so a road plus wires is fine.</p>
 <p>To join two road types:</p>
@@ -462,33 +582,73 @@ non-textural overlays can share a block, so a road plus wires is fine.</p>
 <li>or hide the junction under mud or snow</li>
 </ul>
 <p><span class="prov prov-doc">documented</span></p>
+<p>The rule does bite. On a test map, one road dragged into another type&rsquo;s block
+drew fine in the editor, which looked like proof the rule could be ignored. Then
+every mixed junction was rebuilt with the joining road run in under the other,
+and every one of them broke. <span class="prov prov-unver">measured</span> Two
+roads of the <strong>same</strong> type crossing draw clean, with the lane paint of each
+running straight through the other.</p>
 <p>The simplest answer is often one road type for the whole map.</p>
+<h3 id="where-a-road-ends">Where a road ends<a class="headerlink" href="#where-a-road-ends" title="Permanent link">#</a></h3>
+<p>A painted road fades out over about <code>13 ft (4 m)</code> at each end, and the end
+itself is a hard point. No setting in the overlay or its class changes that;
+the game&rsquo;s 35 overlay classes and both programs were searched for one.
+<span class="prov prov-unver">measured</span></p>
+<ul>
+<li>End a road on ground painted in a matching material, so the fade has
+  something to fade into. A road ending on grass shows its end.</li>
+<li>On a class that is not width-locked, narrowing the last point or two toward
+  nothing lets the soft edges close in. How the surface looks narrowed has not
+  been tested.</li>
+<li>Do not paint a rough terrain material <strong>under</strong> a road&rsquo;s edge. The road
+  blends into the ground by height, so a bumpy layer pokes through and the
+  edge line goes wavy. Start any apron paint outside the road&rsquo;s width.
+  <span class="prov prov-unver">measured</span></li>
+</ul>
 <h2 id="where-the-humps-come-from">Where the humps come from<a class="headerlink" href="#where-the-humps-come-from" title="Permanent link">#</a></h2>
 <p>On a road network that drove in game, the driver reported large humps, worst on
 the switchbacks. Every overlay already had Flatten on and ApplyOffset off, so
 neither setting was the cause. Measuring them found
 <span class="prov prov-unver">measured</span>:</p>
 <ul>
-<li><strong>12 of 16 humps sat within 15 m of the end of an overlay</strong>, six of them right
-  on the end point.</li>
+<li><strong>12 of 16 humps sat within 50 ft (15 m) of the end of an overlay</strong>, six of
+  them right on the end point.</li>
 <li>The likely reason: Flatten levels each overlay to its own center line. Where
   two overlays meet, the two leveled surfaces are worked out separately, do not
   agree, and the join is a step.</li>
+<li>On a later test, a new road laid across an existing one left a step of
+  <code>2.1 ft (0.65 m)</code>, <code>40</code> to <code>52 ft (12</code> to <code>16 m)</code> from the crossing, where
+  its leveling met the older road&rsquo;s leveled strip.</li>
 </ul>
 <p>That suggests drawing a continuous road as <strong>one overlay where you can</strong>, and
 inspecting every place two overlays meet. <span class="prov prov-unver">unverified</span>
 The link between the joins and the humps is a measured pattern; the mechanism
-has not been confirmed.</p>
+has not been confirmed. <a href="#joining-two-overlays-into-one">Joining two overlays into one</a>
+shows how to merge roads that were drawn in pieces.</p>
 <p><strong>What the humps look like.</strong> An overlay road through forest on real terrain; the ripples across it are the humps a driver feels.</p>
 <p><img alt="An overlay dirt road with visible humps across it in the editor" src="../assets/land/overlay-road-humps.jpg" /></p>
+<h3 id="where-a-join-is-allowed">Where a join is allowed<a class="headerlink" href="#where-a-join-is-allowed" title="Permanent link">#</a></h3>
+<p>Sometimes a road has to be two overlays: the surface changes, or a bridge sits
+between them. Put the join where it does the least harm.
+<span class="prov prov-unver">measured</span></p>
+<ul>
+<li><strong>On level ground.</strong> Measure the side slope <code>26 ft (8 m)</code> to each side of the
+  road and join only where it is <code>10%</code> or less. Joins left on hillsides of
+  <code>14</code> to <code>52%</code> are where the steps were.</li>
+<li><strong>On a straight stretch, in the middle of a segment.</strong> Two pieces that butted
+  end to end on a bend of <code>27</code> to <code>45</code> degrees left a gap like a landslide on a
+  steep slope. The game&rsquo;s own maps join where the road bends <code>4</code> degrees or
+  less.</li>
+<li><strong>One road per stretch.</strong> Do not build a mountain road out of short pieces.</li>
+</ul>
 <div class="admonition danger">
 <p class="admonition-title">Do not smooth a switchback with a round brush</p>
 <p>The two legs of a hairpin are close together on the map and far apart along
 the road. Averaging the ground inside a circle mixes them. Measured on one
-descent: 42 points had other road within <code>14 m</code> that was more than <code>42 m</code>
-away along the road, with up to <code>14.2 m</code> of height difference inside one
-circle. Smoothing that way doubled the humps from 16 to 34.
-<span class="prov prov-unver">measured</span></p>
+descent: 42 points had other road within <code>46 ft (14 m)</code> that was more than
+<code>138 ft (42 m)</code> away along the road, with up to <code>46.6 ft (14.2 m)</code> of height
+difference inside one circle. Smoothing that way doubled the humps from 16
+to 34. <span class="prov prov-unver">measured</span></p>
 <p>Smooth <strong>along the road</strong>, point by point down its length.</p>
 </div>
 <div class="admonition warning">
@@ -503,30 +663,217 @@ because a tool that overwrites its own backup each pass loses the original.
 already about six times smoother than the raw hillside. Those need a
 deliberate cut at each spot, not more smoothing.
 <span class="prov prov-unver">measured</span></p>
+<h2 id="joining-two-overlays-into-one">Joining two overlays into one<a class="headerlink" href="#joining-two-overlays-into-one" title="Permanent link">#</a></h2>
+<p>The editor has no join command. Two roads become one by editing their files.</p>
+<p><strong>With the toolkit.</strong> <code>merge_overlays.py</code> does it and refuses when it should:</p>
+<div class="hl"><pre><span></span><code>python merge_overlays.py &lt;level&gt; plan &lt;IdA&gt; &lt;IdB&gt;
+python merge_overlays.py &lt;level&gt; write &lt;IdA&gt; &lt;IdB&gt;
+</code></pre></div>
+
+<p><code>&lt;level&gt;</code> is the map&rsquo;s folder name under <code>Media\prebuild</code>, such as
+<code>level_my_map</code>. The Ids are the twelve digits in the two file names. <code>plan</code>
+reports and writes nothing; read it first. <code>write</code> needs the editor closed.</p>
+<p><strong>What a correct merge is</strong>, whether the tool does it or you do:</p>
+<ol>
+<li><strong>Save the map and close the editor.</strong></li>
+<li>Copy both <code>Overlay_&lt;Id&gt;.xml</code> files somewhere safe.</li>
+<li>Compare the two <code>&lt;Overlay ...&gt;</code> opening tags. Everything but the <code>Id</code> must
+   match: <code>Type</code>, <code>Flatten</code>, <code>ApplyOffset</code>, <code>Brushes</code>, <code>isInvisible</code>. Two roads
+   with different settings cannot be one overlay; change one in the editor
+   first.</li>
+<li>Find the <strong>nearest pair of ends</strong>. Each road has two; the pair with the
+   smallest gap is the join. Reverse the order of one road&rsquo;s <code>&lt;Node&gt;</code> lines if
+   that is what it takes for the first road&rsquo;s last point to be followed by the
+   second road&rsquo;s nearest point. Move nothing and add nothing.</li>
+<li><strong>Drop a start point the first road has already passed.</strong> If you dragged one
+   road&rsquo;s end onto the other road&rsquo;s first stretch, the two overlap. Joined as
+   they stand, the road runs to its end, doubles back to the other&rsquo;s start, and
+   comes forward again. When the first road&rsquo;s end lies along the second road&rsquo;s
+   first segment, within <code>10 ft (3 m)</code> of it, leave out the second road&rsquo;s first
+   point.</li>
+<li>Put all the <code>&lt;Node&gt;</code> lines, in order, inside the first file&rsquo;s <code>&lt;Curve&gt;</code>.
+   That file keeps its name and <code>Id</code>. Delete the second file.</li>
+<li>Save with bare <code>LF</code> line endings.</li>
+<li>Open the map, Rebuild Terrain, and look at the stretch between the two old
+   ends. With Flatten on, the road has leveled it.</li>
+</ol>
+<p>How to check it: the merged file holds as many <code>&lt;Node&gt;</code> lines as the two
+together, less any you dropped, and contains no carriage-return bytes.</p>
+<p>What goes wrong if you don&rsquo;t: two roads whose ends overlapped by <code>47 ft (14 m)</code>
+would have folded back on themselves at the join, and a file written with
+<code>CRLF</code> endings does not load at all.</p>
+<h2 id="splitting-one-overlay-in-two">Splitting one overlay in two<a class="headerlink" href="#splitting-one-overlay-in-two" title="Permanent link">#</a></h2>
+<p>The reverse, for a surface change or a bridge. No public tool does this; it is
+a short edit by hand.</p>
+<ol>
+<li>Pick the cut by the rules in <a href="#where-a-join-is-allowed">Where a join is allowed</a>:
+   level ground, straight stretch, middle of a segment. If the best spot has no
+   point, add two in the editor first, one each side of the cut, and save.</li>
+<li>Save the map and close the editor. Copy the file somewhere safe.</li>
+<li>Copy <code>Overlay_&lt;Id&gt;.xml</code> to a new file with a new twelve-digit hexadecimal
+   <code>Id</code> that no other overlay on the map uses. Put the same <code>Id</code> in the file&rsquo;s
+   name and in its <code>Id</code> attribute.</li>
+<li>In the first file, delete every <code>&lt;Node&gt;</code> after the cut. In the second,
+   delete every <code>&lt;Node&gt;</code> before it. Each file needs at least two points.</li>
+<li>Change the <code>Type</code> of one of them if the surface is changing. Remember
+   <code>\Media</code> on a custom type.</li>
+<li>Save both with bare <code>LF</code> line endings, open the map, Rebuild Terrain.</li>
+</ol>
+<h2 id="edit-overlay-files-only-with-the-editor-closed">Edit overlay files only with the editor closed<a class="headerlink" href="#edit-overlay-files-only-with-the-editor-closed" title="Permanent link">#</a></h2>
+<p>The editor keeps the whole map in memory. Change a file while it is open and its
+next save writes its own copy back over yours. This has been seen with rocks
+scattered by script while the editor was open: the save put the old rocks back.
+<code>merge_overlays.py</code> refuses to write until the editor is closed. Save, close,
+edit, reopen.</p>
+<h2 id="crossing-water">Crossing water<a class="headerlink" href="#crossing-water" title="Permanent link">#</a></h2>
+<p><strong>Never route a road down a creek bed, and never let it wander across one.</strong> A
+road meets water at a deliberate crossing: a ford or a bridge.</p>
+<p>Creek beds are easy to miss, because on many maps they are not objects. The bed
+is terrain plus a pebble paint, and a script that checks roads, fences and
+models sees none of it. Before laying any road, lane or lot:</p>
+<ol>
+<li>Load the water: every River object, and where the creeks are only shaped
+   ground, the bed outline you cut them from plus the bed paint in each tile&rsquo;s
+   <code>mtrl_base_blends.tga</code>.</li>
+<li>Keep lanes <code>16 ft (5 m)</code> or more off that outline and building lots
+   <code>20 ft (6 m)</code> or more.</li>
+<li>Never level or fill ground inside a bed.</li>
+<li>Draw the plan <strong>over the water outline</strong> and look at it before you write
+   anything.</li>
+</ol>
+<p>What goes wrong if you don&rsquo;t: a town laid out with every numeric check passing
+put four homes and a lane on the creek, and the lot leveling then filled the
+bed under them.</p>
+<p>The same care runs the other way. Before shaping any stream, pond or ditch, load
+every road overlay: start no stream head within <code>100 ft (30 m)</code> of a road,
+change no ground under a road&rsquo;s band, and put no bed paint or wetness on it. A
+stream head started on a dirt road and cut through a highway on a map where
+every check on the water alone had passed.</p>
+<h3 id="a-ford">A ford<a class="headerlink" href="#a-ford" title="Permanent link">#</a></h3>
+<p>A ford is shaped ground, not a setting. This is the plan that was drawn up and
+checked against the saved map for a dirt road crossing a mountain stream in
+December 2026; it has not been confirmed in a game.</p>
+<ol>
+<li><strong>End the road at the bank.</strong> Carry its last segment&rsquo;s line straight on
+   across the stream as the crossing line.</li>
+<li>Make a <strong>level shelf</strong> where that line crosses the channel, <code>13 ft (4 m)</code>
+   each way from the middle along the road line and as wide as the road. Its
+   level is the stream bed at that spot, with the shelf&rsquo;s low side filled up
+   to it. Do not set it lower: a shelf <code>1 ft (0.3 m)</code> lower made a
+   <code>7 ft (2.1 m)</code> cut in the bed above the ford.</li>
+<li><strong>Cut the bed above the shelf down to meet it</strong>, so the water arrives level.
+   Cut only; stop where the cut meets the bed as it is.</li>
+<li><strong>Ease only the foot of each bank</strong> along the crossing line. Full-length
+   ramps cut <code>10 ft (3 m)</code> into the side hill.</li>
+<li>Paint the shelf gravel and wet.</li>
+<li>Lay the water as <strong>one unbroken strip</strong> over the shelf. If your water plan
+   marks this crossing as a culvert, remove the mark, or the water stops each
+   side of it and the stream looks broken where the road crosses.</li>
+</ol>
+<p>Draw the before and after, with a profile along the road and one down the
+stream, and look at both before writing. No public tool builds a ford.</p>
+<p>A culvert is the other answer where the road should stay dry; see
+<a href="water.html#when-the-channel-goes-under-a-road">When the channel goes under a road</a>.</p>
+<h3 id="a-bridge">A bridge<a class="headerlink" href="#a-bridge" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>The road ends at one end of the deck and a new overlay begins at the
+  other.</strong> Never run a road overlay on across a bridge. If one already does,
+  split it at the deck; see <a href="#splitting-one-overlay-in-two">Splitting one overlay in two</a>.</li>
+<li>Give trucks room: <code>16 ft (5 m)</code> or more clear between the rails and
+  <code>15 ft (4.5 m)</code> of headroom. The widest truck in the game has its wheel
+  centers <code>3.8 ft (1.15 m)</code> out from the middle and is about <code>10 ft (3.0 m)</code>
+  over its tires. <span class="prov prov-unver">measured</span></li>
+<li>Keep scattered rocks <code>20 ft (6 m)</code> back from each end of the deck.</li>
+<li>Check the deck&rsquo;s collision before you trust it; see the next section.</li>
+</ul>
+<h2 id="checking-that-a-truck-can-drive-it">Checking that a truck can drive it<a class="headerlink" href="#checking-that-a-truck-can-drive-it" title="Permanent link">#</a></h2>
+<p>A route is ground plus whatever models it crosses. Check both.</p>
+<p><strong>The ground.</strong> <code>road_profile.py</code> measures the humps along every road; see
+<a href="#with-the-toolkit">With the toolkit</a> and <a href="#measuring-grade">Measuring grade</a>.</p>
+<p><strong>Every model a truck drives on</strong>: a bridge, a deck, a slab, a ramp, a tunnel
+floor. The converter passing a model says nothing about where its collision
+sits. A part with no collision boxes of its own gets one box around the whole
+model, so its top is the top of the rails, not the deck.</p>
+<ol>
+<li>Along the model&rsquo;s driving direction, take three lines: the center, and one
+   <code>3.8 ft (1.15 m)</code> to each side, where the widest truck&rsquo;s wheels run.</li>
+<li>Every <code>4 in (0.1 m)</code> along each line, look straight down and record two
+   things: the height of each upward-facing surface that is <strong>drawn</strong>, and the
+   highest upward-facing <strong>collision</strong> surface.</li>
+<li>Plot them: drawn surfaces as gray dots, the collision top as a red line.</li>
+<li>Red must sit on gray, all the way out to the model&rsquo;s ends. Red above gray:
+   the truck rides on air. Red below gray: it sinks. Gray with no red: it falls
+   through. A difference over <code>4 in (0.1 m)</code> is a fault. Gaps between planks
+   and a drawn step at an abutment are not.</li>
+</ol>
+<p>For a tunnel, start looking from below the roof, or the roof is all you find.</p>
+<p>What goes wrong if you don&rsquo;t: a truck floated <code>11 in (0.28 m)</code> above the planks
+of a covered bridge deck, seen in a running game, because the deck&rsquo;s one
+collision box reached the top of its wheel guards. The same check then found
+decks with no collision for their last <code>20</code> to <code>31 in (0.5</code> to <code>0.8 m)</code>, a hole
+at every joint between two decks. This check is done in Blender on the model
+before it is installed; no public tool does it.</p>
+<h2 id="blocking-a-road">Blocking a road<a class="headerlink" href="#blocking-a-road" title="Permanent link">#</a></h2>
+<p><strong>Never leave rock on a road that a player cannot get past.</strong> If the story
+needs a rockfall, build it from the game&rsquo;s own removable objective rocks, which
+a task clears with a sound and a puff of smoke:</p>
+<p><code>rock_03_objective</code>, <code>rock_03_rus_objective</code>, <code>rock_03_rus_objective_true</code>,
+<code>rock_06_objective</code>, <code>rock_rus_ter_01_objective</code>, <code>arizona_rock_03_objective</code>,
+<code>arizona_rock_ter_01_objective</code></p>
+<p>Each has a visible stage and a hidden one. <a href="../40-zones/construction-zones.html#making-something-appear">Construction
+zones</a> covers
+models with stages. These are the game&rsquo;s own classes, read from its files;
+clearing them with a task on a custom map has not been tested for this page.</p>
+<p>The other way a road gets blocked is by accident. Boulders and trees stay off a
+road only because their distribution leaves <strong>Ignore Overlays</strong> off; see
+<a href="../30-dressing/vegetation.html#keeping-it-out-of-roads-water-and-mud">Keeping it out of roads, water and mud</a>.
+That protection is gone the moment an overlay fails to load.</p>
+<ul>
+<li>After any change to overlays, search the editor&rsquo;s log for <code>Cant load Overlay
+  Brand</code> and <code>Prebuild data for overlay type</code>.</li>
+<li>In any distribution you build by script, cut the road&rsquo;s band out of the
+  trees&rsquo; and rocks&rsquo; maps yourself, using the curve and class width, as a
+  backup.</li>
+</ul>
+<p>What goes wrong if you don&rsquo;t: road overlays written with a bare custom type
+name failed to load, and a boulder distribution with no mask of its own grew
+across the road and made it impassable.</p>
+<p>A road that runs off the edge of the map needs a reason to stop before the
+border warning. A wreck parked across it does that without a wall.</p>
 <h2 id="when-to-sculpt-as-well">When to sculpt as well<a class="headerlink" href="#when-to-sculpt-as-well" title="Permanent link">#</a></h2>
 <p>The overlay paints the road and, with Flatten on, levels it across. It does not
 build a bench into a hillside, and it does not even out the length of the road.
-Sculpt as well when:</p>
+Lay the overlay first, then sculpt under it when:</p>
 <ul>
 <li><strong>the road crosses a sidehill.</strong> It needs a cut-and-fill bench, or it drapes
-  over the slope. Real survey terrain usually has the bench already; see
-  <a href="real-terrain.html">real-world terrain</a>.</li>
+  over the slope. Real survey terrain has the bench already where your road
+  follows the real one; see <a href="real-terrain.html">real-world terrain</a>.</li>
 <li><strong>there is a hump along the road.</strong> A Smooth brush will not touch it, because
-  Smooth leaves anything longer than about <code>5 m</code> alone. Cut it deliberately.
-  See <a href="brushes.html">the brushes</a>.</li>
+  Smooth leaves anything longer than about <code>16 ft (5 m)</code> alone. Cut it
+  deliberately. See <a href="brushes.html">the brushes</a>.</li>
 <li><strong>the road descends steadily.</strong> The hand Flatten brush levels to one height,
   so a graded bench down a hill is a job for a script.</li>
 </ul>
-<p>Keep any reshaping small: capped near <code>3 m</code>, as in <a href="terrain.html">how terrain
+<p>Keep any reshaping small: capped near <code>10 ft (3 m)</code>, as in <a href="terrain.html">how terrain
 works</a>. And route roads low on the map, where the height format is
 most precise.</p>
 <h2 id="measuring-grade">Measuring grade<a class="headerlink" href="#measuring-grade" title="Permanent link">#</a></h2>
-<p>Measure grade over about <code>15 m</code> of road. Over half a meter, the height format&rsquo;s
-smallest step alone reads as a steep slope. <span class="prov prov-unver">measured</span></p>
-<p>Hand-drawn alignments on invented terrain measured <code>101%</code> and <code>160%</code> grade at
-their worst, because a line drawn on a map cannot see the slope it crosses.
-<span class="prov prov-unver">measured</span> Check a road&rsquo;s profile before you
-drive it.</p>
+<p>Measure grade over about <code>50 ft (15 m)</code> of road. Over <code>20 in (0.5 m)</code>, the
+height format&rsquo;s smallest step alone reads as a steep slope.
+<span class="prov prov-unver">measured</span></p>
+<p>A line drawn on a map cannot see the slope it crosses. Check a road&rsquo;s profile
+before you drive it.</p>
+<h2 id="look-at-the-whole-thing-before-you-call-it-done">Look at the whole thing before you call it done<a class="headerlink" href="#look-at-the-whole-thing-before-you-call-it-done" title="Permanent link">#</a></h2>
+<p>Every numeric check can pass on the pieces while the result is nonsense. Before
+you open the editor to admire a road network:</p>
+<ul>
+<li>Render one overview of everything that changed: hillshade, water, roads as
+  bands of their true width, buildings as outlines.</li>
+<li>Look for a road in a creek, a building on a road, a road that ends at
+  nothing, a stream that crosses a road with no crossing.</li>
+<li>If the same spot fails twice, stop tuning it and ask whether the feature
+  belongs there at all.</li>
+</ul>
 <h2 id="planning-routes-you-do-not-want-to-show">Planning routes you do not want to show<a class="headerlink" href="#planning-routes-you-do-not-want-to-show" title="Permanent link">#</a></h2>
 <p>Set <strong>IsInvisible</strong> to true on any overlay and, after a rebuild, it disappears
 from the game and the editor. It still exists. The toolbar&rsquo;s <strong>Show all
@@ -537,11 +884,13 @@ planned routes through forests or rivers on a map with no visible roads.
 <ul>
 <li><strong>Brushes</strong> places objects along the overlay, such as lamp posts. Spacing comes
   from the brush definitions in <code>initial.pak</code>, at
-  <code>[media]\classes\editor\brushes.xml</code>. <span class="prov prov-doc">documented</span></li>
+  <code>[media]\classes\editor\brushes.xml</code>. <span class="prov prov-doc">documented</span>
+  It is a poor way to put rocks on a trail: it lays one pile per stretch and
+  cannot sink them into the ground.</li>
 <li>Do not put points very close together on overlays that are 3D geometry rather
   than a road surface. Saber warns this can crash.
   <span class="prov prov-doc">documented</span> Hand-built roads that load were
-  measured with points about <code>11</code> to <code>20 m</code> apart.
+  measured with points about <code>36</code> to <code>66 ft (11</code> to <code>20 m)</code> apart.
   <span class="prov prov-unver">measured</span></li>
 </ul>
 <p>Road types seen in the editor include <code>arizone_dirt_road_01</code>, <code>dirt_road_can</code>,
@@ -552,16 +901,18 @@ planned routes through forests or rivers on a map with no visible roads.
 <p><code>make_overlays.py</code> writes a road network as overlay files with Flatten on,
 ApplyOffset off and one road type. <code>fetch_trails.py</code> does the same from real
 trails mapped in OpenStreetMap. <code>road_profile.py</code> measures the humps along every
-road, so a fix can be checked. Each one dry-runs unless you add <code>--apply</code>.</p>
+road, so a fix can be checked. Each one dry-runs unless you add <code>--apply</code>.
+<code>merge_overlays.py</code> joins two overlays; see
+<a href="#joining-two-overlays-into-one">Joining two overlays into one</a>.</p>
 <div class="hl"><pre><span></span><code>python make_overlays.py level_&lt;name&gt; --type dirt_road_rus_pbr --width 7
 python fetch_trails.py level_&lt;name&gt; &lt;lat&gt; &lt;lon&gt;
 python road_profile.py &lt;name&gt;
 </code></pre></div>
 
-<p><code>road_profile.py</code> takes the map name without the <code>level_</code> prefix. Close the map
-in the editor before a script writes files. That rule is proven for terrain
-tiles; that overlay files behave the same way is assumed, not tested.
-<span class="prov prov-unver">unverified</span></p>
+<p><code>--width</code> is in meters, as the file stores it: <code>7</code> is <code>23 ft</code>.
+<code>road_profile.py</code> takes the map name without the <code>level_</code> prefix. Close the map
+in the editor before a script writes files; see
+<a href="#edit-overlay-files-only-with-the-editor-closed">Edit overlay files only with the editor closed</a>.</p>
 <p>To make your own road, fence or guardrail type, with its own picture in the overlay
 list, see <a href="making-overlays.html">Making your own overlays</a>.</p>
 <p>Read Saber&rsquo;s pages first; this returns all nine of them:</p>
@@ -574,6 +925,10 @@ list, see <a href="making-overlays.html">Making your own overlays</a>.</p>
   been measured.</li>
 <li>Whether overlay joins can be made seamless in the editor alone, without a
   grading script.</li>
+<li>The exact curve the editor draws through an overlay&rsquo;s points. A Catmull-Rom
+  spline is close; it has not been matched point for point.</li>
+<li>How a Flatten road joined across a culvert or stream gap drives in a game.</li>
+<li>Whether narrowing a road&rsquo;s last points hides its hard end.</li>
 </ul></article>
 
       <nav class="seq" aria-label="Previous and next page">
@@ -584,16 +939,37 @@ list, see <a href="making-overlays.html">Making your own overlays</a>.</p>
     <p>On this page</p>
     <div class="toc">
 <ul>
+<li><a href="#route-by-the-ground-then-draw">Route by the ground, then draw</a></li>
+<li><a href="#keep-road-marks-out-of-the-ground">Keep road marks out of the ground</a></li>
 <li><a href="#laying-an-overlay">Laying an overlay</a></li>
 <li><a href="#what-an-overlay-is-on-disk">What an overlay is on disk</a></li>
+<li><a href="#the-road-is-a-curve-and-as-wide-as-its-class-says">The road is a curve, and as wide as its class says</a></li>
 <li><a href="#two-defaults-are-backwards">Two defaults are backwards</a><ul>
 <li><a href="#what-flatten-does-and-does-not-do">What Flatten does and does not do</a></li>
+<li><a href="#flatten-works-on-everything-under-the-road">Flatten works on everything under the road</a></li>
 </ul>
 </li>
-<li><a href="#one-road-surface-per-terrain-block">One road surface per terrain block</a></li>
-<li><a href="#where-the-humps-come-from">Where the humps come from</a></li>
+<li><a href="#one-road-surface-per-terrain-block">One road surface per terrain block</a><ul>
+<li><a href="#where-a-road-ends">Where a road ends</a></li>
+</ul>
+</li>
+<li><a href="#where-the-humps-come-from">Where the humps come from</a><ul>
+<li><a href="#where-a-join-is-allowed">Where a join is allowed</a></li>
+</ul>
+</li>
+<li><a href="#joining-two-overlays-into-one">Joining two overlays into one</a></li>
+<li><a href="#splitting-one-overlay-in-two">Splitting one overlay in two</a></li>
+<li><a href="#edit-overlay-files-only-with-the-editor-closed">Edit overlay files only with the editor closed</a></li>
+<li><a href="#crossing-water">Crossing water</a><ul>
+<li><a href="#a-ford">A ford</a></li>
+<li><a href="#a-bridge">A bridge</a></li>
+</ul>
+</li>
+<li><a href="#checking-that-a-truck-can-drive-it">Checking that a truck can drive it</a></li>
+<li><a href="#blocking-a-road">Blocking a road</a></li>
 <li><a href="#when-to-sculpt-as-well">When to sculpt as well</a></li>
 <li><a href="#measuring-grade">Measuring grade</a></li>
+<li><a href="#look-at-the-whole-thing-before-you-call-it-done">Look at the whole thing before you call it done</a></li>
 <li><a href="#planning-routes-you-do-not-want-to-show">Planning routes you do not want to show</a></li>
 <li><a href="#other-overlay-settings">Other overlay settings</a></li>
 <li><a href="#with-the-toolkit">With the toolkit</a></li>

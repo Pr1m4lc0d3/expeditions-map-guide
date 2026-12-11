@@ -1,0 +1,983 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Streams, ponds and drainage &middot; Expeditions Map Making</title>
+<meta name="description" content="Build a whole water system that drains, with one unbroken bed per stream, ponds that spill into their outlets, road crossings that do not break the water, and checks that catch what a passing test misses."><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/guide.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🗺️</text></svg>">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (t) document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark">EXP</span>
+    <span class="brand-name">Map Making<span class="brand-sub">for people who have never done it</span></span>
+  </a>
+  <div class="topbar-tools">
+    <div class="search">
+      <label class="vh" for="q">Search the guide</label>
+      <input id="q" type="search" placeholder="Search&hellip;" autocomplete="off" spellcheck="false">
+      <div id="results" role="listbox" hidden></div>
+    </div>
+    <button id="theme" type="button" aria-label="Switch between light and dark">
+      <span aria-hidden="true">◐</span>
+    </button>
+    <button id="menu" type="button" aria-expanded="false" aria-controls="sidebar">Contents</button>
+  </div>
+</header>
+
+<div class="shell">
+
+  <nav class="sidebar" id="sidebar" aria-label="Guide contents">
+    <section>
+      <h2>Start here</h2>
+      <ul>
+        <li>
+          <a href="../00-start/what-you-need.html">What you need</a>
+        </li>
+        <li>
+          <a href="../00-start/where-things-live.html">Where everything lives</a>
+        </li>
+        <li>
+          <a href="../00-start/map-that-loads.html">Make a map that loads</a>
+        </li>
+        <li>
+          <a href="../00-start/downloads.html">Downloads</a>
+        </li>
+        <li>
+          <a href="../00-start/building-order.html">The order to build a map in</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>The land</h2>
+      <ul>
+        <li>
+          <a href="../20-land/terrain.html">How terrain actually works</a>
+        </li>
+        <li>
+          <a href="../20-land/brushes.html">The brushes</a>
+        </li>
+        <li>
+          <a href="../20-land/roads.html">Roads are not carved terrain</a>
+        </li>
+        <li>
+          <a href="../20-land/making-overlays.html">Making your own overlays</a>
+        </li>
+        <li>
+          <a href="../20-land/water.html">Rivers, lakes and waterfalls</a>
+        </li>
+        <li>
+          <a href="../20-land/streams-and-ponds.html" aria-current="page">Streams, ponds and drainage</a>
+        </li>
+        <li>
+          <a href="../20-land/real-terrain.html">Using real-world terrain</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Dressing the map</h2>
+      <ul>
+        <li>
+          <a href="../30-dressing/models.html">Models, rocks and cliffs</a>
+        </li>
+        <li>
+          <a href="../30-dressing/built-places.html">Built places - homes, farms, shops and towns</a>
+        </li>
+        <li>
+          <a href="../30-dressing/making-models.html">Making and importing your own models</a>
+        </li>
+        <li>
+          <a href="../30-dressing/vegetation.html">Vegetation and distributions</a>
+        </li>
+        <li>
+          <a href="../30-dressing/fence-lines.html">Breakable fences and guardrails from a line</a>
+        </li>
+        <li>
+          <a href="../30-dressing/colour.html">Color and textures</a>
+        </li>
+        <li>
+          <a href="../30-dressing/sound.html">Music and sound</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Zones</h2>
+      <ul>
+        <li>
+          <a href="../40-zones/what-is-a-zone.html">What a zone is</a>
+        </li>
+        <li>
+          <a href="../40-zones/deploy-zones.html">Deploy zones and FOBs</a>
+        </li>
+        <li>
+          <a href="../40-zones/storage-zones.html">Loot, storage and airdrops</a>
+        </li>
+        <li>
+          <a href="../40-zones/construction-zones.html">Construction zones</a>
+        </li>
+        <li>
+          <a href="../40-zones/discoverability.html">Hiding and revealing zones</a>
+        </li>
+        <li>
+          <a href="../40-zones/gateways.html">Gateways between maps</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Missions</h2>
+      <ul>
+        <li>
+          <a href="../50-missions/objective-system-map.html">The objective system map</a>
+        </li>
+        <li>
+          <a href="../50-missions/objectives-overview.html">Objectives in one page</a>
+        </li>
+        <li>
+          <a href="../50-missions/stages.html">Stages and substages</a>
+        </li>
+        <li>
+          <a href="../50-missions/assignment-types.html">The assignment types</a>
+        </li>
+        <li>
+          <a href="../50-missions/rewards.html">Rewards</a>
+        </li>
+        <li>
+          <a href="../50-missions/building-a-story.html">Building a story</a>
+        </li>
+        <li>
+          <a href="../50-missions/vehicle-unlocks.html">Unlocking trucks and parts</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Custom content</h2>
+      <ul>
+        <li>
+          <a href="../60-custom/specialists.html">Custom specialists</a>
+        </li>
+        <li>
+          <a href="../60-custom/items.html">Custom inventory items</a>
+        </li>
+        <li>
+          <a href="../60-custom/quest-item-pipeline.html">A quest item from start to finish</a>
+        </li>
+        <li>
+          <a href="../60-custom/fob-modules.html">Custom FOB modules</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Vehicles</h2>
+      <ul>
+        <li>
+          <a href="../65-vehicles/vehicles-overview.html">Vehicles, and what this part covers</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/porting-runbook.html">Porting runbook, start to finish</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/porting-a-truck.html">Porting a SnowRunner truck</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/addons-and-wheels.html">Accessories and tires</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/store-and-garage-images.html">Store and garage artwork</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/skins-and-paint.html">Skins and paint</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/rock-lights.html">Rock lights on any truck</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/license-plates.html">Custom license plates</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/sticker-spots.html">Sticker spots on mod trucks</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/ds-nutz.html">D&#39;s Nutz on mod trucks</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/engine-ghost.html">Placing the engine ghost</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/diagnosing.html">Diagnosing a vehicle</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/rc-drones.html">Small RC drones</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/ai-built-parts.html">Building parts with AI</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/tube-parts.html">Tube parts in code</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/addon-slots.html">Add-on slots, dependencies and gear</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/electric-trucks.html">Electric trucks</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/full-size-drones.html">Drone abilities, floating and submersible drones</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/suspension-and-balance.html">Suspension and balance</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Shipping</h2>
+      <ul>
+        <li>
+          <a href="../70-shipping/packing.html">Packing your map</a>
+        </li>
+        <li>
+          <a href="../70-shipping/troubleshooting.html">Something is broken</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>AI tools</h2>
+      <ul>
+        <li>
+          <a href="../80-ai-tools/overview.html">Using AI with the editor</a>
+        </li>
+        <li>
+          <a href="../80-ai-tools/skills.html">The skills</a>
+        </li>
+        <li>
+          <a href="../80-ai-tools/toolkit.html">The toolkit</a>
+        </li>
+        <li>
+          <a href="../80-ai-tools/transferable.html">Lessons that transfer to other games</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Appendix A - base modules</h2>
+      <ul>
+        <li>
+          <a href="../60-custom/base-modules-reference.html">Module descriptor reference</a>
+        </li>
+        <li>
+          <a href="../62-modules/index.html">Every base module</a>
+        </li>
+        <li>
+          <a href="../62-modules/gas-station.html">Gas station</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/extra-storage.html">Warehouse</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/double-stock.html">Essentials storage</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/workshop.html">Workshop</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/repair-station.html">Repair station</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/service-station.html">Service station</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/generator.html">Generator</a>
+<span class="pill pill-v-broken">broken</span>        </li>
+        <li>
+          <a href="../62-modules/helicopter.html">Helipad</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/parking.html">Expanded parking</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/drone-base.html">Cargo drone</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/com-center.html">Intelligence center</a>
+<span class="pill pill-v-broken">broken</span>        </li>
+        <li>
+          <a href="../62-modules/evacuator.html">Tow truck</a>
+<span class="pill pill-v-works">works</span>        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Appendix B - specialists</h2>
+      <ul>
+        <li>
+          <a href="../64-specialists/index.html">Every specialist</a>
+        </li>
+        <li>
+          <a href="../64-specialists/mechanic.html">Mechanics</a>
+        </li>
+        <li>
+          <a href="../64-specialists/logistician.html">Logisticians</a>
+        </li>
+        <li>
+          <a href="../64-specialists/hydrologist.html">Hydrologists</a>
+        </li>
+        <li>
+          <a href="../64-specialists/jaeger.html">Jaegers</a>
+        </li>
+        <li>
+          <a href="../64-specialists/operator.html">Operators</a>
+        </li>
+        <li>
+          <a href="../64-specialists/manager.html">Managers</a>
+        </li>
+        <li>
+          <a href="../64-specialists/descriptor.html">Descriptor settings</a>
+        </li>
+        <li>
+          <a href="../64-specialists/modifiers.html">Every ability</a>
+        </li>
+      </ul>
+    </section>
+  </nav>
+
+  <main id="main">
+      <div class="page-head">
+        <p class="eyebrow">The land</p>
+        <h1>Streams, ponds and drainage</h1>
+<p class="lede">Build a whole water system that drains, with one unbroken bed per stream, ponds that spill into their outlets, road crossings that do not break the water, and checks that catch what a passing test misses.</p>      </div>
+      <article class="prose"><p><a href="water.html">Rivers, lakes and waterfalls</a> covers the water object itself. This
+page is about the system: which water exists, where it comes from, where it goes,
+and what the ground has to do so the answer looks like nature and not like a
+drawing.</p>
+<p>Every rule here came from a failure on a real map, mostly a mountain valley map
+built with an AI agent in November and December 2026. Each one says what to do,
+how to check it, and what went wrong without it. The numbers were measured in
+the maps&rsquo; files. Most results were then judged in the editor. Unless a section
+says otherwise, they were not confirmed by driving the map in the game.</p>
+<h2 id="work-in-this-order">Work in this order<a class="headerlink" href="#work-in-this-order" title="Permanent link">#</a></h2>
+<ol>
+<li><strong>Ground.</strong> The channel, the pond basin, the outlet.</li>
+<li><strong>Bed paint.</strong> Pebbles, rock or dirt along the bed.</li>
+<li><strong>Wetness.</strong></li>
+<li><strong>Water objects, last.</strong></li>
+</ol>
+<p>Water laid before its bed exists has nothing to sit in, and a pond laid on bare
+grass with no bed paint and no wetness reads as a stain, not a pond. On one map
+four ponds were plain water sheets on grass and four more were half painted;
+every one had to be revisited. <span class="prov prov-unver">measured</span></p>
+<p>A water feature is finished only when it has a visible channel, bed paint, and
+water, and the paint of anything you undid nearby has been cleared. Do not call a
+stream &ldquo;written&rdquo; with one of the three missing.</p>
+<h2 id="decide-which-water-exists">Decide which water exists<a class="headerlink" href="#decide-which-water-exists" title="Permanent link">#</a></h2>
+<p>Do this before you cut, paint or place anything.</p>
+<ul>
+<li>One main creek or river, and a few tributaries that drain enough land to run
+  all year.</li>
+<li>Lakes, and only the ponds that <strong>something feeds</strong>. A hollow with almost no
+  land draining into it stays dry.</li>
+<li>Pools only on a stream you are keeping.</li>
+<li>No scraps. A piece of water as wide as it is long, strung along a line, is a
+  row of squares in the editor.</li>
+</ul>
+<p>One rule of thumb that worked: keep a tributary that drains about 30 acres
+(12 ha) or more, or that leaves a kept lake; keep a pond whose catchment is at
+least 3.7 acres (1.5 ha) and twelve times the pond&rsquo;s own area.
+<span class="prov prov-unver">measured</span> These are one map&rsquo;s thresholds, not
+engine limits. The point is to have a rule and apply it before building.</p>
+<p>Look for the <strong>natural source</strong> first: a closed hollow that makes a pond with an
+outlet, or a real gully. A spring placed from a plan, on ground that gives no
+reason for it, is the feature most likely to be rejected on sight.</p>
+<div class="admonition warning">
+<p class="admonition-title">A drainage trace on a smooth slope is not a stream</p>
+<p>A flow-routing tool will draw a line straight down any hillside. Drop a
+reach that has no valley: if the ground on both sides is less than 1 ft
+(0.3 m) above the line at 33 to 66 ft (10 to 20 m) out, on a slope steeper
+than about 4 percent, nothing holds water there. One generated stream ran
+straight down an open mountainside out of a lake; the valley test removed
+2.5 mi (4.1 km) of such lines and kept 1.9 mi (3.0 km).
+<span class="prov prov-unver">measured</span></p>
+</div>
+<h2 id="land-falls-the-way-water-flows">Land falls the way water flows<a class="headerlink" href="#land-falls-the-way-water-flows" title="Permanent link">#</a></h2>
+<p>Before shaping ground near water, ask whether it would happen in nature, and
+how. Then measure it.</p>
+<ul>
+<li>Ground beside a creek only goes <strong>down</strong> in the direction the creek flows.</li>
+<li>Mountains stand beside a valley, never across it.</li>
+<li>Water goes around a rise. It does not climb it, and it does not start from
+  nothing.</li>
+</ul>
+<p><strong>How to check.</strong> Print the ground height along the <strong>whole</strong> line, source to
+mouth, and along both rims of a canyon. Find the one thing that cannot be
+natural and say it in a sentence before you change anything. Repeat the check on
+every waterway after any pass that builds hills or mountains.</p>
+<p><strong>What goes wrong.</strong> A ridge from a mountain-building pass lay across a canyon,
+1,100 to 1,500 ft (340 to 460 m) inside the map border and roughly 670 to 810 ft
+(205 to 247 m) above the canyon floor. Five rounds of fixes reshaped the first
+1,000 ft (300 m) at the border instead, because nobody had measured along the
+whole canyon. <span class="prov prov-unver">measured</span></p>
+<p>To remove a hill that should not be there, <strong>scale its height</strong> above a smooth
+trend surface. That keeps every spur and makes no new edge. Digging new slopes
+left straight scarps, and smoothing left bald patches.</p>
+<h2 id="every-stream-is-one-unbroken-bed">Every stream is one unbroken bed<a class="headerlink" href="#every-stream-is-one-unbroken-bed" title="Permanent link">#</a></h2>
+<p>A stream has <strong>one bed and one ribbon of bed paint from its first point to its
+last.</strong> Not a bed where a channel happened to exist already.</p>
+<p><strong>What goes wrong.</strong> A tool kept only the reaches that already had a channel
+able to hold water and dropped the rest as &ldquo;left dry&rdquo;, 1.0 to 1.4 mi (1.6 to
+2.2 km) of them. The terrain cut and the bed paint both followed the kept
+pieces, so every dropped reach became a gap of plain grass between two bits of
+bed. In the editor the streams looked cut to pieces and blocked by dams. The
+flow test passed the whole time, because it only asked whether a downhill path
+existed. <span class="prov prov-unver">measured</span></p>
+<p><strong>How to do it.</strong></p>
+<ol>
+<li>Keep <strong>one</strong> list of stream lines and build everything from it: the cut, the
+   paint and the water. On the map above, three tools held three different ideas
+   of where a stream was, and the paint was drawn from a list two versions old.</li>
+<li>Sample the ground along each line every 3 ft (1 m).</li>
+<li>Fit the bed profile: the profile closest to the existing ground that <strong>never
+   rises</strong> downstream. A pit gets partly filled and a rise partly cut, whichever
+   moves less earth. This is an isotonic fit; a plain running minimum instead
+   cuts a canal through every rise.</li>
+<li>Ponds and lakes keep their level. The bed meets them at the water surface.</li>
+<li>Cut the bed as a broad dip with banks that steepen away from it, and let the
+   width wander. Cap the cut; 13 ft (4 m) was the cap used. Never drop a reach
+   for having no channel. Make the channel.</li>
+<li>Save the bed as one continuous ribbon per stream and paint from that ribbon.</li>
+</ol>
+<p><strong>The two tests.</strong> A stream is done only when both pass along the whole line,
+and you print both numbers:</p>
+<ul>
+<li><strong>The bed never rises.</strong> Test each run between ponds separately, since a
+  stream may enter a pond below its surface. The result on 6.2 mi (9.9 km) of
+  bed: no rise over 3 in (0.08 m).</li>
+<li><strong>The paint has no bare run.</strong> Zero bare points on the same 6.2 mi.</li>
+</ul>
+<p><span class="prov prov-unver">measured</span></p>
+<div class="admonition warning">
+<p class="admonition-title">A hollow on the line is a dam unless you asked for a lake</p>
+<p>A drainage tool that classes every hollow deeper than some limit as a
+&ldquo;lake&rdquo; will leave a closed pit beside the creek and call the stream
+connected. One such pit was 14 ft (4.4 m) deep against a canyon wall. Cut
+the sill of a shallow hollow so the stream runs through; keep a deep one
+only as a real lake with an outlet at its spill point.
+<span class="prov prov-unver">measured</span></p>
+</div>
+<p>Runoff lines painted as bare earth on hillsides read as old, abandoned creek
+beds. Paint beds only along the streams you kept.</p>
+<h3 id="do-not-route-on-smoothed-ground">Do not route on smoothed ground<a class="headerlink" href="#do-not-route-on-smoothed-ground" title="Permanent link">#</a></h3>
+<p>Trace the course on the raw ground. A course traced on ground smoothed over
+26 ft (8 m), with the water set to the running minimum along it, cut more than
+3 ft (1 m) deep through the land on 39 percent of its length, 24 ft (7.4 m) at
+worst: canals with walls. <span class="prov prov-unver">measured</span></p>
+<h2 id="copy-the-channel-from-a-surveyed-creek">Copy the channel from a surveyed creek<a class="headerlink" href="#copy-the-channel-from-a-surveyed-creek" title="Permanent link">#</a></h2>
+<p>A channel made by a formula looks like a thumb dragged through mud: one
+cross-section the whole way, the same on both sides, a flat floor 50 to 65 ft
+(15 to 20 m) wide, full depth from the first yard, and a round end. Three
+formula repairs in one day drew pads and comb lines and were all discarded.
+<span class="prov prov-unver">measured</span></p>
+<p>Take the channel from a real creek instead. See <a href="real-terrain.html">real-world
+terrain</a> for getting lidar survey data at 3 ft (1 m)
+resolution.</p>
+<ol>
+<li><strong>Pick a source creek</strong> in that lidar, on ground like your map&rsquo;s. The one that
+   worked was about 0.7 mi (1,126 m) long at a 6 percent grade, with a channel
+   about 4 ft (1.25 m) deep. A second creek at a 1 percent grade was too messy
+   to use.</li>
+<li><strong>Isolate the channel.</strong> Stretch a &ldquo;skin&rdquo; over the survey that bridges
+   anything narrower than about 52 ft (16 m): a morphological closing, lightly
+   blurred. Skin minus survey is the channel&rsquo;s depth, with the hillside removed.</li>
+<li><strong>Straighten it into a strip.</strong> Walk the creek&rsquo;s line, slide each station onto
+   the deepest point, and sample the depth across it, 72 ft (22 m) each side.
+   The result is an image: distance along the creek by distance across it.</li>
+<li><strong>Close the old groove</strong> on your map with a wider skin, about 92 ft (28 m),
+   then put back the land&rsquo;s own fine roughness, copied from nearby ground, so
+   the filled strip is not smoother than its surroundings.</li>
+<li><strong>Lay the strip along each stream line</strong> and subtract it from the ground.
+   Start at a random place along the strip, and flip it left to right at random,
+   so no two streams match.</li>
+<li><strong>Scale small streams both ways.</strong> A small stream gets the same channel
+   narrower and shallower by the same factor.</li>
+<li><strong>Grow the head from nothing.</strong> At a stream&rsquo;s first point the channel has no
+   depth. It reaches full size over 160 to 460 ft (50 to 140 m).</li>
+<li><strong>Even the bed.</strong> A real creek has pools, and a pool followed by a rise puts
+   water under the ground. Run the never-rising fit from the section above, run
+   by run between ponds.</li>
+<li><strong>Clear old bed paint and wetness</strong> on the ground you moved, then repaint from
+   the new ribbon.</li>
+</ol>
+<p>Leave ponds, lakes and any real surveyed canyon alone, and fade the cut to zero
+as it approaches them.</p>
+<div class="admonition warning">
+<p class="admonition-title">Three traps in this method</p>
+<ul>
+<li>Close the <strong>real ground</strong> in a crop around the stream. Closing a masked
+  copy draws a wall around the band.</li>
+<li>On a <strong>new</strong> line there is no old groove to close. Skinning it anyway
+  smoothed real gullies over by 10 ft (3 m).</li>
+<li>Any per-station correction must be smoothed along the stream, or it draws
+  tick marks across the bed.</li>
+</ul>
+</div>
+<p>Streams shorter than about 330 ft (100 m) came out as a smeared pad and were
+left alone. <span class="prov prov-unver">measured</span></p>
+<p>A mouth follows the same principle: keep the real ground&rsquo;s shape. A mouth cut as a uniform trench with 32-degree
+banks looks machine-dug. What read as natural: route along the lowest existing
+ground, then <strong>lower that ground</strong> by a broad dip, so the real hummocks keep
+their shape. The banks came out at a median of 3.8 degrees.
+<span class="prov prov-unver">measured</span></p>
+<h3 id="look-at-a-real-place-beside-yours">Look at a real place beside yours<a class="headerlink" href="#look-at-a-real-place-beside-yours" title="Permanent link">#</a></h3>
+<p>Numbers alone miss shape. A side-by-side of real plateau streams against a
+generated set showed the real ones cut a median 7.5 ft (2.3 m) into the land and
+157 ft (48 m) wide at 7 ft (2 m) above the bed. The generated ones sat 52 ft
+(15.8 m) deep and 33 ft (10 m) wide: V-shaped trenches.
+<span class="prov prov-unver">measured</span></p>
+<p>Reach type follows slope (Montgomery and Buffington, 1997): pool and riffle
+below 1.5 percent, plane bed from 1.5 to 3, step and pool from 3 to 6.5, cascade
+above 6.5.</p>
+<h2 id="stream-heads-start-as-a-thread">Stream heads start as a thread<a class="headerlink" href="#stream-heads-start-as-a-thread" title="Permanent link">#</a></h2>
+<p>A stream that does not leave a pond starts as a thread of water at the top of
+its own valley.</p>
+<ul>
+<li><strong>Start at the top of the valley.</strong> Six streams began 525 to 1,836 ft (160 to
+  560 m) below the top of their valley, with empty streambed above the first
+  water. <span class="prov prov-unver">measured</span></li>
+<li><strong>Taper the paint.</strong> The bed takes about 300 ft (90 m) to reach full width.
+  The margins, the wet reach and the bank dirt, shrink with it, so nothing
+  rounds off past the tip. A head that ended in a blunt 30 ft (9 m) pebble cap
+  was rejected.</li>
+<li><strong>Taper the water.</strong> About 3 in (0.08 m) deep at the spring, the full 1 ft
+  (0.3 m) from about 660 ft (200 m) down.</li>
+<li><strong>Cap the width near the head.</strong> On open ground a seep finds no bank, and a
+  width measured &ldquo;to the bank&rdquo; came out 30 to 45 ft (9 to 14 m) wide.</li>
+<li><strong>A pond outlet does not taper.</strong> It leaves the pond at full size.</li>
+<li>Keep heads at least 100 ft (30 m) from any road.</li>
+</ul>
+<p>Draw every head close up and look at it before calling it done.</p>
+<h2 id="place-water-from-the-bed-up">Place water from the bed up<a class="headerlink" href="#place-water-from-the-bed-up" title="Permanent link">#</a></h2>
+<p>With the bed in place, the water is one River per stream, from its first point
+to its last. Only a real waterfall splits it; see
+<a href="water.html#waterfalls-are-two-rivers">waterfalls</a>.</p>
+<ol>
+<li>At each point along the line, read the <strong>lowest ground across the channel</strong>
+   from the saved terrain.</li>
+<li>Add the water depth; 1 ft (0.3 m) is a good stream depth.</li>
+<li>Fill from downstream so the level <strong>never rises</strong> going down and a pool
+   stands at the level of its own sill.</li>
+<li>At a lake the level meets the lake&rsquo;s level.</li>
+<li>Find the bank on each side: where the ground first stands 6 in (0.15 m) above
+   the water. Put the point midway between the banks and make it as wide as
+   bank to bank, plus a little to tuck under the shore.</li>
+<li>A point about every 20 ft (6 m) is enough on even ground. Where the level
+   drops more than 3 ft in 20 ft (1 m in 6 m), add points about every 7 ft
+   (2 m), so the sheet follows the steps.</li>
+</ol>
+<p>Report two numbers per stream: the length with <strong>no bank</strong> in reach, and the
+length where the <strong>bed is not under the water</strong>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Width is to the shore, not to the far shore</p>
+<p>The water must touch the shore on both sides; a point narrower than the
+channel leaves dry ground inside the banks. But a strip sized to the
+<em>farther</em> shore came out 72 to 82 ft (22 to 25 m) wide on creeks 3 to 10 ft
+(1 to 3 m) wide and hung in the air on every cross-slope. Set the level from
+the bed up, then the width from that level.
+<span class="prov prov-unver">measured</span></p>
+</div>
+<p>Never carry an old water profile onto a new line. It stood 13 to 30 ft (4 to
+9 m) over the new bed. <span class="prov prov-unver">measured</span></p>
+<p>A long steep reach is a cascade, not a waterfall. Cutting one out as a &ldquo;fall&rdquo;
+left a stream dry for 310 ft (95 m), with the water starting abruptly below.
+<span class="prov prov-unver">measured</span> Keep water on it with closely
+spaced points, or treat it as described under
+<a href="water.html#repairing-rivers-that-are-already-there">repairing rivers</a>. Which
+reads better in the game is not settled.</p>
+<h2 id="a-stream-joins-a-lake-only-through-deep-water">A stream joins a lake only through deep water<a class="headerlink" href="#a-stream-joins-a-lake-only-through-deep-water" title="Permanent link">#</a></h2>
+<p>A stream, channel, delta branch or pond outlet is connected to a lake only when
+water <strong>at least about 1 ft (0.3 m) deep</strong> joins it, cell to cell, to the open
+lake.</p>
+<p>&ldquo;The line reaches lake level&rdquo; is not the same thing. A film of water over a rim
+reads as a dam.</p>
+<p><strong>The test.</strong></p>
+<ol>
+<li>Compute water depth everywhere: water level minus ground.</li>
+<li>Mark every cell at least 1 ft (0.3 m) deep.</li>
+<li>Take the connected group of marked cells that holds the lake&rsquo;s deepest cell.</li>
+<li>Every channel line, from the point where its own bed is 1 ft under the
+   surface, must lie inside that group all the way to its end.</li>
+</ol>
+<p>Carry channels <strong>through</strong> shore fingers and delta fronts into water deeper than
+their own bed.</p>
+<p><strong>What goes wrong.</strong> Twice in one hour, stream mouths and then delta branches
+stopped short of a lake. The first ended at the tips of thin lake-level shore
+fingers, 190 to 550 ft (57 to 168 m) from open water, in 0 to 4 in (0 to 10 cm)
+of water. The second ended behind a rim up to 1.3 ft (0.4 m) high across every
+branch. Both passed a &ldquo;touches lake level&rdquo; check.
+<span class="prov prov-unver">measured</span></p>
+<h2 id="no-hanging-streams-shelves-that-spill">No hanging streams: shelves that spill<a class="headerlink" href="#no-hanging-streams-shelves-that-spill" title="Permanent link">#</a></h2>
+<p>A short stream that starts and ends within about 100 ft (30 m) on a slope,
+touching no other water, does not exist in nature unless it seeps out of the
+ground and back in. Judge a stream by <strong>where both ends go</strong>, not only by its
+own bed.</p>
+<p>Real landscapes are often a series of weathered shelves, each dropping into the
+next. So the fix is in the ground:</p>
+<ul>
+<li><strong>Fill shallow pits.</strong></li>
+<li><strong>Breach low lips</strong> with a cut that has a depth cap.</li>
+<li><strong>Keep deep hollows as lakes</strong> that spill over their lip onto the next shelf
+  down.</li>
+</ul>
+<p>Reading the ground is not enough. A water tool has to be allowed to make the
+ground drain.</p>
+<div class="admonition warning">
+<p class="admonition-title">Count closed hollows before and after any erosion pass</p>
+<p>On one map, 186 rivers had a median length of 148 ft (45 m); 80 were under
+100 ft (30 m), and the low end of 51 touched no water and not the map edge.
+The ground under them held 1,771 closed hollows deeper than 1 ft (0.3 m),
+147 of them deeper than 10 ft (3 m), the deepest 78 ft (24 m). Before an
+erosion and weathering pass there had been 538: the pass tripled them. Run
+a drainage check after every such pass and report both counts.
+<span class="prov prov-unver">measured, December 2026</span></p>
+</div>
+<h2 id="ponds-and-their-outlets">Ponds and their outlets<a class="headerlink" href="#ponds-and-their-outlets" title="Permanent link">#</a></h2>
+<h3 id="the-level-is-the-spill-level">The level is the spill level<a class="headerlink" href="#the-level-is-the-spill-level" title="Permanent link">#</a></h3>
+<p>A lake or pond stands at the level of the lowest point on its rim. On one map 21
+of 39 lakes had been set below their hollow&rsquo;s rim, by up to 19 ft (5.7 m), so
+every outlet had to be cut through a rim; another lake stood 2.3 ft (0.7 m)
+<em>above</em> its own spill point. <span class="prov prov-unver">measured</span></p>
+<ul>
+<li>A pond with an outlet: water a couple of inches (0.05 m) under the spill
+  level.</li>
+<li>A closed pond with no outlet: about 1.3 ft (0.4 m) under it.</li>
+</ul>
+<h3 id="give-a-pond-its-obvious-outlet">Give a pond its obvious outlet<a class="headerlink" href="#give-a-pond-its-obvious-outlet" title="Permanent link">#</a></h3>
+<p>If a stream head sits just below a pond, the pond drains into it. A drainage
+model will miss this when a low sill lies between them: one pond was left as
+&ldquo;overflows only in a wet spring&rdquo; with a stream starting 377 ft (115 m) below it,
+because of a 5 ft (1.6 m) sill. <span class="prov prov-unver">measured</span></p>
+<ol>
+<li><strong>Start where the drainage route last leaves the water.</strong> Of 23 outlets
+   started at the first rim crossing, 19 ran back through their own lake.</li>
+<li><strong>Take the direct line</strong> from the pond&rsquo;s near edge to the stream head, and
+   let it settle into the lowest ground within about 26 ft (8 m) either side. A
+   least-cost route dipped into a second hollow and climbed 5 ft (1.5 m) out of
+   it.</li>
+<li><strong>Notch the sill, and only the sill.</strong> The bed starts 1 ft (0.3 m) below the
+   pond&rsquo;s water and keeps falling, at least 0.4 percent. Cut only where the
+   ground stands above that line. Past the sill the ground falls by itself.</li>
+<li><strong>Cut the channel at full size</strong> from the pond, paint its bed, and join it to
+   the stream so the two are one line.</li>
+<li><strong>Keep the pond&rsquo;s water where it stood.</strong></li>
+</ol>
+<p>Skip an &ldquo;outlet&rdquo; whose receiving water is higher than the lake; that is an
+inflow. An outlet with a mean grade over 25 percent needs a designed waterfall,
+not a channel. <span class="prov prov-unver">measured</span></p>
+<h3 id="water-sheet-mistakes">Water sheet mistakes<a class="headerlink" href="#water-sheet-mistakes" title="Permanent link">#</a></h3>
+<p>A pond is a flat River: one plain rectangle at one level, as in
+<a href="water.html#a-lake-is-a-bowl-not-a-wide-river">A lake is a bowl</a>.</p>
+<div class="admonition danger">
+<p class="admonition-title">After you cut an outlet, the pond&rsquo;s outline has a hole in it</p>
+<p>&ldquo;All ground below the pond&rsquo;s level&rdquo; used to be the pond. With a notch cut,
+that ground runs out through the notch and down the whole valley. One pond
+came out at 858 acres (347 ha): a sheet of water over the map. Separate the
+pond from its notch before sizing the sheet. The notch is narrow, so
+eroding the mask by about 20 ft (6 m) and growing it back parts them.
+Refuse to place any pond whose mask is several times its planned area.
+<span class="prov prov-unver">measured</span></p>
+</div>
+<ul>
+<li><strong>Stray water.</strong> A rectangle over an irregular pond also covers other low
+  ground nearby and shows water where there is no pond. Count the cells inside
+  the rectangle that are under the pond&rsquo;s level but outside the pond. If there
+  are many, split the pond along its long axis into two rectangles at the same
+  level and check again. Whether overlapping sheets at one height always draw
+  cleanly in the game was assumed, not tested.</li>
+<li><strong>The lake sheet over the outlet.</strong> A flat lake sheet reaches past the shore.
+  Lower the ground under it for a channel head and the lake &ldquo;overflows&rdquo; there.
+  Never cut under a lake or pond sheet; trim the stream&rsquo;s head to the edge of
+  the sheet.</li>
+<li><strong>Moats.</strong> Because the sheet is drawn past the shore, shaping banks measured
+  from the sheet&rsquo;s edge digs a moat around the lake. Measure from the real
+  shoreline, where ground meets the water level.</li>
+<li><strong>Bare ponds.</strong> Every pond gets a wet dirt bed and a pebble rim. Only add
+  paint; do not wipe what is there.</li>
+</ul>
+<h2 id="where-a-road-crosses-a-stream">Where a road crosses a stream<a class="headerlink" href="#where-a-road-crosses-a-stream" title="Permanent link">#</a></h2>
+<p>Load every road before planning any water. Roads are overlay files, and their
+points are spline points; see <a href="roads.html">roads</a>. No stream head within 100 ft
+(30 m) of a road, no ground change under a road band, no bed paint or wetness on
+it.</p>
+<p><strong>What goes wrong.</strong> A channel-carving tool with no road check cut a stream
+10 ft (3.1 m) deep through a road. A stream head was started on a dirt road and
+ran across a highway. A roadside ditch and &ldquo;culvert&rdquo; was rebuilt three times and
+looked worse each time. <span class="prov prov-unver">measured</span></p>
+<p>Decide at each crossing: culvert, ford, or bridge. Then build that one.</p>
+<h3 id="culvert">Culvert<a class="headerlink" href="#culvert" title="Permanent link">#</a></h3>
+<ul>
+<li>Under a road, the &ldquo;lowest ground across the channel&rdquo; is the road itself. Read
+  as a sill, it backed water up 5.7 ft (1.7 m) over a roadside ditch, above the
+  highway surface. Through a culvert, run the bed level <strong>straight from inlet to
+  outlet</strong> and ignore the road between.</li>
+<li>Lay no water under the road. The stream becomes two Rivers, one ending at the
+  inlet and one starting at the outlet.</li>
+<li>Place the culvert model. A culvert that exists only as a note in a plan leaves
+  the water stopping on each side of the road for no visible reason.</li>
+</ul>
+<p>See <a href="water.html#when-the-channel-goes-under-a-road">the culvert notes on the water page</a>.</p>
+<h3 id="ford">Ford<a class="headerlink" href="#ford" title="Permanent link">#</a></h3>
+<p>A ford is the road dipping to a wide, shallow crossing with the stream running
+over it as <strong>one unbroken strip of water</strong>.</p>
+<ol>
+<li>Find where the road&rsquo;s line crosses the channel, and the bed height there.
+   That height is the shelf level. Setting it lower cut 7 ft (2.1 m) into the
+   bed above the ford.</li>
+<li>Build a <strong>level gravel shelf</strong> along the road line across the channel, about
+   26 ft (8 m) wide.</li>
+<li>Fill the shelf&rsquo;s low side level.</li>
+<li>Cut the stream bed <strong>above</strong> the shelf down to arrive level with it. Cut
+   only, and stop where the cut meets the existing bed.</li>
+<li>Ease <strong>only the foot of each bank</strong> along the road line. Full-length approach
+   ramps cut 10 ft (3 m) into the side hill; in a ravine a ford ramp cut an
+   11 ft (3.4 m) step into the ravine wall.</li>
+<li>Paint gravel and wetness on the shelf.</li>
+<li>Remove the crossing&rsquo;s culvert entry from your stream list and place the water
+   again as one strip. Check the water depth over the shelf and the steepness of
+   both approaches.</li>
+</ol>
+<p><span class="prov prov-unver">measured in files; not driven in the game</span></p>
+<h2 id="keep-buildings-and-props-out-of-creek-beds">Keep buildings and props out of creek beds<a class="headerlink" href="#keep-buildings-and-props-out-of-creek-beds" title="Permanent link">#</a></h2>
+<p>A creek bed made this way is terrain and paint. It is not a model or an overlay,
+and a map can have beds where no River object has been placed. No object check
+sees it.</p>
+<p>Before placing any building, lot, road, fence or prop:</p>
+<ol>
+<li>Load the bed outline: the bed ribbon you saved, plus the pebble paint near it.
+   On a map without a saved ribbon, find the equivalent water layer first.</li>
+<li>Keep lots 20 ft (6 m) or more from that outline and lanes 16 ft (5 m).</li>
+<li>No fords or crossings unless you planned one or a bridge model is placed.</li>
+<li>Never level or fill ground inside a bed.</li>
+<li>Draw the placement plan <strong>over the water outline</strong> and look at it.</li>
+</ol>
+<p><strong>What goes wrong.</strong> A generated town put four homes, sheds and two lanes on a
+creek along the edge of its terrace, and the lot leveling then filled the bed
+under them. The checks covered roads, fences and models and all passed.
+<span class="prov prov-unver">measured, December 2026</span> See also
+<a href="../30-dressing/models.html">placing models</a>.</p>
+<h2 id="look-at-the-whole-result-before-calling-it-done">Look at the whole result before calling it done<a class="headerlink" href="#look-at-the-whole-result-before-calling-it-done" title="Permanent link">#</a></h2>
+<p>Numeric checks on pieces pass while the whole is nonsense. On one day every
+check passed and four gross faults were found in the editor within minutes: a
+stream head on a road, two &ldquo;connectors&rdquo; running sideways along a lakeshore so
+they read as one river bypassing the lake, a stream turned away from its old
+mouth with the old groove half filled, and a roadside ditch rebuilt three times.
+<span class="prov prov-unver">measured, December 2026</span></p>
+<ul>
+<li><strong>Render an overview of the whole changed area</strong>, with flow arrows, the roads
+  and the water outline, and look at it. Ask: would water do this?</li>
+<li><strong>Draw close-ups</strong> of every head, mouth, outlet and crossing.</li>
+<li><strong>Judge terrain and paint in the built editor view.</strong> Rebuild the terrain
+  first; an orange checker pattern means it has not been built. Try one small
+  sample before a map-wide run.</li>
+<li><strong>A second failure at the same spot means stop.</strong> Ask whether the feature
+  belongs there. Do not tune it a third time.</li>
+<li><strong>Moving an existing stream&rsquo;s course or mouth</strong> is a decision about that exact
+  spot. Look at it close up before and after.</li>
+<li><strong>Undo restores the saved cells from a backup.</strong> Do not rebuild. An undo must
+  clear the paint too, not only the heights: rock paint from an undone ditch
+  stayed on a dirt road.</li>
+<li><strong>Anchor every repair on clean ground.</strong> A limit, fade or smoothing measured
+  from damaged ground lets the damage through. Use the ground from before the
+  bad pass.</li>
+<li><strong>Some passes must not be run twice.</strong> A step that cuts or extends will cut or
+  extend again. Know which of your steps converge and which do not.</li>
+</ul>
+<h2 id="tools">Tools<a class="headerlink" href="#tools" title="Permanent link">#</a></h2>
+<p>The public toolkit has <code>paint_river.py</code> and <code>shape_river.py</code>, described on the
+<a href="water.html#ask-ai-for-measurements-not-reassurance">water page</a>. The methods on
+this page, the unbroken-bed fit, the surveyed channel, the deep-water join test,
+the pond outlet and the ford, were done with scripts written for one map and are
+not in the public toolkit. The steps above are complete enough to rebuild them.</p></article>
+
+      <nav class="seq" aria-label="Previous and next page">
+<a class="seq-prev" href="../20-land/water.html"><span>Previous</span>Rivers, lakes and waterfalls</a><a class="seq-next" href="../20-land/real-terrain.html"><span>Next</span>Using real-world terrain</a>      </nav>
+  </main>
+
+  <aside class="onthispage" aria-label="On this page">
+    <p>On this page</p>
+    <div class="toc">
+<ul>
+<li><a href="#work-in-this-order">Work in this order</a></li>
+<li><a href="#decide-which-water-exists">Decide which water exists</a></li>
+<li><a href="#land-falls-the-way-water-flows">Land falls the way water flows</a></li>
+<li><a href="#every-stream-is-one-unbroken-bed">Every stream is one unbroken bed</a><ul>
+<li><a href="#do-not-route-on-smoothed-ground">Do not route on smoothed ground</a></li>
+</ul>
+</li>
+<li><a href="#copy-the-channel-from-a-surveyed-creek">Copy the channel from a surveyed creek</a><ul>
+<li><a href="#look-at-a-real-place-beside-yours">Look at a real place beside yours</a></li>
+</ul>
+</li>
+<li><a href="#stream-heads-start-as-a-thread">Stream heads start as a thread</a></li>
+<li><a href="#place-water-from-the-bed-up">Place water from the bed up</a></li>
+<li><a href="#a-stream-joins-a-lake-only-through-deep-water">A stream joins a lake only through deep water</a></li>
+<li><a href="#no-hanging-streams-shelves-that-spill">No hanging streams: shelves that spill</a></li>
+<li><a href="#ponds-and-their-outlets">Ponds and their outlets</a><ul>
+<li><a href="#the-level-is-the-spill-level">The level is the spill level</a></li>
+<li><a href="#give-a-pond-its-obvious-outlet">Give a pond its obvious outlet</a></li>
+<li><a href="#water-sheet-mistakes">Water sheet mistakes</a></li>
+</ul>
+</li>
+<li><a href="#where-a-road-crosses-a-stream">Where a road crosses a stream</a><ul>
+<li><a href="#culvert">Culvert</a></li>
+<li><a href="#ford">Ford</a></li>
+</ul>
+</li>
+<li><a href="#keep-buildings-and-props-out-of-creek-beds">Keep buildings and props out of creek beds</a></li>
+<li><a href="#look-at-the-whole-result-before-calling-it-done">Look at the whole result before calling it done</a></li>
+<li><a href="#tools">Tools</a></li>
+</ul>
+</div>
+
+  </aside>
+
+</div>
+
+<footer class="sitefoot">
+  <p>
+    A community guide to building maps for <em>Expeditions: A MudRunner Game</em>.
+    Not affiliated with or endorsed by Saber Interactive. Facts here are checked
+    against the editor's own type schema and against working maps; where a claim has
+    not been proven in a running game it says so.
+  </p>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById("theme");
+  btn.addEventListener("click", function () {
+    var cur = root.getAttribute("data-theme");
+    if (!cur) {
+      cur = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    var next = cur === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+
+  var menu = document.getElementById("menu");
+  var side = document.getElementById("sidebar");
+  menu.addEventListener("click", function () {
+    var open = side.classList.toggle("open");
+    menu.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+
+  var q = document.getElementById("q");
+  var out = document.getElementById("results");
+  var idx = null;
+
+  function load() {
+    if (idx) return Promise.resolve(idx);
+    return fetch("../search.json").then(function (r) { return r.json(); })
+      .then(function (j) { idx = j; return j; });
+  }
+  q.addEventListener("focus", load);
+
+  function score(page, terms) {
+    var t = page.t.toLowerCase(), s = (page.s || "").toLowerCase(), x = (page.x || "").toLowerCase();
+    var total = 0;
+    for (var i = 0; i < terms.length; i++) {
+      var k = terms[i];
+      if (!k) continue;
+      var hit = 0;
+      if (t.indexOf(k) > -1) hit += 12;
+      if (s.indexOf(k) > -1) hit += 4;
+      if (x.indexOf(k) > -1) hit += 1;
+      if (!hit) return 0;          // every term must appear somewhere
+      total += hit;
+    }
+    return total;
+  }
+
+  function render(list) {
+    if (!list.length) {
+      out.innerHTML = '<p class="nohit">Nothing matched. Try a shorter word.</p>';
+      out.hidden = false;
+      return;
+    }
+    out.innerHTML = list.map(function (p) {
+      return '<a href="../' + p.u + '"><strong>' + p.t + '</strong>' +
+             '<em>' + p.p + '</em>' + (p.s ? '<span>' + p.s + '</span>' : '') + '</a>';
+    }).join("");
+    out.hidden = false;
+  }
+
+  q.addEventListener("input", function () {
+    var v = q.value.trim().toLowerCase();
+    if (v.length < 2) { out.hidden = true; return; }
+    load().then(function (pages) {
+      var terms = v.split(/\s+/);
+      var hits = pages.map(function (p) { return { p: p, n: score(p, terms) }; })
+                      .filter(function (h) { return h.n > 0; })
+                      .sort(function (a, b) { return b.n - a.n; })
+                      .slice(0, 8)
+                      .map(function (h) { return h.p; });
+      render(hits);
+    });
+  });
+
+  document.addEventListener("click", function (e) {
+    if (!out.contains(e.target) && e.target !== q) out.hidden = true;
+  });
+  q.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { out.hidden = true; q.blur(); }
+  });
+})();
+</script>
+
+
+<script>
+/* Keep the sidebar where the reader left it.
+   Every page is its own HTML file, so the nav is re-created on each
+   navigation and starts at the top. Scrolling back down to pick the next
+   module makes a 14-page appendix tedious. Persist the offset for the tab. */
+(function () {
+  var nav = document.getElementById('sidebar');
+  if (!nav) return;
+  var KEY = 'guide.sidebar.scroll';
+  try {
+    var saved = sessionStorage.getItem(KEY);
+    if (saved !== null) nav.scrollTop = parseInt(saved, 10) || 0;
+  } catch (e) {}
+  var pending = null;
+  nav.addEventListener('scroll', function () {
+    if (pending) return;
+    pending = setTimeout(function () {
+      pending = null;
+      try { sessionStorage.setItem(KEY, String(nav.scrollTop)); } catch (e) {}
+    }, 120);
+  }, {passive: true});
+  /* save immediately on the way out, so a click is never missed */
+  nav.addEventListener('click', function () {
+    try { sessionStorage.setItem(KEY, String(nav.scrollTop)); } catch (e) {}
+  }, true);
+  /* and bring the current page into view if it is off-screen */
+  var cur = nav.querySelector('a[aria-current], a.current, .current a');
+  if (cur && cur.getBoundingClientRect) {
+    var r = cur.getBoundingClientRect(), n = nav.getBoundingClientRect();
+    if (r.top < n.top || r.bottom > n.bottom) {
+      cur.scrollIntoView({block: 'center'});
+    }
+  }
+})();
+</script>
+</body>
+</html>

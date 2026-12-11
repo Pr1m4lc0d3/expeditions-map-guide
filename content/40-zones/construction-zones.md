@@ -2,7 +2,6 @@
 title: Construction zones
 part: Zones
 order: 440
-status: draft
 summary: Zones where delivering materials makes something appear, which is how bridges get built.
 ---
 
@@ -18,11 +17,24 @@ There are two ways to set one up, and they share almost everything.
 
 <span class="prov prov-doc">documented</span>
 
-!!! warning "Nothing on this page has been tested in game by this guide"
-    Everything here is from Saber's guides. Several of the fields involved are
+!!! note "What on this page has been tested"
+    **Proven in a running game:** an `objectConstruction` assignment that takes
+    a delivery of items, including a custom quest item, part deliveries, and a
+    money reward on completion (November 2026). The recipe is under
+    [A delivery that works](#a-delivery-that-works).
+
+    **Written into a custom map, not re-tested for this page:** a model that
+    changes state when the delivery is done (Model Building Settings), and
+    construction zones that carry `ZonePropertyObjectConstructionInZone`.
+
+    **Not completed in a test:** an item delivery to a construction *zone*, the
+    version without an objective. One attempt is described
+    [below](#without-an-objective-the-construction-property).
+
+    Everything else is from Saber's guides. Several of the fields involved are
     marked by Saber itself as not implemented or not finished, and that is said
-    where it applies. Treat this page as a map of the documented fields, not as a
-    proven recipe, until it has been tested.
+    where it applies. The full list of what is untested is at the
+    [end of the page](#what-has-not-been-tested).
 
 ## Without an objective: the construction property
 
@@ -44,6 +56,15 @@ the **last** required item arrives, the model it is linked to changes state.
 So by Saber's own account, the property is only known to be usable for **fuel and
 repair parts**. A construction that needs a specific item belongs in an objective.
 
+The game's scripts do contain an item branch for this prop: reading them shows
+the zone looping over `requiredItems` and calling the same delivery routine the
+assignment uses. That is a reading of the code, not a result. In the one test
+run in a game (November 2026), a zone requiring a named custom item showed the
+requirement correctly in its popup, with the item's name, its icon and 0/1, but
+counted none of that item on the truck, and the delivery was never made. The
+cause was not found. Until someone completes one, plan an item delivery as an
+assignment.
+
 Do not confuse this with `ZonePopertyObjectConstruction` (Saber's spelling), its
 parent. That one is an internal prop the game adds itself to the targets of
 `objectConstruction` assignments. Do not add it by hand.
@@ -61,8 +82,97 @@ deliver there:
   delivery is done
 - `additionalUnloadZones` and `modelPlacementZones`, described below
 
-The item-id field inside `inventory` is marked by Saber as "currently not added", so
-items are matched by `Type` alone.
+The item-id field inside `inventory` is marked by Saber as "currently not added".
+In the saved file it exists, as `invId`, and what it does was worked out in
+game; see the next section. The engine's schema also lists `electroNum`, a
+power requirement, beside `fuelNum` and `repairsNum`; it has not been tried.
+
+### A delivery that works
+
+Tested in a running game in November 2026, on a task that collects three of an
+item and delivers them to a zone.
+
+<div class="step"><div class="n">1</div><div>
+
+#### Choose the item
+
+- **The stock quest item.** Leave `invId` blank and set `Type` to 14. A blank id
+  means "the default item of this type", and type 14's default is `Quest_item`.
+  This is how the base game writes its deliveries, and it works on any install.
+- **Your own item.** Put its id in `invId`, with type 14. On an unpatched game
+  the popup is correct and the key does nothing; it needs the small game patch
+  described on
+  [Delivering a custom item](../60-custom/items.html#delivering-a-custom-item),
+  which makes it PC only.
+- **Never a type with no default item.** Such a type faults the script on the
+  key press.
+
+</div></div>
+
+<div class="step"><div class="n">2</div><div>
+
+#### Put the take and the deliver in one stage
+
+Make the `takeInventory` substage **optional** and the `objectConstruction`
+substage **required**, both in the same stage.
+
+A stage in which every substage is optional is prohibited, so a take cannot
+have a stage to itself and be skippable. And a required take can become
+impossible to close: a player who already emptied the pickup zone, or who holds
+the items from earlier, has nothing left to take. With the take optional and
+the delivery required, the stage closes when the delivery is complete however
+the items were obtained.
+
+</div></div>
+
+<div class="step"><div class="n">3</div><div>
+
+#### Name the zones without spaces
+
+Both the pickup zone and the delivery zone pass items, so their Ids use
+underscores; see the naming rule [below](#these-zones-move-items-so-the-naming-rule-applies).
+
+</div></div>
+
+<div class="step"><div class="n">4</div><div>
+
+#### Pay with `ObjectiveRewardMoney`
+
+On the stage, on the objective, or both. `ContestResultRewards` never pays.
+
+</div></div>
+
+**How to read the delivery popup.** The counter is *delivered so far / needed*,
+not what is on the truck. Arriving with all three items it reads 0/3, with a
+green "The resources are sufficient" line; that line is the truck check. After
+delivering two of three it reads 2/3 and the key offers "Deliver 1". Part
+deliveries work.
+
+**What you will still see wrong.** The popup's header and the task's title show
+the objective's raw saved name, `mod_level_<map>_<name>`. An objective has no
+separate title field, and a strings file in the map pak did not change it.
+
+**A message on completion** goes on the individual `zoneToFill` record. The
+notification on the whole assignment does not fire for `objectConstruction`.
+
+### Where the player gets the materials
+
+Fuel and repair parts come from the truck. An item has to be somewhere the
+player can load it:
+
+- a storage or loot zone on the map; see
+  [Loot, storage and airdrops](storage-zones.html)
+- a zone opened as a reward with storage props on it,
+  `ObjectiveRewardOpenZoneProperties`; see
+  [Building a story](../50-missions/building-a-story.html)
+- Headquarters, if the item has `canTakeInHq`
+
+An objective **cannot** unlock an item for crafting at the Workshop. The
+Workshop's craft list is built from each item's `craftRepairsCost` and never
+consults an unlock; `ObjectiveRewardUnlock` writes a list that only the garage,
+truck shop and trailer screens read. Read from the game's script tables in
+November 2026, not tested in game. So do not design "finish the task, then
+craft the part": hand the item over through a zone.
 
 ## Making something appear
 
@@ -155,9 +265,33 @@ into one fails the same way is <span class="prov prov-unver">unverified</span>, 
 there is no reason to risk it. Use underscores. See
 [Where everything lives](../00-start/where-things-live.html#zone-names-spaces-in-the-source-underscores-in-the-pack).
 
-## What is not known yet
+## Clearing something away
 
-- whether `requiredItems.inventory` on the construction property does anything
-- whether `additionalConstructionZones` works
+The reverse of building is a blockage that disappears when the delivery is
+made. The documented parts are an `objectConstruction` assignment followed by a
+reward that takes props off a zone, `zoneSettingsToRemove` in
+`ObjectiveRewardUpdateZoneProperties`; see [Rewards](../50-missions/rewards.html).
+The two have not been run together on a custom map by this guide.
+
+## Check it before and after the pack
+
+- `python check_objectives.py <level>` before packing: it reports a stage with
+  no required substage and a zone reference that points at nothing.
+- `python check_pack.py <Level>` after packing: it lists the zones carrying
+  `ZonePropertyObjectConstructionInZone` in the source and in the pak, and
+  says so if the pack dropped them, in which case no bridge can be built. The
+  pack has done that twice; see
+  [Packing your map](../70-shipping/packing.html#zone-properties-can-come-back-empty).
+
+## What has not been tested
+
+- an item delivery to a construction zone (`requiredItems.inventory`),
+  completed in game
+- fuel or repair parts delivered to a construction zone
+- `additionalConstructionZones` and `additionalUnloadZones`
+- `modelPlacementZones` blocking a build while a truck is inside
+- `electroNum`
 - how `ZonePropertyModelAnimationTrigger` is configured
-- the whole chain tested end to end in a running game
+- a delivery of two different items of one type in the same stage
+- a stock delivery on a game that has the custom-item patch installed
+- a model changing state, re-run from delivery to built model for this page

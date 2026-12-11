@@ -57,6 +57,9 @@
         <li>
           <a href="../00-start/downloads.html">Downloads</a>
         </li>
+        <li>
+          <a href="../00-start/building-order.html">The order to build a map in</a>
+        </li>
       </ul>
     </section>
     <section>
@@ -78,6 +81,9 @@
           <a href="../20-land/water.html">Rivers, lakes and waterfalls</a>
         </li>
         <li>
+          <a href="../20-land/streams-and-ponds.html">Streams, ponds and drainage</a>
+        </li>
+        <li>
           <a href="../20-land/real-terrain.html">Using real-world terrain</a>
         </li>
       </ul>
@@ -89,6 +95,9 @@
           <a href="../30-dressing/models.html">Models, rocks and cliffs</a>
         </li>
         <li>
+          <a href="../30-dressing/built-places.html">Built places - homes, farms, shops and towns</a>
+        </li>
+        <li>
           <a href="../30-dressing/making-models.html">Making and importing your own models</a>
         </li>
         <li>
@@ -96,10 +105,10 @@
         </li>
         <li>
           <a href="../30-dressing/fence-lines.html">Breakable fences and guardrails from a line</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../30-dressing/colour.html">Color and textures</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../30-dressing/sound.html">Music and sound</a>
         </li>
@@ -119,10 +128,10 @@
         </li>
         <li>
           <a href="../40-zones/construction-zones.html" aria-current="page">Construction zones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../40-zones/discoverability.html">Hiding and revealing zones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../40-zones/gateways.html">Gateways between maps</a>
         </li>
@@ -133,7 +142,7 @@
       <ul>
         <li>
           <a href="../50-missions/objective-system-map.html">The objective system map</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../50-missions/objectives-overview.html">Objectives in one page</a>
         </li>
@@ -347,11 +356,6 @@
         <p class="eyebrow">Zones</p>
         <h1>Construction zones</h1>
 <p class="lede">Zones where delivering materials makes something appear, which is how bridges get built.</p>      </div>
-      <div class="banner">
-        <strong>This page is draft.</strong>
-        It may be incomplete or unverified. Anything marked <em>unverified</em> has not
-        been proven in a running game.
-      </div>
       <article class="prose"><p>A construction zone is a place the player delivers materials to, after which
 something appears on the map: a bridge, a camera trap on a tree, a radio station.
 There are two ways to set one up, and they share almost everything.</p>
@@ -382,12 +386,22 @@ There are two ways to set one up, and they share almost everything.</p>
 </tbody>
 </table></div>
 <p><span class="prov prov-doc">documented</span></p>
-<div class="admonition warning">
-<p class="admonition-title">Nothing on this page has been tested in game by this guide</p>
-<p>Everything here is from Saber&rsquo;s guides. Several of the fields involved are
+<div class="admonition note">
+<p class="admonition-title">What on this page has been tested</p>
+<p><strong>Proven in a running game:</strong> an <code>objectConstruction</code> assignment that takes
+a delivery of items, including a custom quest item, part deliveries, and a
+money reward on completion (November 2026). The recipe is under
+<a href="#a-delivery-that-works">A delivery that works</a>.</p>
+<p><strong>Written into a custom map, not re-tested for this page:</strong> a model that
+changes state when the delivery is done (Model Building Settings), and
+construction zones that carry <code>ZonePropertyObjectConstructionInZone</code>.</p>
+<p><strong>Not completed in a test:</strong> an item delivery to a construction <em>zone</em>, the
+version without an objective. One attempt is described
+<a href="#without-an-objective-the-construction-property">below</a>.</p>
+<p>Everything else is from Saber&rsquo;s guides. Several of the fields involved are
 marked by Saber itself as not implemented or not finished, and that is said
-where it applies. Treat this page as a map of the documented fields, not as a
-proven recipe, until it has been tested.</p>
+where it applies. The full list of what is untested is at the
+<a href="#what-has-not-been-tested">end of the page</a>.</p>
 </div>
 <h2 id="without-an-objective-the-construction-property">Without an objective: the construction property<a class="headerlink" href="#without-an-objective-the-construction-property" title="Permanent link">#</a></h2>
 <p>Give a zone <code>ZonePropertyObjectConstructionInZone</code> and it waits for a delivery. When
@@ -437,6 +451,14 @@ the <strong>last</strong> required item arrives, the model it is linked to chang
 </table></div>
 <p>So by Saber&rsquo;s own account, the property is only known to be usable for <strong>fuel and
 repair parts</strong>. A construction that needs a specific item belongs in an objective.</p>
+<p>The game&rsquo;s scripts do contain an item branch for this prop: reading them shows
+the zone looping over <code>requiredItems</code> and calling the same delivery routine the
+assignment uses. That is a reading of the code, not a result. In the one test
+run in a game (November 2026), a zone requiring a named custom item showed the
+requirement correctly in its popup, with the item&rsquo;s name, its icon and 0/1, but
+counted none of that item on the truck, and the delivery was never made. The
+cause was not found. Until someone completes one, plan an item delivery as an
+assignment.</p>
 <p>Do not confuse this with <code>ZonePopertyObjectConstruction</code> (Saber&rsquo;s spelling), its
 parent. That one is an internal prop the game adds itself to the targets of
 <code>objectConstruction</code> assignments. Do not add it by hand.</p>
@@ -452,8 +474,87 @@ deliver there:</p>
   delivery is done</li>
 <li><code>additionalUnloadZones</code> and <code>modelPlacementZones</code>, described below</li>
 </ul>
-<p>The item-id field inside <code>inventory</code> is marked by Saber as &ldquo;currently not added&rdquo;, so
-items are matched by <code>Type</code> alone.</p>
+<p>The item-id field inside <code>inventory</code> is marked by Saber as &ldquo;currently not added&rdquo;.
+In the saved file it exists, as <code>invId</code>, and what it does was worked out in
+game; see the next section. The engine&rsquo;s schema also lists <code>electroNum</code>, a
+power requirement, beside <code>fuelNum</code> and <code>repairsNum</code>; it has not been tried.</p>
+<h3 id="a-delivery-that-works">A delivery that works<a class="headerlink" href="#a-delivery-that-works" title="Permanent link">#</a></h3>
+<p>Tested in a running game in November 2026, on a task that collects three of an
+item and delivers them to a zone.</p>
+<div class="step">
+<div class="n">1</div>
+<div>
+<h4 id="choose-the-item">Choose the item<a class="headerlink" href="#choose-the-item" title="Permanent link">#</a></h4>
+<ul>
+<li><strong>The stock quest item.</strong> Leave <code>invId</code> blank and set <code>Type</code> to 14. A blank id
+  means &ldquo;the default item of this type&rdquo;, and type 14&rsquo;s default is <code>Quest_item</code>.
+  This is how the base game writes its deliveries, and it works on any install.</li>
+<li><strong>Your own item.</strong> Put its id in <code>invId</code>, with type 14. On an unpatched game
+  the popup is correct and the key does nothing; it needs the small game patch
+  described on
+  <a href="../60-custom/items.html#delivering-a-custom-item">Delivering a custom item</a>,
+  which makes it PC only.</li>
+<li><strong>Never a type with no default item.</strong> Such a type faults the script on the
+  key press.</li>
+</ul>
+</div>
+</div>
+<div class="step">
+<div class="n">2</div>
+<div>
+<h4 id="put-the-take-and-the-deliver-in-one-stage">Put the take and the deliver in one stage<a class="headerlink" href="#put-the-take-and-the-deliver-in-one-stage" title="Permanent link">#</a></h4>
+<p>Make the <code>takeInventory</code> substage <strong>optional</strong> and the <code>objectConstruction</code>
+substage <strong>required</strong>, both in the same stage.</p>
+<p>A stage in which every substage is optional is prohibited, so a take cannot
+have a stage to itself and be skippable. And a required take can become
+impossible to close: a player who already emptied the pickup zone, or who holds
+the items from earlier, has nothing left to take. With the take optional and
+the delivery required, the stage closes when the delivery is complete however
+the items were obtained.</p>
+</div>
+</div>
+<div class="step">
+<div class="n">3</div>
+<div>
+<h4 id="name-the-zones-without-spaces">Name the zones without spaces<a class="headerlink" href="#name-the-zones-without-spaces" title="Permanent link">#</a></h4>
+<p>Both the pickup zone and the delivery zone pass items, so their Ids use
+underscores; see the naming rule <a href="#these-zones-move-items-so-the-naming-rule-applies">below</a>.</p>
+</div>
+</div>
+<div class="step">
+<div class="n">4</div>
+<div>
+<h4 id="pay-with-objectiverewardmoney">Pay with <code>ObjectiveRewardMoney</code><a class="headerlink" href="#pay-with-objectiverewardmoney" title="Permanent link">#</a></h4>
+<p>On the stage, on the objective, or both. <code>ContestResultRewards</code> never pays.</p>
+</div>
+</div>
+<p><strong>How to read the delivery popup.</strong> The counter is <em>delivered so far / needed</em>,
+not what is on the truck. Arriving with all three items it reads 0/3, with a
+green &ldquo;The resources are sufficient&rdquo; line; that line is the truck check. After
+delivering two of three it reads 2/3 and the key offers &ldquo;Deliver 1&rdquo;. Part
+deliveries work.</p>
+<p><strong>What you will still see wrong.</strong> The popup&rsquo;s header and the task&rsquo;s title show
+the objective&rsquo;s raw saved name, <code>mod_level_&lt;map&gt;_&lt;name&gt;</code>. An objective has no
+separate title field, and a strings file in the map pak did not change it.</p>
+<p><strong>A message on completion</strong> goes on the individual <code>zoneToFill</code> record. The
+notification on the whole assignment does not fire for <code>objectConstruction</code>.</p>
+<h3 id="where-the-player-gets-the-materials">Where the player gets the materials<a class="headerlink" href="#where-the-player-gets-the-materials" title="Permanent link">#</a></h3>
+<p>Fuel and repair parts come from the truck. An item has to be somewhere the
+player can load it:</p>
+<ul>
+<li>a storage or loot zone on the map; see
+  <a href="storage-zones.html">Loot, storage and airdrops</a></li>
+<li>a zone opened as a reward with storage props on it,
+  <code>ObjectiveRewardOpenZoneProperties</code>; see
+  <a href="../50-missions/building-a-story.html">Building a story</a></li>
+<li>Headquarters, if the item has <code>canTakeInHq</code></li>
+</ul>
+<p>An objective <strong>cannot</strong> unlock an item for crafting at the Workshop. The
+Workshop&rsquo;s craft list is built from each item&rsquo;s <code>craftRepairsCost</code> and never
+consults an unlock; <code>ObjectiveRewardUnlock</code> writes a list that only the garage,
+truck shop and trailer screens read. Read from the game&rsquo;s script tables in
+November 2026, not tested in game. So do not design &ldquo;finish the task, then
+craft the part&rdquo;: hand the item over through a zone.</p>
 <h2 id="making-something-appear">Making something appear<a class="headerlink" href="#making-something-appear" title="Permanent link">#</a></h2>
 <p>Both versions use <strong>Model Building Settings</strong>: a model on the map switches from one
 named state to another, playing its animation if it has one.
@@ -558,12 +659,34 @@ space bug is proven in game for <strong>taking</strong> items out of a zone; tha
 into one fails the same way is <span class="prov prov-unver">unverified</span>, but
 there is no reason to risk it. Use underscores. See
 <a href="../00-start/where-things-live.html#zone-names-spaces-in-the-source-underscores-in-the-pack">Where everything lives</a>.</p>
-<h2 id="what-is-not-known-yet">What is not known yet<a class="headerlink" href="#what-is-not-known-yet" title="Permanent link">#</a></h2>
+<h2 id="clearing-something-away">Clearing something away<a class="headerlink" href="#clearing-something-away" title="Permanent link">#</a></h2>
+<p>The reverse of building is a blockage that disappears when the delivery is
+made. The documented parts are an <code>objectConstruction</code> assignment followed by a
+reward that takes props off a zone, <code>zoneSettingsToRemove</code> in
+<code>ObjectiveRewardUpdateZoneProperties</code>; see <a href="../50-missions/rewards.html">Rewards</a>.
+The two have not been run together on a custom map by this guide.</p>
+<h2 id="check-it-before-and-after-the-pack">Check it before and after the pack<a class="headerlink" href="#check-it-before-and-after-the-pack" title="Permanent link">#</a></h2>
 <ul>
-<li>whether <code>requiredItems.inventory</code> on the construction property does anything</li>
-<li>whether <code>additionalConstructionZones</code> works</li>
+<li><code>python check_objectives.py &lt;level&gt;</code> before packing: it reports a stage with
+  no required substage and a zone reference that points at nothing.</li>
+<li><code>python check_pack.py &lt;Level&gt;</code> after packing: it lists the zones carrying
+  <code>ZonePropertyObjectConstructionInZone</code> in the source and in the pak, and
+  says so if the pack dropped them, in which case no bridge can be built. The
+  pack has done that twice; see
+  <a href="../70-shipping/packing.html#zone-properties-can-come-back-empty">Packing your map</a>.</li>
+</ul>
+<h2 id="what-has-not-been-tested">What has not been tested<a class="headerlink" href="#what-has-not-been-tested" title="Permanent link">#</a></h2>
+<ul>
+<li>an item delivery to a construction zone (<code>requiredItems.inventory</code>),
+  completed in game</li>
+<li>fuel or repair parts delivered to a construction zone</li>
+<li><code>additionalConstructionZones</code> and <code>additionalUnloadZones</code></li>
+<li><code>modelPlacementZones</code> blocking a build while a truck is inside</li>
+<li><code>electroNum</code></li>
 <li>how <code>ZonePropertyModelAnimationTrigger</code> is configured</li>
-<li>the whole chain tested end to end in a running game</li>
+<li>a delivery of two different items of one type in the same stage</li>
+<li>a stock delivery on a game that has the custom-item patch installed</li>
+<li>a model changing state, re-run from delivery to built model for this page</li>
 </ul></article>
 
       <nav class="seq" aria-label="Previous and next page">
@@ -575,7 +698,11 @@ there is no reason to risk it. Use underscores. See
     <div class="toc">
 <ul>
 <li><a href="#without-an-objective-the-construction-property">Without an objective: the construction property</a></li>
-<li><a href="#with-an-objective-objectconstruction">With an objective: objectConstruction</a></li>
+<li><a href="#with-an-objective-objectconstruction">With an objective: objectConstruction</a><ul>
+<li><a href="#a-delivery-that-works">A delivery that works</a></li>
+<li><a href="#where-the-player-gets-the-materials">Where the player gets the materials</a></li>
+</ul>
+</li>
 <li><a href="#making-something-appear">Making something appear</a><ul>
 <li><a href="#pick-a-model-that-has-states">Pick a model that has states</a></li>
 <li><a href="#find-the-state-names">Find the state names</a></li>
@@ -586,7 +713,9 @@ there is no reason to risk it. Use underscores. See
 <li><a href="#bridges-from-either-bank">Bridges from either bank</a></li>
 <li><a href="#keeping-trucks-out-of-the-way">Keeping trucks out of the way</a></li>
 <li><a href="#these-zones-move-items-so-the-naming-rule-applies">These zones move items, so the naming rule applies</a></li>
-<li><a href="#what-is-not-known-yet">What is not known yet</a></li>
+<li><a href="#clearing-something-away">Clearing something away</a></li>
+<li><a href="#check-it-before-and-after-the-pack">Check it before and after the pack</a></li>
+<li><a href="#what-has-not-been-tested">What has not been tested</a></li>
 </ul>
 </div>
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Packing your map &middot; Expeditions Map Making</title>
-<meta name="description" content="What packing actually does, why it takes 25 minutes, and what it changes behind your back."><link rel="preconnect" href="https://fonts.googleapis.com">
+<meta name="description" content="What packing actually does, how long it takes and how to tell it from a hang, what it changes behind your back, and the steps to run after every pack."><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/guide.css">
@@ -57,6 +57,9 @@
         <li>
           <a href="../00-start/downloads.html">Downloads</a>
         </li>
+        <li>
+          <a href="../00-start/building-order.html">The order to build a map in</a>
+        </li>
       </ul>
     </section>
     <section>
@@ -78,6 +81,9 @@
           <a href="../20-land/water.html">Rivers, lakes and waterfalls</a>
         </li>
         <li>
+          <a href="../20-land/streams-and-ponds.html">Streams, ponds and drainage</a>
+        </li>
+        <li>
           <a href="../20-land/real-terrain.html">Using real-world terrain</a>
         </li>
       </ul>
@@ -89,6 +95,9 @@
           <a href="../30-dressing/models.html">Models, rocks and cliffs</a>
         </li>
         <li>
+          <a href="../30-dressing/built-places.html">Built places - homes, farms, shops and towns</a>
+        </li>
+        <li>
           <a href="../30-dressing/making-models.html">Making and importing your own models</a>
         </li>
         <li>
@@ -96,10 +105,10 @@
         </li>
         <li>
           <a href="../30-dressing/fence-lines.html">Breakable fences and guardrails from a line</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../30-dressing/colour.html">Color and textures</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../30-dressing/sound.html">Music and sound</a>
         </li>
@@ -119,10 +128,10 @@
         </li>
         <li>
           <a href="../40-zones/construction-zones.html">Construction zones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../40-zones/discoverability.html">Hiding and revealing zones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../40-zones/gateways.html">Gateways between maps</a>
         </li>
@@ -133,7 +142,7 @@
       <ul>
         <li>
           <a href="../50-missions/objective-system-map.html">The objective system map</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../50-missions/objectives-overview.html">Objectives in one page</a>
         </li>
@@ -346,7 +355,7 @@
       <div class="page-head">
         <p class="eyebrow">Shipping</p>
         <h1>Packing your map</h1>
-<p class="lede">What packing actually does, why it takes 25 minutes, and what it changes behind your back.</p>      </div>
+<p class="lede">What packing actually does, how long it takes and how to tell it from a hang, what it changes behind your back, and the steps to run after every pack.</p>      </div>
       <article class="prose"><h1 id="packing-your-map">Packing your map<a class="headerlink" href="#packing-your-map" title="Permanent link">#</a></h1>
 <p>The game never reads your source files. It reads <strong>paks</strong>: the archives in
 <code>Documents\My Games\Expeditions\Media\Mods\</code>. Packing is the step that turns the
@@ -355,6 +364,15 @@ module, specialist or item.</p>
 <p>The flow runs one way. You edit the source, you pack, the game reads the pak.
 Nothing in the pak flows back into your source, so a fix made only in the pak is
 lost the next time you pack.</p>
+<p>The whole routine, each step explained below:</p>
+<ol>
+<li><a href="#before-you-pack">Before you pack</a>: free disk space, the source checked.</li>
+<li>Pack terrain, and <a href="#what-the-editor-does-during-pack-and-how-long-it-takes">let it finish</a>.</li>
+<li>Close the editor and the game, then run the
+   <a href="#after-every-pack-the-fix-then-the-check">after-pack fix</a>.</li>
+<li>Run <code>check_pack.py</code>.</li>
+<li>Start the game and test <a href="#testing-without-losing-your-save">on a test save slot</a>.</li>
+</ol>
 <h2 id="what-the-pack-produces">What the pack produces<a class="headerlink" href="#what-the-pack-produces" title="Permanent link">#</a></h2>
 <h3 id="a-map">A map<a class="headerlink" href="#a-map" title="Permanent link">#</a></h3>
 <p>Pack a map with the editor&rsquo;s <strong>Pack terrain</strong> button. Saber&rsquo;s documentation
@@ -395,20 +413,199 @@ the editor, and avoids its traps (below). It writes
 <code>BaseUpgradeDesc_&lt;name&gt;.pak</code> and a <code>BaseUpgradeDesc_&lt;name&gt;_pc.pak</code> carrying the
 textures. The whole module process is on
 <a href="../60-custom/fob-modules.html">Custom FOB modules</a>.</p>
-<h2 id="why-it-takes-around-25-minutes">Why it takes around 25 minutes<a class="headerlink" href="#why-it-takes-around-25-minutes" title="Permanent link">#</a></h2>
-<p>Packing a map takes about 25 minutes on the maps built for this guide. It
-writes output for six platforms, not one. <strong>A long pack is not a hang.</strong> Let it
-finish.</p>
-<p>The 25 minutes is what shapes the way you should work. Every test in the game
-costs a pack, so a trial-and-error loop costs half an hour per attempt. Catch
-mistakes before you pack: <code>check_objectives.py</code> checks the objective layer in a
-second, against the source.</p>
-<div class="hl"><pre><span></span><code>python check_objectives.py &lt;level&gt;
+<h2 id="before-you-pack">Before you pack<a class="headerlink" href="#before-you-pack" title="Permanent link">#</a></h2>
+<p>A pack is long and cannot be resumed, so remove the reasons for a second one
+first.</p>
+<ul>
+<li><strong>Check free disk space.</strong> The pack writes a full set of paks and six upload
+  zips, and converts textures into the <code>prebuild</code> folder on the way. A disk that
+  fills mid-write leaves a cut-off pak or an empty converted file, and neither
+  announces itself; see <a href="#a-full-disk-cuts-files-short">A full disk</a>.</li>
+<li><strong>Check the objective layer against the source.</strong>
+  <code>python check_objectives.py &lt;level&gt;</code> does it in a second.</li>
+<li><strong>If a tool edited the map while the editor was closed, answer No to the
+  backup prompt.</strong> On opening, the editor may ask &ldquo;You have backup for this
+  level, would you like to load it?&rdquo;. That backup is its own autosave from
+  before the outside edit. Loading it puts the old overlays and subgroup files
+  back on top of the new ones, and the map you pack is the reverted one. This
+  was seen on a map whose road and rock edits came back undone.</li>
+<li><strong>Rebuild terrain after any height change made outside the editor.</strong> The
+  editor draws the terrain it last built until you click Rebuild Terrain, while
+  paint is rebuilt on opening, so new paint appears on old ground. Judge the
+  ground only after a rebuild, and save.</li>
+<li><strong>Remove plant layers that grow nothing.</strong> Every distribution layer is a set
+  of <code>dstr_*.tga</code> files, about 4 MB per terrain tile whatever it holds, so
+  about 65 MB on a 16-tile map. Twenty-one empty layers on one map cost
+  1.37 GB of project size (measured November 2026). A layer with no pixel above
+  128 grows nothing; delete the layer and its Distribution entry together.</li>
+<li><strong>Do not clean out &ldquo;unused&rdquo; custom models without checking every map.</strong> A
+  model missing from <code>Media</code> is missing from the next pack of every map that
+  places it. One cleanup that kept only the models of two maps broke three
+  others. Before and after any cleanup of <code>Media</code>, compare the custom models
+  each map places (the <code>Brand="&lt;name&gt;\Media"</code> entries in its Model XML files)
+  with what is installed. <code>list_installed_models.py</code> prints the installed
+  side.</li>
+</ul>
+<h2 id="what-the-editor-does-during-pack-and-how-long-it-takes">What the editor does during Pack, and how long it takes<a class="headerlink" href="#what-the-editor-does-during-pack-and-how-long-it-takes" title="Permanent link">#</a></h2>
+<p>Measured in December 2026, packing a large map with many custom models that
+carry 4K textures. The editor works through four jobs, in this order:</p>
+<ol>
+<li><strong>It writes the level data</strong> to <code>Media\levels\&lt;map&gt;\</code>.</li>
+<li><strong>It converts every custom texture the map uses, one at a time.</strong> For each
+   texture it runs <code>ResourceConverter.exe</code> and <code>TextureConverter.exe</code> from the
+   game&rsquo;s <code>Bin</code> folder: ASTC 6x6 compression, 9 mip levels, encoded on the CPU.
+   One 4K texture takes about 1 to 4 minutes. Each result is cached as
+   <code>prebuild\textures\pct\*.pct</code>, so the next pack skips every texture that has
+   not changed.</li>
+<li><strong>It writes the pak files into <code>Media\Mods\</code></strong> (eight on that map). They sit
+   at 0 bytes until the very end.</li>
+<li><strong>It writes one upload zip per platform</strong> into <code>Media\levels\</code>, about 3
+   minutes each.</li>
+</ol>
+<p>On that map the first pack took about <strong>80 minutes</strong>. Other maps built for this
+guide have packed in about 25 minutes; even without a texture to convert, the
+pack writes output for six platforms, not one. A later pack skips every texture
+whose converted copy is already cached.</p>
+<p><strong>A long pack is not a hang.</strong> For the whole of that 80 minutes the editor
+window said &ldquo;not responding&rdquo; and its progress stayed on stage 7.</p>
+<h3 id="working-or-frozen-how-to-tell">Working or frozen: how to tell<a class="headerlink" href="#working-or-frozen-how-to-tell" title="Permanent link">#</a></h3>
+<p>The toolkit&rsquo;s <code>pack_watch.py</code> (in <code>map-tools</code>) takes these readings for you and
+changes nothing:</p>
+<div class="hl"><pre><span></span><code>python pack_watch.py &lt;level&gt;            watch until the pack is finished (Ctrl+C to stop)
+python pack_watch.py &lt;level&gt; --once     one reading, then exit
 </code></pre></div>
 
+<p>Each reading shows whether the editor and the converters are running, the
+editor&rsquo;s CPU seconds (rising means working), how many <code>.pct</code> files exist and
+how old the newest is, and the size of each pak. It prints <code>PACK FINISHED</code> when
+every pak has a size and opens as a zip.</p>
+<p>The same signs by hand:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Look at</th>
+<th>Working</th>
+<th>Frozen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Task Manager, the editor&rsquo;s <strong>CPU time</strong></td>
+<td>keeps rising</td>
+<td>stands still</td>
+</tr>
+<tr>
+<td>Task Manager, the editor&rsquo;s <strong>I/O write bytes</strong></td>
+<td>keeps rising</td>
+<td>stands still</td>
+</tr>
+<tr>
+<td><code>Media\prebuild\textures\pct\</code></td>
+<td>new <code>.pct</code> files keep appearing</td>
+<td>nothing new for many minutes</td>
+</tr>
+<tr>
+<td>Task Manager, process list</td>
+<td><code>ResourceConverter.exe</code> or <code>TextureConverter.exe</code> come and go</td>
+<td>neither runs</td>
+</tr>
+</tbody>
+</table></div>
+<p>Add the CPU time and I/O write bytes columns in Task Manager&rsquo;s Details tab.
+Check twice, a few minutes apart, and compare.</p>
+<div class="admonition danger">
+<p class="admonition-title">Do not kill the editor during a pack</p>
+<p>The window title and the stuck stage number say nothing. The paks are
+0 bytes until the last step, so a pack that is ended early leaves nothing
+usable and the next one starts the pak and zip stages over. Only the
+converted textures are kept.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">The game will not launch while a pack converts textures</p>
+<p>On the Epic Games version, the launcher counts every <code>ResourceConverter.exe</code>
+or <code>TextureConverter.exe</code> started from the game&rsquo;s <code>Bin</code> folder as the game
+running. While one runs, pressing Launch does nothing. It clears the moment
+the last converter ends. Read from the launcher&rsquo;s log in November 2026. Any
+tool that converts textures with the game&rsquo;s converters has the same effect,
+so do not start a batch conversion when you are about to play.</p>
+</div>
+<h3 id="why-this-shapes-the-way-you-work">Why this shapes the way you work<a class="headerlink" href="#why-this-shapes-the-way-you-work" title="Permanent link">#</a></h3>
+<p>Every test in the game costs a pack, so a trial-and-error loop costs half an
+hour or more per attempt. Catch mistakes before you pack, against the source.</p>
 <p>Saber&rsquo;s own validator writes <code>base\logs\ModMapError.txt</code> at pack time, which is
 too late to save the pack, and on this project it has been empty every time it
 was read.</p>
+<h2 id="after-every-pack-the-fix-then-the-check">After every pack: the fix, then the check<a class="headerlink" href="#after-every-pack-the-fix-then-the-check" title="Permanent link">#</a></h2>
+<p>The pack is not finished when the editor says so. Two commands follow it, every
+time.</p>
+<div class="step">
+<div class="n">1</div>
+<div>
+<h3 id="close-the-editor-and-the-game">Close the editor and the game<a class="headerlink" href="#close-the-editor-and-the-game" title="Permanent link">#</a></h3>
+<p>The fix rewrites the packed map. A running game keeps using the pak it already
+opened, and the fix will not write while the file is in use.</p>
+</div>
+</div>
+<div class="step">
+<div class="n">2</div>
+<div>
+<h3 id="run-the-after-pack-fix-once">Run the after-pack fix once<a class="headerlink" href="#run-the-after-pack-fix-once" title="Permanent link">#</a></h3>
+<div class="hl"><pre><span></span><code>python after_pack.py --check     dry run: shows what it would rename, writes nothing
+python after_pack.py             fix every map in your Mods folder
+python after_pack.py level_my_map     just one map
+</code></pre></div>
+
+<p>It renames custom models and custom road overlays in the packed map to the
+names the game looks up, corrects links to other maps, and refreshes any
+installed region. Why each is needed is on
+<a href="../30-dressing/models.html#custom-models-in-a-map-the-step-after-every-pack">Custom models in a map</a>
+and <a href="../40-zones/gateways.html">Gateways between maps</a>.</p>
+<p><strong>Read the whole output, not the last lines.</strong> When the game is
+still open the fix refuses: it prints a line starting <code>REFUS</code> for the map and
+then finishes normally with 0 paks rewritten. Close the editor as well before you run it. The ending looks the same as a
+run that had nothing to do. A refused run leaves the map exactly as the pack
+wrote it, and a map with custom models then
+<a href="troubleshooting.html#a-map-with-a-custom-model-drops-back-to-the-menu">drops back to the menu</a>.</p>
+<p>It is safe to run twice. A map that is already fixed, or that has no custom
+models, is reported and left alone.</p>
+</div>
+</div>
+<div class="step">
+<div class="n">3</div>
+<div>
+<h3 id="check-the-pack">Check the pack<a class="headerlink" href="#check-the-pack" title="Permanent link">#</a></h3>
+<div class="hl"><pre><span></span><code>python check_pack.py &lt;Level&gt;
+python check_objectives.py &lt;Level&gt; --pak
+</code></pre></div>
+
+<p><code>check_pack.py</code> compares the packed map with your source and reports, on one
+screen:</p>
+<ul>
+<li>how many zones have properties in the source and in the pak, and says plainly
+  if the pack dropped any</li>
+<li>construction zones that existed in the source and are missing from the pak</li>
+<li>zone names missing from the compiled scene, deploy zones first</li>
+<li>zone references that point at nothing, which is what hangs the Deploy screen</li>
+<li>free-roam stages with an empty map field, which makes the game load a
+  different map</li>
+</ul>
+<p>It ends with <code>OK - the pack preserved everything</code> or <code>NOT OK - see above</code>. If the
+pack dropped the zone properties, <code>--restore-source</code> copies a known-good
+snapshot of the zone files back over the source so you can pack again; pass
+the snapshot folder with <code>--snapshot</code>.</p>
+<p><code>check_pack.py</code> knows nothing about custom models. A map can pass it and still
+drop to the menu because step 2 was skipped.</p>
+</div>
+</div>
+<p>For a module, run <code>check_fob_module.py</code> on the folder or the pak. To check only
+the bytes of any pak against the rules below:</p>
+<div class="hl"><pre><span></span><code>python expeditions_oracle.py pak &lt;file.pak&gt;
+</code></pre></div>
+
+<div class="admonition warning">
+<p class="admonition-title">A clean check is not a working map</p>
+<p>These checks catch the failures that are known. The game is the test.</p>
+</div>
 <h2 id="what-the-pack-rewrites-behind-your-back">What the pack rewrites behind your back<a class="headerlink" href="#what-the-pack-rewrites-behind-your-back" title="Permanent link">#</a></h2>
 <p>This is the part that matters. The pack is not a plain copy, and several things
 come out different from what you put in. None of them announces itself.</p>
@@ -449,39 +646,44 @@ folder as a warning and zips inside the pak as an error.
 <p>If your map has any model of your own on it, the packed map will drop back to the
 main menu every time it loads, with no error. The game registers the model under one
 name and looks it up under another. The fix is to rename the model in the packed map
-after every pack; the reason and the command are in
-<a href="../30-dressing/models.html#custom-models-in-a-map-the-step-after-every-pack">Custom models in a map</a>.</p>
-<h2 id="the-check-to-run-every-single-time">The check to run every single time<a class="headerlink" href="#the-check-to-run-every-single-time" title="Permanent link">#</a></h2>
-<p>Before you spend half an hour testing in the game, spend a second checking the
-pack:</p>
-<div class="hl"><pre><span></span><code>python check_pack.py &lt;Level&gt;
-python check_objectives.py &lt;Level&gt; --pak
-python fix_map_model_brands.py &lt;Level&gt; --apply     only if the map has custom models
-</code></pre></div>
-
-<p><code>check_pack.py</code> compares the packed map with your source and reports, on one
-screen:</p>
-<ul>
-<li>how many zones have properties in the source and in the pak, and says plainly
-  if the pack dropped any</li>
-<li>construction zones that existed in the source and are missing from the pak</li>
-<li>zone names missing from the compiled scene, deploy zones first</li>
-<li>zone references that point at nothing, which is what hangs the Deploy screen</li>
-<li>free-roam stages with an empty map field, which makes the game load a
-  different map</li>
-</ul>
-<p>It ends with <code>OK - the pack preserved everything</code> or <code>NOT OK - see above</code>. If the
-pack dropped the zone properties, <code>--restore-source</code> copies a known-good
-snapshot of the zone files back over the source so you can pack again; the
-snapshot folder is set in the script.</p>
-<p>For a module, run <code>check_fob_module.py</code> on the folder or the pak. To check only
-the bytes of any pak against the rules below:</p>
-<div class="hl"><pre><span></span><code>python expeditions_oracle.py pak &lt;file.pak&gt;
-</code></pre></div>
-
+after every pack, which is what the
+<a href="#after-every-pack-the-fix-then-the-check">after-pack fix</a> does; the reason is in
+<a href="../30-dressing/models.html#custom-models-in-a-map-the-step-after-every-pack">Custom models in a map</a>.
+A custom road overlay has the same fault and shows as a leveled roadbed with no
+pavement on it.</p>
+<h3 id="links-to-another-map-lose-their-prefix">Links to another map lose their prefix<a class="headerlink" href="#links-to-another-map-lose-their-prefix" title="Permanent link">#</a></h3>
+<p>The pack writes a reference to another custom map as <code>level_&lt;name&gt;</code>, a level
+that does not exist once the map is installed as <code>mod_level_&lt;name&gt;</code>. The
+after-pack fix corrects these too. See
+<a href="../40-zones/gateways.html">Gateways between maps</a>.</p>
+<h2 id="testing-without-losing-your-save">Testing without losing your save<a class="headerlink" href="#testing-without-losing-your-save" title="Permanent link">#</a></h2>
+<p>A test in the game uses your real profile unless you arrange otherwise. Three
+rules, each learned from a loss.</p>
+<p><strong>Test on a spare save slot, never the first one.</strong> The first slot is
+<code>CompleteSave.dat</code>; the second is <code>CompleteSave1.dat</code>, then <code>CompleteSave2.dat</code>
+and <code>CompleteSave3.dat</code>. A test that needs a new game, started in the first
+slot, replaces your real game with a new one: one main save went from 240 KB to
+41 KB that way and everything played since the last backup was gone. Copy the
+whole save folder somewhere safe before a test run, and look at
+<code>CompleteSave.dat</code>&rsquo;s size after it.</p>
+<p><strong>If a test breaks the main save, stop and repair that first.</strong> Moving on in a
+test slot leaves the real game broken. Keep every backup until the save is
+confirmed working again.</p>
+<p><strong>Never move your Mods folder aside to &ldquo;isolate&rdquo; a test.</strong> A save remembers the
+mod items it holds. With the item&rsquo;s mod gone, loading a map whose storage holds
+one freezes, and the crash dump in <code>base\ssl_crash_dump</code> names
+<code>CreateInventoryItem</code>. Seen when 95 mods were set aside for one model test;
+putting them back was the fix.</p>
+<p>A save slot isolates save data only. Installed mods load for the whole game, in
+every slot, so a test slot cannot stand in for &ldquo;this mod is not installed&rdquo;. To
+test a missing mod, make the game look up a name that no installed mod has, for
+example a made-up class name.</p>
 <div class="admonition warning">
-<p class="admonition-title">A clean check is not a working map</p>
-<p>These checks catch the failures that are known. The game is the test.</p>
+<p class="admonition-title">Do not try out a tool by running it with <code>--help</code></p>
+<p>A script that parses no arguments ignores <code>--help</code> and simply runs. One such
+run rewrote a map&rsquo;s objective and zone settings from a built-in default.
+Read a tool&rsquo;s usage text in the file, or use its dry-run switch, before the
+first run on a map you care about.</p>
 </div>
 <h2 id="changing-a-packed-file">Changing a packed file<a class="headerlink" href="#changing-a-packed-file" title="Permanent link">#</a></h2>
 <p>The right fix is in the source, followed by a fresh pack. A change made only in
@@ -496,6 +698,48 @@ succeed, the session plays on with the old content, and whatever you
 conclude gets credited to the wrong version. <code>pak_splice.py</code> refuses to run
 while the game is open.</p>
 </div>
+<h3 id="what-has-to-be-closed-for-what">What has to be closed for what<a class="headerlink" href="#what-has-to-be-closed-for-what" title="Permanent link">#</a></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>You are doing</th>
+<th>Editor</th>
+<th>Game</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pack terrain</td>
+<td>open, it does the work</td>
+<td>cannot launch until the texture conversion ends</td>
+</tr>
+<tr>
+<td>The after-pack fix</td>
+<td>closed</td>
+<td>closed</td>
+</tr>
+<tr>
+<td>Changing a member of a packed map</td>
+<td>closed</td>
+<td>closed</td>
+</tr>
+<tr>
+<td>Editing map source files with a tool</td>
+<td>closed, then answer No to the backup prompt</td>
+<td>either</td>
+</tr>
+<tr>
+<td>Updating an installed model&rsquo;s texture, material or class XML</td>
+<td>may stay open</td>
+<td>closed</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last row was done once with the editor open, for a glow map added to 14
+installed models: replace the texture and the mesh XML, delete the model&rsquo;s
+converted copy in <code>Media\prebuild\meshes</code>, then Rebuild terrain in the editor to
+load the new version. A full reimport of a model is still done with the editor
+closed.</p>
 <h2 id="rules-for-any-tool-that-writes-a-pak">Rules for any tool that writes a pak<a class="headerlink" href="#rules-for-any-tool-that-writes-a-pak" title="Permanent link">#</a></h2>
 <p>A pak is an ordinary ZIP archive, but the game is stricter about it than any
 zip tool:</p>
@@ -519,6 +763,18 @@ zip tool:</p>
 <td>Do not re-encode a map pak; splice the changed member</td>
 <td>a rebuilt map pak is refused even when it looks identical</td>
 </tr>
+<tr>
+<td>Write to a temporary name, check it, then swap it in</td>
+<td>a write that is interrupted leaves a cut-off pak in place of the good one</td>
+</tr>
+<tr>
+<td>One writer per pak at a time</td>
+<td>two tools writing one pak: the last one wins and the other&rsquo;s change is gone</td>
+</tr>
+<tr>
+<td>Never rewrite <code>initial.pak</code> whole</td>
+<td>the game crashes at load; see below</td>
+</tr>
 </tbody>
 </table></div>
 <p>The extra-field trap catches Python&rsquo;s <code>zipfile</code> in particular: copying an
@@ -528,10 +784,58 @@ entry fresh and walks the local headers to check.</p>
 <p>The editor pads paks with zeros to a multiple of 4096 bytes. For a mod pak that
 padding does not matter: the mod paks confirmed working in game are plain
 unpadded zips.</p>
+<h3 id="write-to-a-temporary-name-then-swap">Write to a temporary name, then swap<a class="headerlink" href="#write-to-a-temporary-name-then-swap" title="Permanent link">#</a></h3>
+<p>Write the new pak beside the old one under a temporary name, open it and check
+the member count, and only then replace the live file. A leftover temporary
+file next to a pak after a failed run is then a complete recovery copy.
+<code>pak_splice.py</code> works this way. A tool that writes straight over the live pak
+turns any interruption into a broken mod.</p>
+<p>Keep a copy of a pak you are about to change until the result has been seen
+working in the game.</p>
+<h3 id="a-full-disk-cuts-files-short">A full disk cuts files short<a class="headerlink" href="#a-full-disk-cuts-files-short" title="Permanent link">#</a></h3>
+<p>Two failures were traced to a full system drive in November 2026, and neither
+gave an error at the time.</p>
+<p><strong>A truncated pak.</strong> A 283 MB pak written with the drive 99% full was cut off
+before its end record. To detect it, open the pak as a zip: a truncated one
+will not open at all, because the directory at the end of the file is missing.
+Most of it can be salvaged. Every complete entry is still readable by walking
+the local headers from the start of the file (each begins with the bytes
+<code>PK\x03\x04</code>) and checking its CRC; the rest comes from your last copy.</p>
+<p><strong>Empty converted files.</strong> With 0 MB free, the converter wrote 0-byte meshes
+and textures into <code>Media\prebuild</code>. The editor does not convert a model again
+when its converted file exists, so it loaded the empty ones and crashed when the
+model library was opened. After any disk-full event, search <code>Media\prebuild</code>
+for 0-byte files and delete them with the editor closed; the editor converts
+those models again.</p>
+<h3 id="never-rewrite-initialpak-whole">Never rewrite <code>initial.pak</code> whole<a class="headerlink" href="#never-rewrite-initialpak-whole" title="Permanent link">#</a></h3>
+<p>Proven in November 2026: a tool that rebuilt the game&rsquo;s <code>initial.pak</code> with a zip
+writer, changing two bytes of content, produced a file that passed a zip test
+with all 7,989 members reading clean. The game crashed about 12 seconds into
+loading on every launch and the editor froze on startup. Putting the two bytes
+back did not help, because the file kept its rewritten layout. Only a
+byte-for-byte copy of the saved original fixed it. Why the game rejects the
+rewritten layout is not known.</p>
+<p>So for a game pak: patch bytes in place at the same length, or splice the one
+member, and keep a byte-identical copy of the original to go back to. Restore
+by copying that file, never by running the tool in reverse. If several tools
+patch different members of the same pak, restore only the member yours changed,
+or you erase the others&rsquo; work.</p>
 <h2 id="distributing-a-finished-map">Distributing a finished map<a class="headerlink" href="#distributing-a-finished-map" title="Permanent link">#</a></h2>
 <p>Upload the zips from <code>Media\levels\</code> to mod.io. Saber&rsquo;s instructions: upload
 <strong>each platform&rsquo;s zip as a separate file</strong>, and tick that file&rsquo;s platform on the
 same page. A wrong platform tick produces no error.</p>
+<p><strong>Upload all six platforms.</strong> mod.io serves each platform its own file, so a
+map uploaded for Windows only never reaches console players. Console files wait
+in Saber&rsquo;s review, and until they pass the mod&rsquo;s page lists only Windows. To
+confirm the uploads arrived, look at the mod&rsquo;s file list, not its platform
+list. The one exception is anything that depends on a patched game file, such
+as <a href="../60-custom/items.html#delivering-a-custom-item">delivering a custom item</a>:
+that is PC only.</p>
+<p>The after-pack fix changes only <code>level_&lt;Map&gt;.pak</code> in <code>Media\Mods\</code>. It does not
+touch the platform paks or the upload zips. How a map with custom models
+behaves once it is installed from mod.io has not been checked; see &ldquo;Not yet
+known&rdquo; on
+<a href="../30-dressing/models.html#custom-models-in-a-map-the-step-after-every-pack">Custom models in a map</a>.</p>
 <div class="admonition danger">
 <p class="admonition-title">Never rebuild the distribution zip with a general-purpose zip tool</p>
 <p>Upload the zips exactly as the pack wrote them. A map distribution zip that
@@ -555,18 +859,38 @@ fresh, matching set of paks and zips.</p></article>
 <li><a href="#a-custom-module-specialist-or-item">A custom module, specialist or item</a></li>
 </ul>
 </li>
-<li><a href="#why-it-takes-around-25-minutes">Why it takes around 25 minutes</a></li>
+<li><a href="#before-you-pack">Before you pack</a></li>
+<li><a href="#what-the-editor-does-during-pack-and-how-long-it-takes">What the editor does during Pack, and how long it takes</a><ul>
+<li><a href="#working-or-frozen-how-to-tell">Working or frozen: how to tell</a></li>
+<li><a href="#why-this-shapes-the-way-you-work">Why this shapes the way you work</a></li>
+</ul>
+</li>
+<li><a href="#after-every-pack-the-fix-then-the-check">After every pack: the fix, then the check</a><ul>
+<li><a href="#close-the-editor-and-the-game">Close the editor and the game</a></li>
+<li><a href="#run-the-after-pack-fix-once">Run the after-pack fix once</a></li>
+<li><a href="#check-the-pack">Check the pack</a></li>
+</ul>
+</li>
 <li><a href="#what-the-pack-rewrites-behind-your-back">What the pack rewrites behind your back</a><ul>
 <li><a href="#zone-properties-can-come-back-empty">Zone properties can come back empty</a></li>
 <li><a href="#zone-names-are-baked-in-and-cannot-be-changed-afterwards">Zone names are baked in and cannot be changed afterwards</a></li>
 <li><a href="#an-invalid-type-is-emptied-not-rejected">An invalid type is emptied, not rejected</a></li>
 <li><a href="#a-module-pack-can-swallow-its-own-output">A module pack can swallow its own output</a></li>
 <li><a href="#custom-models-come-out-under-a-name-the-game-cannot-find">Custom models come out under a name the game cannot find</a></li>
+<li><a href="#links-to-another-map-lose-their-prefix">Links to another map lose their prefix</a></li>
 </ul>
 </li>
-<li><a href="#the-check-to-run-every-single-time">The check to run every single time</a></li>
-<li><a href="#changing-a-packed-file">Changing a packed file</a></li>
-<li><a href="#rules-for-any-tool-that-writes-a-pak">Rules for any tool that writes a pak</a></li>
+<li><a href="#testing-without-losing-your-save">Testing without losing your save</a></li>
+<li><a href="#changing-a-packed-file">Changing a packed file</a><ul>
+<li><a href="#what-has-to-be-closed-for-what">What has to be closed for what</a></li>
+</ul>
+</li>
+<li><a href="#rules-for-any-tool-that-writes-a-pak">Rules for any tool that writes a pak</a><ul>
+<li><a href="#write-to-a-temporary-name-then-swap">Write to a temporary name, then swap</a></li>
+<li><a href="#a-full-disk-cuts-files-short">A full disk cuts files short</a></li>
+<li><a href="#never-rewrite-initialpak-whole">Never rewrite initial.pak whole</a></li>
+</ul>
+</li>
 <li><a href="#distributing-a-finished-map">Distributing a finished map</a></li>
 </ul>
 </div>

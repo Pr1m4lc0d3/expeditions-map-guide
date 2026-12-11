@@ -62,7 +62,7 @@ These each cost a round trip into the game, and none of them reports an error.
   mod's id, so a truck that names another mod's wheel set in `CompatibleWheels` never finds it. Copy
   the wheel classes, meshes and textures into your own mod. Then keep each tire's inner sidewall
   where the truck's own tire's is: borrowing another truck's wheel offset put one set of tires
-  16 cm too far in, with the hubs through the wheel faces.
+  6.3 in (16 cm) too far in, with the hubs through the wheel faces.
 - **Engines, gearboxes and suspensions take no requirements.** Only add-ons accept `RequiredAddon`
   or `RequiredSuspension`. "This lift needs the V8" cannot be enforced; the parts stay separate.
 - **A dented corner may be the game, not your mesh.** Trucks take visual damage. Almost every stock

@@ -2,8 +2,7 @@
 title: Hiding and revealing zones
 part: Zones
 order: 450
-status: draft
-summary: Fog of war, and the setting that will accidentally hide a zone you wanted available.
+summary: Fog of war, hint markers for climbs, fords and shortcuts, and the setting that will accidentally hide a zone you wanted available.
 ---
 
 Most zone props carry a `zoneDiscoverability` block. It decides whether the player
@@ -15,11 +14,18 @@ point of an expedition. Used by accident, it hides a zone you meant to be open a
 gives you no hint why.
 
 !!! note "What on this page has been tested"
-    That a zone with **no** discoverability block is simply available is proven:
-    deploy zones set up that way on working maps load and deploy. The rest is from
-    Saber's guides and from the settings in working maps. It has not been tested
-    state by state in game, and the specialist requirements and discovery rewards
-    are untested.
+    **Proven in a running game, on custom maps:**
+
+    - a zone with **no** discoverability block is simply available: deploy zones
+      set up that way load and deploy
+    - a deploy zone that starts `NOT_EXPLORED` (saved as state `0`) stays off
+      the map until the player finds it, and then works as a camp
+    - `discoveryMessage` is shown when the zone is found
+
+    **From Saber's guides and the settings of working maps, not tested:** the
+    other four states, switching single discovery methods off, the specialist
+    requirements, the discovery reward, and hint zones for climbs, fords and
+    shortcuts. Each is marked where it appears.
 
 ## Leave it empty unless you mean it
 
@@ -46,13 +52,43 @@ from, every main deploy zone has it `null`.
 
 `SEEN_BY_OPTCS` is Saber's spelling, and the one the game uses.
 
+In the saved file the state is a number. `0` is `NOT_EXPLORED`: a deploy zone
+saved with `0` was hidden until found, in a running game. The numbers of the
+other four states have not been confirmed, so pick those in the Zone Settings
+plugin, which shows the names.
+
+## A block that hides a zone and lets every method find it
+
+This is the block behind the proven hidden camp, as it sits in
+`zone_settings.json` inside the zone's prop:
+
+```json
+"zoneDiscoverability": {
+    "$type": "ZoneDiscoveryState",
+    "state": 0,
+    "discoverableByTruck": true,
+    "discoverableByDrone": true,
+    "discoverableByBinocular": true,
+    "requiredSpecialistDrone": 6,
+    "requiredSpecialistBinocular": 6,
+    "discoveryMessage": "Camp found.",
+    "discoveryRewardMoney": null
+}
+```
+
+`6` is how the editor saves `NONE` for the two specialist fields. The toolkit's
+`build_objectives.py` writes this block for a "hidden camp" in its plan.
+
+**To check it in game:** deploy somewhere else on the map, open the map view and
+confirm the zone has no marker; drive to it and confirm the message appears and
+the marker stays.
+
 ## The trap: copying a block
 
 The block is easy to copy from another zone, and that is where the trouble starts.
 On the working maps examined, **every** zone that has a discoverability block at all
 has the same state value, `0`, and it belongs to zones the player is meant to find.
-That value is the first in the list, which reads as `NOT_EXPLORED`.
-<span class="prov prov-unver">unverified</span> that `0` is `NOT_EXPLORED`.
+That is `NOT_EXPLORED`.
 
 So copying a block from a typical existing zone onto one you want open usually
 copies "not explored", and **hides** it. The zone works perfectly and the player
@@ -91,10 +127,71 @@ Two more fields require a particular kind of specialist for a method to work:
 
 The value **`NONE`** switches the requirement off. <span class="prov prov-doc">documented</span>
 
-In the saved file these are stored as numbers, not names. Which number is which
-specialist type is not documented, and has not been worked out here. Choose the
-value in the Zone Settings plugin, which shows the names, rather than typing a number.
+In the saved file these are stored as numbers, not names. `NONE` is saved as `6`.
+Which number is which specialist type is not documented, and has not been worked
+out here. Choose the value in the Zone Settings plugin, which shows the names,
+rather than typing a number.
 <span class="prov prov-unver">unverified</span> how either requirement behaves in game.
+
+A requirement on the zone is only half of the arrangement. The specialist the
+player brings must also carry the `MayDiscoverZones` modifier, which has one
+switch for binoculars and one for the drone. Many of the game's own specialists
+have it. Two more modifiers widen how far a specialist discovers:
+`BinocularRadius` and `DroneScoutRadius`, each with a full radius and a partial
+(question mark) radius. See
+[the modifier list](../64-specialists/modifiers.html#maydiscoverzones) and
+[Custom specialists](../60-custom/specialists.html).
+<span class="prov prov-doc">documented</span>
+
+So a zone gated to a specialist class is a reason for the player to bring that
+specialist, and a custom specialist with `MayDiscoverZones` is only useful on
+maps that gate zones this way.
+
+## Climbs, fords and shortcuts: hint zones
+
+The base game marks its Climbs, Fords and Shortcuts with zones that carry
+`ZonePropertyHiddenHint`. Its only setting is a `zoneDiscoverability` block, so
+this is discoverability used for its own sake: a marker that tells the player
+"there is a way through here" once they have scouted it.
+<span class="prov prov-doc">documented</span>
+<span class="prov prov-unver">unverified</span> on a custom map by this guide.
+
+What Saber documents:
+
+- a hint zone shows **no locator in the world**. It is seen through binoculars,
+  from the drone, and in Map mode
+- its name and icon are set on the zone locator in the editor, as for any zone
+- the game's own icons are:
+
+| Hint | Icon 30 x 30 | Icon 40 x 40 |
+|---|---|---|
+| Climb | `exMountainAccess30` | `exMountainAccess40` |
+| Ford | `exRiverFord30` | `exRiverFord40` |
+| Shortcut | `exShortWay30` | `exShortWay40` |
+
+To set one up:
+
+1. Place a zone locator at the foot of the climb, on the ford, or at the mouth
+   of the shortcut. Give it a name the player will read on the map and the
+   matching pair of icons.
+2. Give the zone `ZonePropertyHiddenHint`.
+3. In its `zoneDiscoverability`, set the state to `NOT_EXPLORED` and leave on
+   only the methods you want. A ford the player should spot from the air keeps
+   `discoverableByDrone`; a climb visible from the valley floor keeps
+   `discoverableByBinocular`.
+4. Optionally set `requiredSpecialistDrone` or `requiredSpecialistBinocular`,
+   so that only a scouting specialist identifies it, and a `discoveryMessage`.
+5. Pack, deploy on a test save slot, and scout the spot by each method you
+   left on.
+
+Use hints to reward scouting: the passable line up a slope, the one shallow
+place in a river, a marsh crossing, a way around a hard section. Mark only
+routes you have driven, because a hint that leads to an impassable place reads
+to the player as a promise broken.
+
+Before a hint zone carries anything else, remember that it is a zone like any
+other: its Id has to match between the editor and Zone Settings, and a block
+copied onto a zone that should be open hides that zone.
 
 ## Messages and rewards for finding it
 
@@ -137,9 +234,14 @@ To show the player a search circle rather than an exact marker on any assignment
 `radiusSett` on the target. See
 [Stages and substages](../50-missions/stages.html#hiding-the-target).
 
-## What is not known yet
+## What has not been tested
 
-- which stored number corresponds to which state and which specialist type
-- whether each state behaves exactly as Saber describes in a running game
-- how the specialist requirements behave in game
+- the stored numbers of the four states after `NOT_EXPLORED`, and of each
+  specialist type other than `NONE`
+- whether the question-mark and the three "found" states behave as Saber
+  describes when a zone starts in them
+- a zone with one or two discovery methods switched off
+- the specialist requirements, and `MayDiscoverZones` against them
 - whether `discoveryRewardMoney` pays out
+- a `ZonePropertyHiddenHint` zone on a custom map: that it shows, with which
+  icon, and through which of binoculars, drone and Map mode

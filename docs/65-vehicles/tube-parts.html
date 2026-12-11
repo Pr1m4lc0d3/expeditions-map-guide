@@ -57,6 +57,9 @@
         <li>
           <a href="../00-start/downloads.html">Downloads</a>
         </li>
+        <li>
+          <a href="../00-start/building-order.html">The order to build a map in</a>
+        </li>
       </ul>
     </section>
     <section>
@@ -78,6 +81,9 @@
           <a href="../20-land/water.html">Rivers, lakes and waterfalls</a>
         </li>
         <li>
+          <a href="../20-land/streams-and-ponds.html">Streams, ponds and drainage</a>
+        </li>
+        <li>
           <a href="../20-land/real-terrain.html">Using real-world terrain</a>
         </li>
       </ul>
@@ -89,6 +95,9 @@
           <a href="../30-dressing/models.html">Models, rocks and cliffs</a>
         </li>
         <li>
+          <a href="../30-dressing/built-places.html">Built places - homes, farms, shops and towns</a>
+        </li>
+        <li>
           <a href="../30-dressing/making-models.html">Making and importing your own models</a>
         </li>
         <li>
@@ -96,10 +105,10 @@
         </li>
         <li>
           <a href="../30-dressing/fence-lines.html">Breakable fences and guardrails from a line</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../30-dressing/colour.html">Color and textures</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../30-dressing/sound.html">Music and sound</a>
         </li>
@@ -119,10 +128,10 @@
         </li>
         <li>
           <a href="../40-zones/construction-zones.html">Construction zones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../40-zones/discoverability.html">Hiding and revealing zones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../40-zones/gateways.html">Gateways between maps</a>
         </li>
@@ -133,7 +142,7 @@
       <ul>
         <li>
           <a href="../50-missions/objective-system-map.html">The objective system map</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../50-missions/objectives-overview.html">Objectives in one page</a>
         </li>
@@ -409,14 +418,14 @@ once and was caught by the owner, not by a render, because the renderer drew bot
 <p>A clearance or &ldquo;how far did it move&rdquo; number is only as good as the code that measures it. Before
 believing one, run it on two cases where you already know the answer:</p>
 <ul>
-<li>the part against <strong>itself</strong>: the answer must be 0.0 mm;</li>
-<li>the part against <strong>a copy moved 3 mm</strong>: the answer must be 3.0 mm.</li>
+<li>the part against <strong>itself</strong>: the answer must be 0 in (0.0 mm);</li>
+<li>the part against <strong>a copy moved 0.12 in (3 mm)</strong>: the answer must be 0.12 in (3.0 mm).</li>
 </ul>
-<p>On this project a point-to-surface measurer read 3.8 mm for a part against itself. It only checked
+<p>On this project a point-to-surface measurer read 0.15 in (3.8 mm) for a part against itself. It only checked
 the few triangles whose centers were nearest each point; a large flat face (a sheet, a foot plate)
 has its center far from points on its own edge, and dozens of tiny weld-bead faces crowded out the
-right one. The fix was to split every face down to edges of 2 cm or less and check more candidates
-(128). The proof it worked was the two controls reading 0.00 and 3.00 mm, not the code looking
+right one. The fix was to split every face down to edges of 0.79 in (2 cm) or less and check more candidates
+(128). The proof it worked was the two controls reading 0.00 and 0.12 in (3.00 mm), not the code looking
 right. A number from an untested measurer that &ldquo;passes&rdquo; proves nothing.</p>
 <h2 id="installing-over-a-mod-that-other-tools-have-patched">Installing over a mod that other tools have patched<a class="headerlink" href="#installing-over-a-mod-that-other-tools-have-patched" title="Permanent link">#</a></h2>
 <p>A truck mod is often changed after its own build: another tool adds custom wheels to its pak, a

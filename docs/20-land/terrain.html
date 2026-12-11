@@ -57,6 +57,9 @@
         <li>
           <a href="../00-start/downloads.html">Downloads</a>
         </li>
+        <li>
+          <a href="../00-start/building-order.html">The order to build a map in</a>
+        </li>
       </ul>
     </section>
     <section>
@@ -78,6 +81,9 @@
           <a href="../20-land/water.html">Rivers, lakes and waterfalls</a>
         </li>
         <li>
+          <a href="../20-land/streams-and-ponds.html">Streams, ponds and drainage</a>
+        </li>
+        <li>
           <a href="../20-land/real-terrain.html">Using real-world terrain</a>
         </li>
       </ul>
@@ -89,6 +95,9 @@
           <a href="../30-dressing/models.html">Models, rocks and cliffs</a>
         </li>
         <li>
+          <a href="../30-dressing/built-places.html">Built places - homes, farms, shops and towns</a>
+        </li>
+        <li>
           <a href="../30-dressing/making-models.html">Making and importing your own models</a>
         </li>
         <li>
@@ -96,10 +105,10 @@
         </li>
         <li>
           <a href="../30-dressing/fence-lines.html">Breakable fences and guardrails from a line</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../30-dressing/colour.html">Color and textures</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../30-dressing/sound.html">Music and sound</a>
         </li>
@@ -119,10 +128,10 @@
         </li>
         <li>
           <a href="../40-zones/construction-zones.html">Construction zones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../40-zones/discoverability.html">Hiding and revealing zones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../40-zones/gateways.html">Gateways between maps</a>
         </li>
@@ -133,7 +142,7 @@
       <ul>
         <li>
           <a href="../50-missions/objective-system-map.html">The objective system map</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../50-missions/objectives-overview.html">Objectives in one page</a>
         </li>
@@ -353,8 +362,11 @@ of the grid the editor actually reads, <em>when</em> it reads it, and how precis
 height can be stored at all.</p>
 <p>This page covers those three things. Get them wrong and you can spend a day
 editing a file the editor never looks at.</p>
+<p>For where the ground&rsquo;s <em>shape</em> should come from, see <a href="real-terrain.html">using real-world
+terrain</a>. For when terrain work falls among the other jobs, see <a href="../00-start/building-order.html">the
+order to build a map in</a>.</p>
 <h2 id="size-and-height-are-fixed-when-you-create-the-map">Size and height are fixed when you create the map<a class="headerlink" href="#size-and-height-are-fixed-when-you-create-the-map" title="Permanent link">#</a></h2>
-<p>A map is measured in <strong>blocks</strong>. Each block is 24 m square.
+<p>A map is measured in <strong>blocks</strong>. Each block is 79 ft (24 m) square.
 <span class="prov prov-doc">documented</span> You set the number of blocks and
 the <strong>Max height</strong> when you create the terrain, and both are read-only in the
 terrain properties afterwards.</p>
@@ -428,6 +440,46 @@ on open, so new paint lies on the old ground and looks like a mess. Press Rebuil
 and save before judging the ground. The built files are only rewritten then.
 <span class="prov prov-unver">measured</span></p>
 </div>
+<h2 id="opening-a-map-after-a-script-changed-it">Opening a map after a script changed it<a class="headerlink" href="#opening-a-map-after-a-script-changed-it" title="Permanent link">#</a></h2>
+<p>Those three warnings add up to a fixed routine. Follow it every time a script writes
+heights, paint, overlays or models into a map.</p>
+<ol>
+<li><strong>Close the map in the editor before the script writes anything.</strong> The editor reads the
+   tiles when the map opens and writes its own copy back when you save. Tiles written while
+   the map is open are ignored by the rebuild and then overwritten by the next save.
+   <span class="prov prov-unver">measured</span></li>
+<li><strong>Open the map and answer No to the backup prompt.</strong> If the editor asks <em>&ldquo;You have backup
+   for this level, would you like to load it?&rdquo;</em>, it is offering its own autosave of the
+   map&rsquo;s overlays and subgroups, kept in
+   <code>AppData\Roaming\Expeditions Editor\backup\&lt;map&gt;\&lt;time stamp&gt;\</code>. That autosave was made
+   before the script ran and knows nothing about files written while the editor was closed.
+   Answering Yes lays the old roads and old model groups back over the new ones.
+   <span class="prov prov-unver">measured</span></li>
+<li><strong>Press Rebuild Terrain, then look.</strong> Until you do, you are judging new paint on old
+   ground.</li>
+<li><strong>Save.</strong> The built terrain in the map&rsquo;s level folder is only rewritten then.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">The failure that taught step 2</p>
+<p>On one map a script split a road at a bridge and replaced a group of rocks. The backup
+prompt was answered Yes. The unsplit road came back, the old rock files came back beside
+the new ones so there were two layers of rocks, and that reverted state was what got
+packed and driven. When a drive shows a script&rsquo;s edits &ldquo;undone&rdquo;, search the editor&rsquo;s
+<code>Log.txt</code> for <code>backup for this level</code> before suspecting the script. Leave the backup
+folders alone; they belong to the editor. <span class="prov prov-unver">measured</span></p>
+</div>
+<p>To tell how stale the built ground is, compare the tiles with the built
+<code>Media\levels\&lt;map&gt;\height_map.dds</code>. On a full-size map that file is a 128-byte header
+followed by <code>4033 x 4033</code> 16-bit integers, one row per z and one column per x, linear in
+height. <span class="prov prov-unver">measured</span></p>
+<div class="admonition note">
+<p class="admonition-title">"Could not load terrain .STG file. Create it?"</p>
+<p>The built <code>data_editor.stg</code> lists the models the map used when it was last built. If a
+script removes models that the file still lists, the editor shows this message on open.
+Back up the map&rsquo;s <code>prebuild</code> folder, answer <strong>Yes</strong>, and the editor rebuilds the terrain
+file from the source. That worked on one map in November 2026.
+<span class="prov prov-unver">measured</span></p>
+</div>
 <h3 id="tile-resolutions">Tile resolutions<a class="headerlink" href="#tile-resolutions" title="Permanent link">#</a></h3>
 <p>Different layers are stored at different resolutions. Measured on a full-size
 <code>84 x 84</code> map: <span class="prov prov-unver">measured</span></p>
@@ -451,8 +503,18 @@ and save before judging the ground. The built files are only rewritten then.
 <td>water mud (<code>_water_mud.tga</code>)</td>
 <td><code>63</code></td>
 </tr>
+<tr>
+<td>quick mud</td>
+<td><code>147</code></td>
+</tr>
+<tr>
+<td>per-block material layout</td>
+<td><code>21</code></td>
+</tr>
 </tbody>
 </table></div>
+<p>The deep Mud layer is not an image at this scale at all. It has its own file, described
+under <a href="#the-mud-layer-file">the Mud layer file</a> below.</p>
 <p>The full-size master is four tiles plus one pixel: <code>1008 x 4 + 1 = 4033</code>. At
 <code>2016 m</code> across that is <code>0.5 m</code> per height sample.</p>
 <h2 id="bringing-in-a-heightmap-from-another-tool">Bringing in a heightmap from another tool<a class="headerlink" href="#bringing-in-a-heightmap-from-another-tool" title="Permanent link">#</a></h2>
@@ -501,28 +563,28 @@ matching what was measured on real tiles:
 </thead>
 <tbody>
 <tr>
-<td>16 to 32 m</td>
-<td><code>1.6 cm</code></td>
+<td>52 to 105 ft (16 to 32 m)</td>
+<td>0.6 in (<code>1.6 cm</code>)</td>
 </tr>
 <tr>
-<td>32 to 64 m</td>
-<td><code>3.1 cm</code></td>
+<td>105 to 210 ft (32 to 64 m)</td>
+<td>1.2 in (<code>3.1 cm</code>)</td>
 </tr>
 <tr>
-<td>64 to 128 m</td>
-<td><code>6.3 cm</code></td>
+<td>210 to 420 ft (64 to 128 m)</td>
+<td>2.5 in (<code>6.3 cm</code>)</td>
 </tr>
 <tr>
-<td>128 to 256 m</td>
-<td><code>12.5 cm</code></td>
+<td>420 to 840 ft (128 to 256 m)</td>
+<td>4.9 in (<code>12.5 cm</code>)</td>
 </tr>
 <tr>
-<td>256 to 512 m</td>
-<td><code>25 cm</code></td>
+<td>840 to 1,680 ft (256 to 512 m)</td>
+<td>9.8 in (<code>25 cm</code>)</td>
 </tr>
 </tbody>
 </table></div>
-<p>On an upland road at about 200 m, the profile measured as a literal staircase:
+<p>On an upland road at about 656 ft (200 m), the profile measured as a literal staircase:
 median tread <code>1.5 m</code>, median riser <code>12.5 cm</code>, the exact step size. That is a
 washboard. <span class="prov prov-unver">measured</span></p>
 <div class="admonition note">
@@ -544,7 +606,7 @@ roughly 4 degrees hides them. <span class="prov prov-unver">measured</span></p>
 ground above zero. Rescaling cancels out.
 <span class="prov prov-unver">measured</span></p>
 <p><strong>So route roads low.</strong> Valley floors and creek bottoms have the finest
-precision on the map. Below about 64 m the step is <code>3 cm</code> or less.</p>
+precision on the map. Below about 210 ft (64 m) the step is <code>3 cm</code> or less.</p>
 <div class="admonition tip">
 <p class="admonition-title">Measure grade over a sensible distance</p>
 <p>A <code>0.2 m</code> step is a 40% grade over half a meter. Measure grade over about
@@ -568,11 +630,24 @@ it. <span class="prov prov-unver">measured</span></p>
   meant to change</li>
 <li>protects water channels and their banks, plus a margin</li>
 <li>takes explicit no-go circles for ground you reshaped by hand</li>
-<li>caps how far it moves the ground. Keep it near <code>3 m</code>. Forcing a gradient onto a
-  bad alignment once produced <code>30 m</code> embankments, and ground that differs from
+<li>caps how far it moves the ground. Keep it near 10 ft (<code>3 m</code>). Forcing a gradient onto a
+  bad alignment once produced 100 ft (<code>30 m</code>) embankments, and ground that differs from
   its surroundings by that much has a cliff at every edge.
   <span class="prov prov-unver">measured</span></li>
+<li>keeps a backup of the tiles it is about to change, and a record of the change itself, so
+  the edit can be taken back exactly</li>
 </ul>
+<p><strong>Ground shaped by hand is the level its maker wants.</strong> A hand Flatten or a hand-cut pond
+is a decision, not noise. Build on it; never &ldquo;restore&rdquo; over it from an older copy or a
+design file. On one map an erosion pass that was meant to touch only the hand-edited
+areas moved mountains elsewhere by as much as 180 ft (<code>55 m</code>).
+<span class="prov prov-unver">measured</span> A tool that finds &ldquo;the hand edits&rdquo; by
+comparing the tiles with a design file also has a trap: run it a second time and it treats
+its own first write as hand edits.</p>
+<p><strong>Undo by putting the saved cells back, not by rebuilding.</strong> Rebuilding the old shape from
+a formula never gives the same ground. Copy the backed-up cells back. An undo also has to
+clear what was painted on the undone ground: on one map a ditch was taken back out but the
+rock paint from its walls stayed on a dirt road. <span class="prov prov-unver">measured</span></p>
 <p>The toolkit&rsquo;s <code>push_heights.py</code> works this way for a road network: it writes
 only inside the road corridor, protects water by default, and takes no-go
 circles. It dry-runs by default and only writes with <code>--apply</code>. See <a href="../80-ai-tools/toolkit.html">the
@@ -592,6 +667,87 @@ reverted the night&rsquo;s work. <span class="prov prov-unver">measured</span></
 <p>Before treating either copy as the truth, compare the tiles against the
 built <code>height_map.dds</code>.</p>
 </div>
+<h2 id="look-at-the-whole-result-before-you-call-it-done">Look at the whole result before you call it done<a class="headerlink" href="#look-at-the-whole-result-before-you-call-it-done" title="Permanent link">#</a></h2>
+<p>A scripted terrain change can pass every number you check and still be nonsense. On one
+map a set of new streams passed &ldquo;the bed never climbs&rdquo; and &ldquo;nothing is cut under a road&rdquo;,
+and four gross faults were found in the editor within minutes: a stream that started on a
+dirt road and cut a highway, two channels running sideways along a lakeshore, a stream
+turned away from its old mouth with the old groove half filled, and a roadside ditch
+rebuilt three times that looked worse each time. Every check had looked at one piece.
+<span class="prov prov-unver">measured</span></p>
+<p>Before any terrain or water write:</p>
+<ol>
+<li><strong>Read the roads first.</strong> Load every road overlay
+   (<code>prebuild\&lt;map&gt;\data\Overlay\*.xml</code>; widths come from <code>DefaultWidth</code> in
+   <code>Media\classes\overlays\*.xml</code>) and keep clear of them: no stream head within 100 ft
+   (<code>30 m</code>) of a road, no ground change under a road band, no paint or wetness on it.</li>
+<li><strong>Run a drain check.</strong> Fill every closed hollow to its spill level and measure how deep
+   the fill is. A canyon that passed every other check turned out to be a dead-end box: a
+   floor that ran level for 0.8 mi (<code>1.3 km</code>) and then met a wall, a closed pit 145 ft
+   (<code>44 m</code>) deep that water could not leave. <span class="prov prov-unver">measured</span></li>
+<li><strong>Draw a fine-relief picture of the whole map.</strong> Subtract a blurred copy of the ground
+   from the ground (a blur of about 20 ft (<code>6 m</code>) works), clip the result to about 4 ft
+   (<code>1.2 m</code>) either way, and look at all of it. Ruler-straight lines, patch edges, stripes
+   and steps under 3 ft (<code>1 m</code>) high are invisible to height statistics and obvious in this
+   picture. A straight line, a square corner or a perfect circle is never natural.</li>
+<li><strong>Render ground-level views.</strong> A top-down hillshade flatters a wall and exaggerates
+   gentle relief. Two fake rock horns beside a map edge passed every number and were caught
+   only in a view from the ground. After a fill or a ramp, look at it from behind and from
+   both ends, not only from the front. <span class="prov prov-unver">measured</span></li>
+<li><strong>Render an overview of the whole changed area</strong> with flow arrows on the water, and ask
+   of each feature: would water or rock do this here?</li>
+<li><strong>Then open the editor, Rebuild Terrain, and look yourself</strong> before anyone else judges
+   it. Shaded pictures exaggerate: channels 3 to 6 ft (<code>1</code> to <code>2 m</code>) deep that stood out in
+   a hillshade were invisible in the editor from 330 ft (<code>100 m</code>) up.
+   <span class="prov prov-unver">measured</span></li>
+</ol>
+<p>Three habits go with that list:</p>
+<ul>
+<li><strong>A fault you list as &ldquo;still there&rdquo; is a fault a player will find.</strong> A straight trench
+  that had been noted and left turned out to be the first thing seen in the editor. Fix it
+  or do not write.</li>
+<li><strong>A second failure at the same spot means the feature does not belong there.</strong> Stop and
+  question it. Do not tune it a third time.</li>
+<li><strong>A water feature is finished when it has a visible channel, bed paint, and clean
+  surroundings</strong>, not when its heights are written. See <a href="water.html">rivers, lakes and
+  waterfalls</a>.</li>
+</ul>
+<p>The checks above are described as a method; no public tool in this guide runs them as one
+gate.</p>
+<h2 id="the-mud-layer-file">The Mud layer file<a class="headerlink" href="#the-mud-layer-file" title="Permanent link">#</a></h2>
+<p>The editor&rsquo;s Geometry &gt; <strong>Mud</strong> brush paints the deep mud a truck sinks into. It is stored
+per tile in a file with no extension, <code>prebuild\&lt;map&gt;\data\&lt;col&gt;_&lt;row&gt;\mud</code>. The format
+below was decoded in December 2026: 303 hand-painted blocks from one map were read and
+written back byte for byte, the editor loaded files written this way and saved them again,
+and the result was driven in the game. <span class="prov prov-unver">measured</span></p>
+<div class="hl"><pre><span></span><code>mud file      uint32 count, then `count` records of 264,685 bytes, sorted by (bx, bz)
+
+record        int32 bx, int32 bz      block index. A block is 24 m; x = bx * 24 - half the map
+              49 x 49 bytes           DEPTH, 0-255, one value per 0.5 m node, [z][x]
+              uint32 262,272          size of the picture that follows
+              DDS, 256 x 256, BGRA    the painted mud picture, [z][x]:
+                                      bytes 128, 128, 155, then COVER, 0-251
+</code></pre></div>
+
+<ul>
+<li>A block is the map&rsquo;s own 79 ft (<code>24 m</code>) block, and depth is stored at nodes 1.6 ft
+  (<code>0.5 m</code>) apart. Node 48 of one block is node 0 of the next, so neighbors must carry the
+  same values along their shared edge. On the reference map every neighboring pair did.</li>
+<li><strong>Depth</strong> is how far the truck sinks. <strong>Cover</strong> is how strongly the mud is drawn. At the
+  rim of a brush stroke on the reference map, depth followed cover as roughly
+  <code>55 * (cover / 251) ^ 2.76</code>; under full cover, depth keeps rising with more strokes.</li>
+<li>A block belongs to the tile that holds its <strong>center</strong>. On a map whose block count is not
+  a multiple of four, a block whose center falls exactly on a tile line goes to the higher
+  tile. The editor loaded such blocks from the lower tile and saved them back into the
+  higher one.</li>
+<li>A tile with no mud has no <code>mud</code> file.</li>
+<li>A companion file <code>mud_meta</code> holds a magic number and the map&rsquo;s block counts in x and z.</li>
+</ul>
+<p>What is not known: how deep one depth unit is in the game. For scale, the hand-painted mud
+on the reference map had a median depth value of <code>34</code>, a 90th percentile of <code>90</code> and a 99th
+of <code>173</code>, and holes written at <code>165</code> to <code>185</code> drove well.</p>
+<p>For what to put in this layer and where, see <a href="brushes.html#mud-and-wetness">mud and wetness</a>.
+No public tool in this guide writes the file.</p>
 <h2 id="not-yet-known">Not yet known<a class="headerlink" href="#not-yet-known" title="Permanent link">#</a></h2>
 <ul>
 <li>Why some tiles were left stale in the case above, and how to predict it.</li>
@@ -601,6 +757,7 @@ built <code>height_map.dds</code>.</p>
   settled by a clean test.</li>
 <li>Whether Max height above <code>512</code> is accepted.</li>
 <li>Whether neighboring tiles share an edge pixel. Two measurements disagree.</li>
+<li>How deep one unit of Mud depth is in the game.</li>
 </ul>
 <h2 id="before-you-build">Before you build<a class="headerlink" href="#before-you-build" title="Permanent link">#</a></h2>
 <p>Read Saber&rsquo;s own pages for the topic first. With the toolkit:</p>
@@ -608,7 +765,7 @@ built <code>height_map.dds</code>.</p>
 </code></pre></div></article>
 
       <nav class="seq" aria-label="Previous and next page">
-<a class="seq-prev" href="../00-start/downloads.html"><span>Previous</span>Downloads</a><a class="seq-next" href="../20-land/brushes.html"><span>Next</span>The brushes</a>      </nav>
+<a class="seq-prev" href="../00-start/building-order.html"><span>Previous</span>The order to build a map in</a><a class="seq-next" href="../20-land/brushes.html"><span>Next</span>The brushes</a>      </nav>
   </main>
 
   <aside class="onthispage" aria-label="On this page">
@@ -616,7 +773,8 @@ built <code>height_map.dds</code>.</p>
     <div class="toc">
 <ul>
 <li><a href="#size-and-height-are-fixed-when-you-create-the-map">Size and height are fixed when you create the map</a></li>
-<li><a href="#where-the-heights-live">Where the heights live</a><ul>
+<li><a href="#where-the-heights-live">Where the heights live</a></li>
+<li><a href="#opening-a-map-after-a-script-changed-it">Opening a map after a script changed it</a><ul>
 <li><a href="#tile-resolutions">Tile resolutions</a></li>
 </ul>
 </li>
@@ -626,6 +784,8 @@ built <code>height_map.dds</code>.</p>
 </ul>
 </li>
 <li><a href="#writing-heights-back-into-the-tiles">Writing heights back into the tiles</a></li>
+<li><a href="#look-at-the-whole-result-before-you-call-it-done">Look at the whole result before you call it done</a></li>
+<li><a href="#the-mud-layer-file">The Mud layer file</a></li>
 <li><a href="#not-yet-known">Not yet known</a></li>
 <li><a href="#before-you-build">Before you build</a></li>
 </ul>

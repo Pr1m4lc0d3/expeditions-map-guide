@@ -305,8 +305,8 @@ Why the steps are the way they are:
   are found on their own; the doubled floor is removed only in the height band
   you name with `--floor`.
 - **`--length`, not `--height`.** An awning or mast eats a height budget and the
-  body comes out small. Main-base modules are about 12.5 m long with `--sink 0.3`;
-  outpost models 5 to 6 m with `--sink 0.1`. Every vanilla main-base module
+  body comes out small. Main-base modules are about 41 ft (12.5 m) long with `--sink 0.3`;
+  outpost models 16 to 20 ft (5 to 6 m) with `--sink 0.1`. Every vanilla main-base module
   reaches a little below the ground, so uneven terrain shows no gap.
 - **`--two-sided`.** Meshy models are single-sided, and without it you can see
   through the walls from inside.
@@ -427,7 +427,7 @@ Restart the game so it finds the new pak, then check, in this order:
    `UI_BASE_BUILDING_SUBHEADER` as its heading is an id collision (Step 2).
 2. The module builds at a **main base** and at an **outpost**, and each shows
    the right model.
-3. Look at it up close and from about 30 m, in daylight and with headlights at
+3. Look at it up close and from about 98 ft (30 m), in daylight and with headlights at
    night. Crop and brighten a screenshot before you judge it; a dark screenshot
    has hidden a blurred texture before.
 4. It does its job: open its panel, trade, craft, add armor, whatever the

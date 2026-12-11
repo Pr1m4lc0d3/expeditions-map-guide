@@ -57,6 +57,9 @@
         <li>
           <a href="../00-start/downloads.html">Downloads</a>
         </li>
+        <li>
+          <a href="../00-start/building-order.html">The order to build a map in</a>
+        </li>
       </ul>
     </section>
     <section>
@@ -78,6 +81,9 @@
           <a href="../20-land/water.html">Rivers, lakes and waterfalls</a>
         </li>
         <li>
+          <a href="../20-land/streams-and-ponds.html">Streams, ponds and drainage</a>
+        </li>
+        <li>
           <a href="../20-land/real-terrain.html" aria-current="page">Using real-world terrain</a>
         </li>
       </ul>
@@ -89,6 +95,9 @@
           <a href="../30-dressing/models.html">Models, rocks and cliffs</a>
         </li>
         <li>
+          <a href="../30-dressing/built-places.html">Built places - homes, farms, shops and towns</a>
+        </li>
+        <li>
           <a href="../30-dressing/making-models.html">Making and importing your own models</a>
         </li>
         <li>
@@ -96,10 +105,10 @@
         </li>
         <li>
           <a href="../30-dressing/fence-lines.html">Breakable fences and guardrails from a line</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../30-dressing/colour.html">Color and textures</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../30-dressing/sound.html">Music and sound</a>
         </li>
@@ -119,10 +128,10 @@
         </li>
         <li>
           <a href="../40-zones/construction-zones.html">Construction zones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../40-zones/discoverability.html">Hiding and revealing zones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../40-zones/gateways.html">Gateways between maps</a>
         </li>
@@ -133,7 +142,7 @@
       <ul>
         <li>
           <a href="../50-missions/objective-system-map.html">The objective system map</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../50-missions/objectives-overview.html">Objectives in one page</a>
         </li>
@@ -352,7 +361,10 @@ of real ground, and a real place has already solved problems that are hard to
 solve by hand: where the valleys drain, how steep the slopes sit, and where a road
 can climb a hillside.</p>
 <p>This page covers where that data comes from, what it does and does not contain,
-and the checks that catch the mistakes it makes easy.</p>
+and the checks that catch the mistakes it makes easy. The second half is about
+using real ground as raw material for a map of your own design: laying out the
+land, borrowing a waterfall or a canyon from a real place, matching a neighboring
+map, and the scenery past the edge.</p>
 <h2 id="where-the-data-comes-from">Where the data comes from<a class="headerlink" href="#where-the-data-comes-from" title="Permanent link">#</a></h2>
 <div class="table-scroll"><table>
 <thead>
@@ -457,6 +469,33 @@ python fetch_trails.py level_&lt;name&gt; &lt;lat&gt; &lt;lon&gt; --span 2016 --
 
 <p><strong>The real switchbacks, driven in the game.</strong> The shelf road and the hairpins below it came with the elevation data; nothing here was sculpted by hand.</p>
 <p><img alt="A truck on a narrow shelf road above real switchbacks in the game" src="../assets/land/real-switchbacks-in-game.jpg" /></p>
+<h3 id="erase-the-road-marks-when-the-roads-are-yours">Erase the road marks when the roads are yours<a class="headerlink" href="#erase-the-road-marks-when-the-roads-are-yours" title="Permanent link">#</a></h3>
+<p>Everything above is for <strong>recreating a real place</strong>, where you want its real road. It
+turns into a fault when you borrow real ground as the base for a map of your own design.
+The survey&rsquo;s road benches, building pads, parking lots, campgrounds, railway cuttings and
+logging tracks come along with it. They read as stains in the ground: benches that end at
+nothing, in places where you have no road, and they fix a route before you have chosen
+one.</p>
+<p>For a map with its own road plan:</p>
+<ol>
+<li><strong>Scan the whole map for marks before anyone judges the ground.</strong> Use a hillshade and a
+   fine-relief picture of all of it (see <a href="terrain.html#look-at-the-whole-result-before-you-call-it-done">look at the whole
+   result</a>), not only the
+   places you already suspect.</li>
+<li><strong>Erase each mark</strong> by replacing the bench with ground that carries the slope on either
+   side across it, and check the patch against its neighbors. A patch that is smoother than
+   the ground beside it is its own stain.</li>
+<li><strong>Never cut a road bench into the heightmap by script.</strong> Lay roads as
+   <a href="roads.html">overlays</a> on the lines you choose, and let the overlay&rsquo;s own Flatten shape
+   the ground at Rebuild.</li>
+</ol>
+<p>Skip the first step and the marks get found later, one at a time, by whoever drives the
+map. On one mountain valley map the marks were pointed out several times, one place at a
+time, before all of them were erased in a single pass over the whole map.
+<span class="prov prov-unver">measured</span></p>
+<p>No public tool in this guide finds or erases the marks. When you copy ground from a
+neighboring map of your own, a blur of about 40 ft (<code>12 m</code>) takes that map&rsquo;s road bench and
+pads off the copy. <span class="prov prov-unver">measured</span></p>
 <h2 id="getting-the-orientation-right">Getting the orientation right<a class="headerlink" href="#getting-the-orientation-right" title="Permanent link">#</a></h2>
 <p>It is easy to import a real place mirror-imaged, and hard to notice. A valley
 looks like a valley either way round. What gives it away is that two layers built
@@ -498,7 +537,7 @@ terrain:</p>
 <p><span class="prov prov-unver">measured</span></p>
 <p>So: after importing a real place, <strong>overlay the roads on the terrain and confirm
 they agree.</strong> In the toolkit:</p>
-<div class="hl"><pre><span></span><code>python check_new_map.py &lt;name&gt; --relief &lt;metres&gt;
+<div class="hl"><pre><span></span><code>python check_new_map.py &lt;name&gt; --relief &lt;meters&gt;
 </code></pre></div>
 
 <p>It takes the map name without the <code>level_</code> prefix and the relief reported by the
@@ -535,6 +574,399 @@ a river object needs. It gives no depth.</p>
 </ul>
 <p>None of these has been imported into a map in this guide yet. See <a href="water.html">rivers, lakes
 and waterfalls</a> for building the water itself.</p>
+<h2 id="start-from-the-ground-not-from-lines">Start from the ground, not from lines<a class="headerlink" href="#start-from-the-ground-not-from-lines" title="Permanent link">#</a></h2>
+<p>A map layout that starts as roads and creeks drawn on a blank square looks fake however
+much the lines wiggle. Real creeks are where the ground drains. Real roads are where the
+ground lets a truck climb. A line drawn before the topography has no reason to be where it
+is.</p>
+<p>The order that works:</p>
+<ol>
+<li><strong>Ground.</strong> Ridges, valleys and the fall of the land. A real elevation model is the
+   best base.</li>
+<li><strong>Drainage.</strong> Creeks fall out of the ground: route them down the lowest path and they
+   end up where water would run.</li>
+<li><strong>Roads</strong>, routed over that ground by grade and cost. On one climb a least-cost search
+   over the real ground gave a 784 ft (<code>239 m</code>) road at a 12% mean and 17% steepest grade
+   with no cut or fill; the same climb drawn by hand as straight legs was a ruler ramp
+   that needed 79 ft (<code>24 m</code>) of fill. <span class="prov prov-unver">measured</span></li>
+<li><strong>Places</strong>, sited where the land suits them.</li>
+</ol>
+<p>Three rules keep that order honest:</p>
+<ul>
+<li><strong>Every plan picture shows the topography under every line</strong>, as contours or a
+  hillshade. A plan on a blank background cannot be checked.</li>
+<li><strong>A sketch is a rough draft, not a trace.</strong> Height labels on a painted concept sheet are
+  a check on the result, not data: on one sheet the colors contradicted the labels by as
+  much as 1,430 ft (<code>435 m</code>), and a surface fitted through the labels tilted the whole
+  valley until its ponds sat on 50 to 70% slopes.
+  <span class="prov prov-unver">measured</span></li>
+<li><strong>Erosion is never the fix for bad landforms.</strong> Build the landforms deliberately, then
+  the drainage, then the detail, and check each stage in the editor before the next. A
+  map that was eroded, then eroded again in place of fixing the landforms, then eroded a
+  third time over hand repairs, had to be started over.</li>
+</ul>
+<p>The full sequence, from terrain to play test, is on <a href="../00-start/building-order.html">the order to build a map
+in</a>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Make plan pictures that explain themselves</p>
+<p>Anyone who will draw on or judge a plan works on the image, not on your notes. Put
+everything on the image: two maps side by side (a pale black-and-white one to draw on,
+and one colored by height), every mark labeled with its name and not a letter, a grid,
+and the legend in a strip on the picture. Name a place by its map side and corner
+first (&ldquo;on the north edge, in the northeast corner, about 1,000 ft in from the east
+edge&rdquo;); an offset from some other feature is easy to misread as a new location.</p>
+</div>
+<h2 id="borrow-landforms-from-real-ground">Borrow landforms from real ground<a class="headerlink" href="#borrow-landforms-from-real-ground" title="Permanent link">#</a></h2>
+<p>When the map needs a landform its base ground lacks, such as a waterfall, a gorge, a
+cliff, a canyon or an island, <strong>transplant one from real 3.3 ft (1 m) lidar.</strong> Do not build it from
+a formula.</p>
+<p>Shapes made from smooth ramps, noise and lines with a width read as made, however much
+noise is added. Every formula landform tried on one mountain valley map was rejected on
+sight, in renders or in the editor: a slab cliff with a straight trench for a falls, a bench that came
+out as a mesa and then as a quarry scoop, hills with one even profile from toe to ridge,
+a flat-topped drum for an island, canyon walls like organ pipes, and a carved canyon that
+was a straight sheer ditch. A coarse design grid makes it worse: a landform designed at
+13 ft (<code>4 m</code>) and enlarged to the map&rsquo;s 1.6 ft (<code>0.5 m</code>) grid leaves stair-steps on every
+steep wall. The same turned out to be true of lowland: formula valley floors, channels and
+leveled yards failed exactly as formula hills did.
+<span class="prov prov-unver">measured</span></p>
+<p>The method:</p>
+<ol>
+<li><strong>Find real places that have the landform.</strong> Fetch each at <code>1 m</code> with
+   <code>fetch_terrain.py</code>. Large requests are refused, so big areas come in pieces.</li>
+<li><strong>Make a candidate sheet</strong>: one panel per place at the same scale, with its name inside
+   the panel, and pick from that.</li>
+<li><strong>Lay the chosen patch in rigid, at true scale</strong>, without stretching, then blend the
+   seam into the map&rsquo;s ground.</li>
+<li><strong>Check it</strong> as described under <a href="terrain.html#look-at-the-whole-result-before-you-call-it-done">look at the whole
+   result</a>, from the ground
+   as well as from above, <strong>before writing it to the tiles</strong>.</li>
+</ol>
+<p>Real gorges that have served as sources include the Lower Falls of the Yellowstone in
+Wyoming, Palouse Falls in Washington and Malad Gorge in Idaho.</p>
+<p>An <strong>island</strong> needs no real island. Cut a real knoll at one contour line and sink it so
+that contour becomes the shoreline. <strong>Shores</strong> slope gently into shallow water by default
+and are steep only where a steep bank really meets the water.</p>
+<h3 id="what-the-survey-brings-along-with-it">What the survey brings along with it<a class="headerlink" href="#what-the-survey-brings-along-with-it" title="Permanent link">#</a></h3>
+<p>Each of these cost a rejected write. <span class="prov prov-unver">measured</span></p>
+<ul>
+<li><strong>Human marks.</strong> The plateau beside a real gorge is often farmland, highway and parking
+  lots. Take only the part you need: on one gorge the cut was limited to about 380 ft
+  (<code>115 m</code>) from the river line, and 180 ft (<code>55 m</code>) at the falls, to leave a highway&rsquo;s
+  cuttings behind. A railway cutting that a patch edge chopped off square became a
+  straight &ldquo;canal&rdquo; 50 ft wide and 525 ft long (<code>15 m</code> by <code>160 m</code>) on the map.</li>
+<li><strong>Survey seams.</strong> Where two surveys meet, the data can carry a straight scarp, and part
+  of an area may hold only coarse 33 ft (10 m) data that comes through as a flat plateau. Blurring
+  a seam does not hide it.</li>
+<li><strong>Flattened water.</strong> A hydro-flattened river above a falls arrives as a dead-flat plate.</li>
+<li><strong>Row order.</strong> Some stored elevation arrays run south to north. Reading one north-up put
+  a river 460 ft (<code>140 m</code>) from where it belonged. Check against a known feature, as under
+  <a href="#getting-the-orientation-right">getting the orientation right</a>.</li>
+</ul>
+<h3 id="blending-a-patch-in">Blending a patch in<a class="headerlink" href="#blending-a-patch-in" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Match the patch to the map&rsquo;s level at its edge.</strong> A patch that sits high leaves a
+  levee along its outline.</li>
+<li><strong>No hard mask edges.</strong> A patch or a fill cut off along a straight line, a square window
+  or a circle leaves exactly that shape in the ground. End a fill on an irregular line, and
+  run it back until real ground rises out of it. Smoothing only inside a mask leaves the
+  mask&rsquo;s outline as a ring.</li>
+<li><strong>Blend a large block on one long ramp.</strong> Short fades wobbled with noise made
+  worm-shaped ridges along the join.</li>
+<li><strong>Tie a covering surface to the ground at its rim.</strong> A smooth skin stretched over a
+  closed-up canyon left a step 3 to 10 ft (<code>1</code> to <code>3 m</code>) high along the mask edge until it
+  was eased into the ground over about 33 ft (<code>10 m</code>).</li>
+<li><strong>A smooth skin alone is not ground.</strong> A fill made only of a relaxed surface reads as a
+  smooth patch and sags at the map border. Adding real small relief borrowed from a clean
+  stretch of the same survey (the detail finer than about 65 ft (<code>20 m</code>)) made a fill of
+  about 77 acres (<code>31 ha</code>) read as ground in the plan pictures. Tiling one small patch of relief leaves
+  kaleidoscope patterns.</li>
+<li><strong>Unroll a real channel along a drawn creek only close to the line.</strong> Within about
+  230 ft (<code>70 m</code>) it worked. Unrolling a whole valley floor around the line folded it into
+  radial streaks and rings.</li>
+<li><strong>Remove a wrong hill by scaling its height above the broad trend of the land.</strong> That
+  keeps every spur and makes no new edge. Digging new slopes left straight scarps.</li>
+<li><strong>Any splice gets a drain check.</strong> One place&rsquo;s canyon laid into another place&rsquo;s ground
+  will happily end at a wall.</li>
+</ul>
+<p>These are methods, not a public tool: no script in the public repository transplants a
+landform.</p>
+<h2 id="scale-a-transplanted-canyon-both-ways">Scale a transplanted canyon both ways<a class="headerlink" href="#scale-a-transplanted-canyon-both-ways" title="Permanent link">#</a></h2>
+<p>A real canyon almost never has the depth your map needs. If you keep its real width and
+stretch only the depth to reach your rim, every slope in it is multiplied.</p>
+<p>A heightmap draws a wall steeper than about 60 degrees as a stretched, striped curtain.
+On one map a real gorge 177 to 240 ft (<code>54</code> to <code>73 m</code>) deep was cut into ground whose rim
+stood much higher, so the same 130 to 230 ft (<code>40</code> to <code>70 m</code>) slot came out 330 to 660 ft
+(<code>100</code> to <code>200 m</code>) deep, and the walls were striped curtains from end to end.
+<span class="prov prov-unver">measured</span></p>
+<p><strong>Widen the canyon by the same factor you deepen it:</strong></p>
+<ol>
+<li>At each point along the river, work out <code>q = depth needed on the map / real depth</code>.</li>
+<li>Smooth <code>q</code> along the river. Left raw, it draws straight lines across the gorge. Where
+   there is a waterfall, smooth it separately above and below the falls; smoothed across
+   the falls it put a hump 33 to 49 ft (<code>10</code> to <code>15 m</code>) high at the lip.</li>
+<li>For each map cell, read the survey at a position pulled <strong>toward the river line</strong> by
+   <code>q</code>. A cell 300 ft from the river on the map reads the survey 300 / <code>q</code> ft from the
+   river. The canyon comes out <code>q</code> times wider and <code>q</code> times deeper, with its slopes as
+   surveyed.</li>
+<li>Cap <code>q</code> at about <code>1.5</code>. If you need more than that, the gorge is the wrong one for the
+   site; pick a deeper one.</li>
+</ol>
+<p>The same rule runs the other way. A real gorge that is the right depth can be far too wide
+for the game: one 370 to 590 ft (<code>113</code> to <code>180 m</code>) across from rim to rim was far too wide
+for the crossing the map was designed around. Measure the width where the player must
+cross before choosing the source.</p>
+<h2 id="ask-whether-it-would-happen-in-nature">Ask whether it would happen in nature<a class="headerlink" href="#ask-whether-it-would-happen-in-nature" title="Permanent link">#</a></h2>
+<p>Before shaping ground, and whenever something looks wrong, ask: would this happen in
+nature, and how would you explain it?</p>
+<ul>
+<li><strong>Ground beside a creek only goes down the way the creek flows.</strong> Mountains stand beside
+  a valley, never across it. On one map a ridge lay across a canyon 1,100 to 1,500 ft
+  (<code>340</code> to <code>460 m</code>) inside the border, 670 to 810 ft (<code>205</code> to <code>247 m</code>) above the canyon floor on
+  both sides. It read as &ldquo;a mountain cut in half&rdquo;, and five rounds of reshaping the ground
+  at the border did nothing, because the fault was never there.
+  <span class="prov prov-unver">measured</span></li>
+<li><strong>Measure along the whole feature before changing any of it.</strong> Print the ground height
+  on both sides of a canyon from its source to its mouth, find the part that cannot be
+  natural, and say what it is in one sentence. Then change that.</li>
+<li><strong>Every cliff needs a cause</strong>: water that cut it, or a shelf of harder rock. A cliff that
+  curls round into a second basin with no stream feeding it has none.</li>
+<li><strong>A step has no end wall.</strong> A bench under a cliff carries on and ramps down, at 20
+  degrees or gentler, until it settles onto the hillside.</li>
+<li><strong>Check this on every waterway after any pass that builds mountains.</strong></li>
+</ul>
+<p>Saber-editor map maker remoh667 teaches the same thing for hand work: the ground beside a
+river is a small valley that slopes to the channel, erosion is rounded and never sharp,
+nature is not symmetrical, and a road needs a reason for every bend, such as a cliff or a
+swamp it has to go round.</p>
+<h2 id="pick-one-real-reference-site-and-measure-it">Pick one real reference site and measure it<a class="headerlink" href="#pick-one-real-reference-site-and-measure-it" title="Permanent link">#</a></h2>
+<p>Numbers for natural terrain should come from a real place you have measured, not from
+memory and not from what looks about right. Choose one site that has the kinds of ground
+your map needs, fetch it, and measure it. Then hold your own ground to those figures.</p>
+<p>One site that suits mountain valley maps is the Beaverhead River and Ruby Valley country
+northeast of Dillon, Montana, around <code>45.2797, -112.5809</code>: rocky mountainsides, foothills
+built by runoff, moraines, fast creeks, and meandering rivers through flats that turn to
+marsh. First figures from it, from a 7.5 mile square of 33 ft (10 m) 3DEP data measured in
+December 2026: <span class="prov prov-unver">measured</span></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>what</th>
+<th>measured</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>valley floor grade along the river</td>
+<td><code>0.35%</code>, 18 ft per mile</td>
+</tr>
+<tr>
+<td>slope of the valley floor, median</td>
+<td><code>0.5%</code></td>
+</tr>
+<tr>
+<td>slope of the benches and fans, median</td>
+<td><code>3.1%</code></td>
+</tr>
+<tr>
+<td>grade of gullies on the fans, draining 2 to 600 acres</td>
+<td><code>2.2</code> to <code>2.8%</code></td>
+</tr>
+<tr>
+<td>the same gullies past about 900 acres</td>
+<td><code>1.5%</code></td>
+</tr>
+<tr>
+<td>closed hollows deeper than 1 ft, valley floor</td>
+<td><code>3.5</code> per square mile</td>
+</tr>
+<tr>
+<td>closed hollows deeper than 1 ft, benches</td>
+<td><code>6.3</code> per square mile</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last two rows are the useful kind of result. A test map that had been through a
+scripted weathering pass held about <code>1,100</code> closed hollows per square mile. Even allowing
+that 33 ft (10 m) data undercounts small hollows, that is ground that does not drain, and nobody
+would have known it without the real figure beside it.</p>
+<p>Use the site to set how steep a fan is, where creeks begin, how tightly a river meanders,
+how flat a marsh is, and how much erosion and deposition a weathering pass is allowed to
+do. For chains of lakes joined by streams and water finding its way across bare rock, the
+Beartooth Plateau on the Montana and Wyoming line, around <code>44.9555, -109.5700</code>, is a
+second site worth measuring. No figures from it are in this guide.</p>
+<h2 id="where-two-maps-meet">Where two maps meet<a class="headerlink" href="#where-two-maps-meet" title="Permanent link">#</a></h2>
+<p>When a map joins a neighbor through a gateway, the ground on your side of the shared
+border has to be the same country as the ground on theirs.</p>
+<div class="admonition warning">
+<p class="admonition-title">Never a flat-topped plateau where mountains belong</p>
+<p>It is easy to read screenshots of the neighbor&rsquo;s entrance as a canyon cross-section,
+build that cross-section, and set it in a shelf or a plateau. If the neighbor&rsquo;s
+entrance is mountains, yours must be mountains. Match the whole landform, not one
+profile through it.</p>
+</div>
+<p><strong>Measure the neighbor&rsquo;s edge before building anything.</strong> Take the figures from its
+terrain, and produce the same figures for your new ground:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>measured on one neighbor&rsquo;s entrance</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>share of ground flatter than 6 degrees</td>
+<td><code>3%</code></td>
+</tr>
+<tr>
+<td>share steeper than 25 degrees</td>
+<td><code>69%</code></td>
+</tr>
+<tr>
+<td>mean slope</td>
+<td>29 degrees</td>
+</tr>
+<tr>
+<td>relief within 980 ft (<code>300 m</code>)</td>
+<td>540 ft (<code>165 m</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="prov prov-unver">measured</span></p>
+<p>Then build from the edge inward:</p>
+<ol>
+<li><strong>Read the neighbor&rsquo;s height profile on its very edge row</strong> and lay the same profile on
+   your edge row. Done this way, two edges agreed to within 5 in (<code>0.12 m</code>) along the
+   1,230 ft (<code>376 m</code>) they shared. <span class="prov prov-unver">measured</span></li>
+<li><strong>Build your ground out from that row.</strong> Past the end of the shared stretch, carry on
+   with the profile of the neighbor&rsquo;s next edge, folded round the corner.</li>
+<li><strong>The continuation across a shared border is a mirror image across the border line.</strong>
+   It is not a half turn. Turning the neighbor&rsquo;s ground half round put its tall
+   mountainside on the wrong side of the creek and left the gateway spot 240 ft
+   (<code>74 m</code>) higher than it had to be. <span class="prov prov-unver">measured</span></li>
+<li><strong>Before and after any change near a gateway, print the gateway spot&rsquo;s height</strong> and
+   which side of the creek each landform is on.</li>
+<li><strong>Read the neighbor&rsquo;s creek level and its tunnel or gate height at the border</strong> so the
+   water and the road arrive at the right heights. On one pair of maps the tunnel sat
+   117 ft (<code>35.6 m</code>) above the creek and 300 ft (<code>91 m</code>) to one side of it.</li>
+</ol>
+<p>The two maps need not share a zero. On one pair the neighbor&rsquo;s heights were carried across
+with a fixed offset of 753 ft (<code>229.5 m</code>). Ground copied from the neighbor can also run
+out of room: a neighbor&rsquo;s edge that climbs high will pass your map&rsquo;s Max height if you
+carry it far enough along your border.</p>
+<p>None of the matched borders above has been driven through in the game.
+<span class="prov prov-unver">not checked in game</span></p>
+<h2 id="the-maps-own-edge-and-the-land-beyond-it">The map&rsquo;s own edge, and the land beyond it<a class="headerlink" href="#the-maps-own-edge-and-the-land-beyond-it" title="Permanent link">#</a></h2>
+<p><strong>Ground climbs toward the border, never falls away.</strong> A map whose edge is lower than its
+interior shows the player a low skyline and the end of the world. Raise the edge into
+foothills with a broad, uneven rise. remoh667 does the same by hand with a berm round the
+whole outside edge: the red boundary markers then spawn inside the hill where no one sees
+them, and no one drives up to the line.</p>
+<p>Beyond the border the game can draw scenery with <strong>far plane</strong> models: ordinary models
+flagged to draw in the background. The base game&rsquo;s sets are four large pieces each, for
+example <code>ariz_farplane_tile_0</code> to <code>ariz_farplane_tile_3</code> and <code>farplane_sk_01_01</code> to
+<code>farplane_sk_01_04</code>, each a mesh of <code>0.4</code> to <code>1.3 MB</code> with one texture.
+<span class="prov prov-unver">measured</span></p>
+<div class="admonition danger">
+<p class="admonition-title">A far plane is four models, like the game&rsquo;s own sets</p>
+<p>The first custom far plane built for a map here was 20 pieces: twelve in a fine band
+by the border and eight beyond, each with its own color texture. Every pack then
+converted 20 textures for every platform at 40 to 75 seconds each, and one pack took
+27 minutes. The base game does the same job with four. <strong>Before designing any set of
+assets, count and measure the base game&rsquo;s equivalent and match its scale.</strong></p>
+</div>
+<p>A far plane that worked as four models: <span class="prov prov-unver">measured</span></p>
+<ul>
+<li><strong>One model per side of the map, mitered at the corners.</strong></li>
+<li><strong>A graded grid.</strong> Points 13 ft (<code>4 m</code>) apart at the border, widening to about 1,000 ft
+  (<code>300 m</code>) apart at 1.9 miles (<code>3 km</code>) out. That came to <code>505 x 38</code> points a side and
+  782 KB converted. Splitting into many pieces to keep a fine grid everywhere, under the
+  limit of 65,534 vertices a mesh, is what produced the 20.</li>
+<li><strong>One <code>4096 x 1024</code> texture per model</strong>, with its rows following the grid&rsquo;s rows.</li>
+<li><strong>A class like the game&rsquo;s own</strong>: <code>&lt;ModelBrand InBackground="true"
+  NightLightingShadowsAllowCap="true"&gt;</code> with <code>Collisions="Dynamic"</code> on the body, a mesh
+  with one material (albedo, normal, shading), no LOD levels, and a <code>cdt</code> box collider.</li>
+<li><strong>Built in map coordinates</strong>, so every piece is placed at position <code>(0; 0; 0)</code> with
+  direction <code>(0; 0; 1)</code> and up <code>(0; 1; 0)</code> and needs no fitting.</li>
+</ul>
+<p>The ground for it comes from real elevation data covering a much larger area than the map:
+33 ft (10 m) data over about 8.7 miles (<code>14 km</code>) was enough.</p>
+<ol>
+<li>Find the map&rsquo;s own window inside the larger scan by matching heights, then cut the map&rsquo;s
+   square out of the middle.</li>
+<li><strong>Bend the far ground so that on the border it equals the map&rsquo;s edge row exactly.</strong> Take
+   the difference between the map&rsquo;s edge and the real ground and carry it outward, fading
+   to nothing over about 3,000 ft (<code>900 m</code>). Let the fine detail of that difference fade
+   within about 160 ft (<code>50 m</code>); carried further, every bump on the edge becomes a long
+   stripe.</li>
+<li>Where a neighboring map lies beyond the border, put its real terrain there, in its true
+   position.</li>
+<li><strong>Background Water</strong> (the terrain properties, one height for the whole map) fills a lake
+   that continues past the edge. Turn it on only for the sides the lake touches. Carry the
+   shoreline across the border in the direction it has inside the map. Lift any outside
+   ground that is lower than the water to just above it, except the lake&rsquo;s own bowl, and
+   leave the shore at its real height. Squeezing all low ground upward put a cliff round
+   the lake.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Rebuild the far plane whenever a border row changes</p>
+<p>The far ground is fitted to the map&rsquo;s edge at one moment. After some hand shaping near
+a gateway, one map&rsquo;s edge had risen by up to 105 ft (<code>32 m</code>) along 2,375 ft (<code>724 m</code>)
+and the far plane no longer met the terrain. Compare the saved edge rows with the far
+ground&rsquo;s edge after any terrain change at the border.</p>
+</div>
+<p>Models of this kind passed the converter and were drawn in the editor. The four-model set
+has not been confirmed in a packed map in the game.
+<span class="prov prov-unver">not checked in game</span> No public tool in this guide
+builds a far plane. For placing models and the <code>\Media</code> suffix a custom model needs, see
+<a href="../30-dressing/models.html">models</a>.</p>
+<h2 id="walls-a-heightmap-cannot-draw">Walls a heightmap cannot draw<a class="headerlink" href="#walls-a-heightmap-cannot-draw" title="Permanent link">#</a></h2>
+<p>The heightmap stores one height per point, so a near-vertical wall is a few samples
+stretched over a long drop and draws as a plain curtain. A transplanted canyon with the
+right shape still needs rock on its walls. That rock is models.</p>
+<p>How one map&rsquo;s steep faces were dressed by hand with 134 of the game&rsquo;s large rock models,
+measured afterwards: <span class="prov prov-unver">measured</span></p>
+<ul>
+<li><strong>Buried deep.</strong> The rocks were sunk a median of about 43 ft (<code>13 m</code>) and scaled <code>2.5</code>
+  to <code>26</code> times, on faces of 30 to 85 degrees, so that only faces show.</li>
+<li><strong>A cliff lining repeats one model.</strong> One or two scales, the same face turned out all
+  the way down the slope: <code>rock_05</code>, <code>mossy_rock_02</code>, <code>mossy_rock_04</code>.</li>
+<li><strong>An outcrop is built up from many pieces</strong> at many scales and rotations, most of them
+  tilted: <code>rock_02_roof</code>, <code>rock_03_roof</code>, <code>rock_01</code>, <code>mossy_rock_01</code>.</li>
+<li><strong>Mossy stone near water, plain stone on mountainsides.</strong> The mossy rocks sat a median
+  of 82 ft (<code>25 m</code>) from a water edge; the plain ones a median of 223 ft (<code>68 m</code>).</li>
+</ul>
+<p>When a real outcrop is rebuilt as a custom model from photographs, three rules came out of
+a pilot in November 2026:</p>
+<ol>
+<li><strong>Pinpoint the outcrop on the map first.</strong> A model generated from one photograph at a
+   guessed spot and a guessed size of 39 ft (<code>12 m</code>) was wrong on both counts: the real
+   rock stood elsewhere and was about 89 ft (<code>27 m</code>).</li>
+<li><strong>Use real photographs from several directions</strong>, not one.</li>
+<li><strong>A bend may need several models.</strong> Plan the pieces so neighboring ones overlap and
+   share their joining edges, then check on the lidar that the seams meet.</li>
+</ol>
+<p>Making and importing the models themselves is covered in <a href="../30-dressing/making-models.html">making
+models</a>.</p>
+<h2 id="terrain-generators">Terrain generators<a class="headerlink" href="#terrain-generators" title="Permanent link">#</a></h2>
+<p>A terrain generator&rsquo;s erosion can add believable fine detail to ground that already has
+the right landforms. It cannot supply the landforms, as noted above. What was found with
+the free editions in November 2026: <span class="prov prov-unver">measured</span></p>
+<ul>
+<li><strong>Gaea 2.3.1 Community</strong> builds from a project file written by a script and exports at
+  up to <code>1024</code> pixels. Larger builds exit with no output. A height image went in and an
+  eroded height came out, with flow, wear and deposit maps, in about two seconds.</li>
+<li><strong>Gaea 3 Community</strong>, then in early access, refused every export.</li>
+<li><strong>World Machine Basic</strong>: command-line scripting is a paid feature and its project files
+  are binary, so it could not be driven from a script.</li>
+<li>An erosion node&rsquo;s mask can hold a valley floor in place. A strong strata-and-erosion
+  setting ate the valley floor where a gentle one kept it.</li>
+<li>Check which way up the image goes in. The first guide image sent was flipped north to
+  south.</li>
+</ul>
+<p><code>1024</code> pixels over a full-size map is about 6.5 ft (<code>2 m</code>) a pixel, coarser than the map&rsquo;s
+own grid, so a generator pass at that size is for broad weathering only.</p>
 <h2 id="matching-the-color-of-a-real-place">Matching the color of a real place<a class="headerlink" href="#matching-the-color-of-a-real-place" title="Permanent link">#</a></h2>
 <p>Satellite imagery providers disagree with each other, a lot, about color. Over
 one desert map, four sources gave: <span class="prov prov-unver">measured</span></p>
@@ -581,6 +1013,9 @@ checked by eye in the editor. More on this in <a href="../30-dressing/colour.htm
 textures</a>.</p>
 <h2 id="not-yet-known">Not yet known<a class="headerlink" href="#not-yet-known" title="Permanent link">#</a></h2>
 <ul>
+<li>Whether a matched border between two maps looks continuous when driven through a gateway
+  in the game.</li>
+<li>Whether a four-model far plane draws correctly in a packed map.</li>
 <li>The global terrain route outside the United States has not been used for a map
   here.</li>
 <li>No bed data has been imported for a lake or river yet.</li>
@@ -592,7 +1027,7 @@ textures</a>.</p>
 </code></pre></div></article>
 
       <nav class="seq" aria-label="Previous and next page">
-<a class="seq-prev" href="../20-land/water.html"><span>Previous</span>Rivers, lakes and waterfalls</a><a class="seq-next" href="../30-dressing/models.html"><span>Next</span>Models, rocks and cliffs</a>      </nav>
+<a class="seq-prev" href="../20-land/streams-and-ponds.html"><span>Previous</span>Streams, ponds and drainage</a><a class="seq-next" href="../30-dressing/models.html"><span>Next</span>Models, rocks and cliffs</a>      </nav>
   </main>
 
   <aside class="onthispage" aria-label="On this page">
@@ -604,9 +1039,25 @@ textures</a>.</p>
 <li><a href="#precision-follows-real-elevation">Precision follows real elevation</a></li>
 </ul>
 </li>
-<li><a href="#real-terrain-already-contains-its-roads">Real terrain already contains its roads</a></li>
+<li><a href="#real-terrain-already-contains-its-roads">Real terrain already contains its roads</a><ul>
+<li><a href="#erase-the-road-marks-when-the-roads-are-yours">Erase the road marks when the roads are yours</a></li>
+</ul>
+</li>
 <li><a href="#getting-the-orientation-right">Getting the orientation right</a></li>
 <li><a href="#water-is-never-in-the-elevation-data">Water is never in the elevation data</a></li>
+<li><a href="#start-from-the-ground-not-from-lines">Start from the ground, not from lines</a></li>
+<li><a href="#borrow-landforms-from-real-ground">Borrow landforms from real ground</a><ul>
+<li><a href="#what-the-survey-brings-along-with-it">What the survey brings along with it</a></li>
+<li><a href="#blending-a-patch-in">Blending a patch in</a></li>
+</ul>
+</li>
+<li><a href="#scale-a-transplanted-canyon-both-ways">Scale a transplanted canyon both ways</a></li>
+<li><a href="#ask-whether-it-would-happen-in-nature">Ask whether it would happen in nature</a></li>
+<li><a href="#pick-one-real-reference-site-and-measure-it">Pick one real reference site and measure it</a></li>
+<li><a href="#where-two-maps-meet">Where two maps meet</a></li>
+<li><a href="#the-maps-own-edge-and-the-land-beyond-it">The map&rsquo;s own edge, and the land beyond it</a></li>
+<li><a href="#walls-a-heightmap-cannot-draw">Walls a heightmap cannot draw</a></li>
+<li><a href="#terrain-generators">Terrain generators</a></li>
 <li><a href="#matching-the-color-of-a-real-place">Matching the color of a real place</a></li>
 <li><a href="#not-yet-known">Not yet known</a></li>
 </ul>

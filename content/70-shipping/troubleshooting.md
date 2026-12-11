@@ -8,8 +8,8 @@ summary: Symptom to cause. Find your symptom in the table, then read the section
 Map problems are hard to diagnose because almost none of them produce an error
 message. The map loads, or it does not, and the game says nothing either way.
 
-Find your symptom here first. Guessing is expensive when each test costs a 25
-minute pack.
+Find your symptom here first. Guessing is expensive when each test costs a pack
+of 25 minutes or more.
 
 ## Symptom table
 
@@ -35,6 +35,17 @@ minute pack.
 | Map shows "No Signal" as its picture | [normal for every custom map](#no-signal-instead-of-a-picture) |
 | Terrain edits do nothing in game | you edited the masters, not the tiles, or you did not repack |
 | A ported vehicle is solid black, wheels and all | [its textures are SnowRunner-encoded](#a-ported-vehicle-is-solid-black) |
+| The truck is wrecked the moment it deploys | [the deploy zone is too tall](#the-truck-is-destroyed-as-it-deploys) |
+| The editor says "not responding" for an hour during Pack | [normal: it is converting textures](#the-pack-looks-frozen) |
+| The game will not launch, nothing happens | [a texture converter is still running](#the-game-will-not-launch) |
+| The game crashes seconds into loading, on every launch | [a game pak was rewritten](#the-game-crashes-at-launch-after-a-game-pak-was-patched) |
+| A map freezes while loading after you removed mods | [the save still holds an item from one of them](#a-map-freezes-after-mods-were-removed) |
+| A pak will not open as a zip | [it was cut short by a full disk](#a-pak-will-not-open) |
+| A custom model is a red box in the editor | [its name lacks `\Media`, or it is not installed](#a-custom-model-is-a-red-box-in-the-editor) |
+| Red boxes or missing custom roads on the Deploy screen preview only | [not a fault](#red-boxes-on-the-deploy-screen-preview) |
+| The editor crashes when the model library opens | [empty converted files](#the-editor-crashes-opening-the-model-library) |
+| Edits made by a tool are undone when the editor opens the map | [the editor's backup was loaded](#edits-made-outside-the-editor-came-back-undone) |
+| New paint sits on old ground in the editor | [the terrain was not rebuilt](#new-paint-on-old-ground-in-the-editor) |
 
 ---
 
@@ -51,14 +62,20 @@ so landmarks, texture fixes, `NeedPreload`, renaming the files or following Sabe
 guide more closely will not help. Loading the map straight after packing, before the
 fix has run, gives exactly this symptom too. Saber's own sample model fails the same way.
 
-Run `python fix_map_model_brands.py <Level> --apply` after every pack, with the game
-closed. The full explanation is in
+Run `python after_pack.py` after every pack, with the game and the editor closed
+(or `python fix_map_model_brands.py <Level> --apply` for one map). The full
+explanation is in
 [Custom models in a map](../30-dressing/models.html#custom-models-in-a-map-the-step-after-every-pack).
+
+**If you did run it and the map still drops to the menu,** read the fix's whole
+output again. With the game still open it refuses to write: one line
+starting `REFUS`, then a normal-looking ending with 0 paks rewritten. Close
+both and run it again; it is safe to run twice.
 
 If the map has no custom models, or the command reports "already" for every model
 and the map still returns to the menu, look elsewhere. A save that holds an item from
-a mod you have removed can also stop a map loading; that one leaves an SSL crash dump
-naming `CreateInventoryItem`.
+a mod you have removed can also stop a map loading; see
+[A map freezes after mods were removed](#a-map-freezes-after-mods-were-removed).
 
 ---
 
@@ -231,8 +248,8 @@ The player cannot get there by truck or by drone.
 trucks. The second is what permits drones. With only the first, nothing can reach it.
 
 If both are on and it is still unreachable, check the distance from the map edge. The
-default drone cannot fly within 170 m of the edge, and cannot climb more than 30 m above
-the truck.
+default drone cannot fly within 558 ft (170 m) of the edge, and cannot climb more than
+98 ft (30 m) above the truck.
 
 ## The message never appears
 
@@ -280,16 +297,174 @@ placeholder where the map's picture should be.
 
 ---
 
+## The truck is destroyed as it deploys
+
+The map loads, you press Deploy, and the truck arrives wrecked.
+
+**The deploy zone's `Height` is too large.** A zone with a `Height` of 15
+destroyed the truck on deploy. Set it to 2, the value on the working maps, and
+pack again. See
+[Deploy zones and FOBs](../40-zones/deploy-zones.html#sit-it-slightly-above-the-ground).
+
+This usually arrives by copying zone settings from a scratch test map onto a
+real one. Copy from a map that has been deployed on.
+
+## The pack looks frozen
+
+The editor's title says "not responding" and its progress stays on stage 7,
+for an hour or more.
+
+**It is converting the map's custom textures, one at a time.** A 4K texture
+takes about 1 to 4 minutes, and one large map took about 80 minutes on its
+first pack. Check that the editor's CPU time and written bytes are still rising
+in Task Manager and that new `.pct` files keep appearing in
+`Media\prebuild\textures\pct\`, or run `python pack_watch.py <level>`, which
+reads all of that for you. If they are, leave it alone. The table is on
+[Packing your map](packing.html#working-or-frozen-how-to-tell).
+
+## The game will not launch
+
+You press Launch and nothing happens, or the launcher says the game is running.
+
+**A `ResourceConverter.exe` or `TextureConverter.exe` started from the game's
+`Bin` folder is still running.** The Epic Games launcher counts each of them as
+the game. That is the case during a Pack terrain, and during any tool that
+converts models or textures with the game's converters.
+
+Look for those two names in Task Manager before suspecting a mod. The launcher
+works again the moment the last one ends. Read from the launcher's log in
+November 2026; other stores were not checked.
+
+## The game crashes at launch after a game pak was patched
+
+The game crashes about 12 seconds into loading, every time, and the editor
+freezes on startup. The SSL crash dump folder and `base\logs` are empty.
+
+**A tool rewrote `initial.pak` whole.** The rewritten file can pass every zip
+test and still be refused by the game. Undoing the change with the same tool
+does not help, because the file keeps its new layout.
+
+Copy your saved original of the pak back, byte for byte; that is the fix that
+worked. With no copy, the store's file verification is the remaining route,
+which was not tried here. The rule for tools is on
+[Packing your map](packing.html#never-rewrite-initialpak-whole).
+
+The one record of this crash was in `AppData\Local\Saber\CrashDump.dmp`: an
+integer divide by zero, from an empty list of the game's own classes.
+
+## A map freezes after mods were removed
+
+A map that loaded yesterday hangs on the loading screen, after mods were
+deleted or the Mods folder was moved aside.
+
+**The save holds an item that one of those mods defined.** The game tries to
+recreate the item for a storage zone and cannot. The newest file in
+`base\ssl_crash_dump` names `CreateInventoryItem` and the item.
+
+Put the mod back; that was the whole fix when this was seen. Before removing a
+mod for good, search the save file (`CompleteSave.dat`) for the names of its
+items, and keep the mod while any are there. This is also why a test should never start by clearing
+out the Mods folder; see
+[Testing without losing your save](packing.html#testing-without-losing-your-save).
+
+## A pak will not open
+
+A zip tool reports the pak as damaged, or the mod it belongs to has stopped
+working after a tool wrote to it.
+
+**The write was cut short, usually by a full disk.** The end of the file,
+where a zip keeps its directory, is missing. Free some space, then rebuild the
+pak from its source, or restore your copy. If there is neither, the complete
+entries can still be read out; see
+[A full disk cuts files short](packing.html#a-full-disk-cuts-files-short).
+
+## A custom model is a red box in the editor
+
+A model of your own shows as the red missing-model box where it was placed.
+
+Two causes:
+
+1. **The model was placed by a script under its bare name.** In a map's Model
+   XML a custom model is written `Brand="<name>\Media"`. Only the game's own
+   models use the bare name. With a bare custom name the editor shows the red
+   box and never tries to convert the model: there is no log for it and nothing
+   appears in `Media\prebuild`. Models placed by hand in the editor get the
+   suffix automatically. After a script writes placements, count the Brands
+   that end in `\Media`.
+2. **The model is no longer installed.** Its files were removed from `Media`
+   after it was placed. Install its pack again.
+
+Do not confuse this with a model that is white in the editor, or with the
+packed map dropping to the menu; those are separate faults.
+
+## Red boxes on the Deploy screen preview
+
+The 3D preview behind the Deploy screen shows red boxes where your custom
+models stand, or bare roadbeds where your custom road overlays run. In the map
+itself they are fine.
+
+**This is not a naming fault and no rename fixes it.** The preview looks up
+the map's custom classes before the game has registered them; registration
+happens when you press Deploy. Measured in a running game in November 2026.
+Nothing in the map needs changing.
+
+## The editor crashes opening the model library
+
+The editor closes when the Select Asset window lists models. No crash dump is
+written.
+
+**A converted file in `Media\prebuild` is empty.** A disk that fills while a
+model is being converted leaves 0-byte meshes and textures. The editor trusts
+any converted file that exists.
+
+With the editor closed, find the 0-byte files under `Media\prebuild` and
+delete them. To see which model it stopped on, open
+`AppData\Roaming\Expeditions Editor\Log.txt`: it lists the models as it loads
+them and ends just before the broken one.
+
+## Edits made outside the editor came back undone
+
+A tool changed roads, overlays or placed models while the editor was closed.
+After the next pack the map plays as if some of that never happened, or shows
+the old and the new together.
+
+**The editor's own backup was loaded over the new files.** On opening the map
+it asked "You have backup for this level, would you like to load it?" and the
+answer was Yes. The backup is the editor's autosave from before the tool ran.
+
+Answer **No** after any edit made outside the editor. To confirm what happened,
+search the editor's `Log.txt` for "backup for this level". The backups are in
+`AppData\Roaming\Expeditions Editor\backup\<level>\`, one folder per time
+stamp; compare the newest with the map's source.
+
+## New paint on old ground in the editor
+
+A tool wrote new heights and new paint. In the editor the paint is in the new
+place and the ground under it is the old shape.
+
+**The editor draws the terrain it last built.** Paint is rebuilt when the map
+opens; the ground is not. Click Rebuild Terrain after every height change made
+outside the editor, then save, before judging the result.
+
+---
+
 ## Diagnosing when the table does not help
 
-Two places the game does record something:
+A few places do record something:
 
 **`base\logs\ModMapError.txt`** is written by the game's own validator when you pack.
 Most other logs in that folder are empty, so check this one specifically.
 
-**`base\ssl_crash_dump\ssl_dump_*.json`** is written on a crash. The first entry in its
-callstack names the script function that failed, which is usually enough to work out
-which field is at fault.
+**`base\ssl_crash_dump\ssl_dump_*.json`** is written on a script crash, and on some
+freezes. Read the newest file first. The first entry in its callstack names the script
+function that failed, which is usually enough to work out which field is at fault.
+
+**`AppData\Local\Saber\CrashDump.dmp`** is written when the game itself crashes. It
+was the only record of the crash after a game pak was rewritten, when both folders
+above were empty.
+
+**`AppData\Roaming\Expeditions Editor\Log.txt`** is the editor's log. It shows the
+backup prompt, and the last model loaded before a library crash.
 
 Beyond that, the most useful habit is to **inspect the packed file directly** rather than
 the source. It is an ordinary zip archive. Open it and read the JSON inside. What the

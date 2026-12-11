@@ -57,6 +57,9 @@
         <li>
           <a href="../00-start/downloads.html">Downloads</a>
         </li>
+        <li>
+          <a href="../00-start/building-order.html">The order to build a map in</a>
+        </li>
       </ul>
     </section>
     <section>
@@ -78,6 +81,9 @@
           <a href="../20-land/water.html">Rivers, lakes and waterfalls</a>
         </li>
         <li>
+          <a href="../20-land/streams-and-ponds.html">Streams, ponds and drainage</a>
+        </li>
+        <li>
           <a href="../20-land/real-terrain.html">Using real-world terrain</a>
         </li>
       </ul>
@@ -89,6 +95,9 @@
           <a href="../30-dressing/models.html">Models, rocks and cliffs</a>
         </li>
         <li>
+          <a href="../30-dressing/built-places.html">Built places - homes, farms, shops and towns</a>
+        </li>
+        <li>
           <a href="../30-dressing/making-models.html">Making and importing your own models</a>
         </li>
         <li>
@@ -96,10 +105,10 @@
         </li>
         <li>
           <a href="../30-dressing/fence-lines.html">Breakable fences and guardrails from a line</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../30-dressing/colour.html">Color and textures</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../30-dressing/sound.html" aria-current="page">Music and sound</a>
         </li>
@@ -119,10 +128,10 @@
         </li>
         <li>
           <a href="../40-zones/construction-zones.html">Construction zones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../40-zones/discoverability.html">Hiding and revealing zones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../40-zones/gateways.html">Gateways between maps</a>
         </li>
@@ -133,7 +142,7 @@
       <ul>
         <li>
           <a href="../50-missions/objective-system-map.html">The objective system map</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../50-missions/objectives-overview.html">Objectives in one page</a>
         </li>
@@ -425,6 +434,9 @@ hear nothing.</strong></p>
 <p>The main pak carries the table and no audio at all. The audio lives in the
 per-platform pak, in that platform&rsquo;s codec: <code>.wav</code> for <code>_pc</code>, <code>.mp3</code> for the
 PlayStation variants, <code>.xma</code> for the Xbox variants.</p>
+<p>The two paks are also stored differently. In a working map&rsquo;s eight paks the main
+pak&rsquo;s members are stored uncompressed and the platform audio paks are deflated.
+Match whichever pak you are adding to.</p>
 <h2 id="format">Format<a class="headerlink" href="#format" title="Permanent link">#</a></h2>
 <p>Every music track the game ships is 16-bit stereo PCM. Sample rate is not
 strict: shipped tracks include both 44.1 kHz and 48 kHz and both play. Length is
@@ -442,6 +454,24 @@ still says the level has music. The symptom is silence with nothing else wrong,
 and nothing reports it.</p>
 <p>If you script your packing, re-inject after every pack. The agent toolkit does
 this with <code>install_music.py &lt;level&gt; --reapply</code>.</p>
+<h2 id="installing-a-track-with-the-tool">Installing a track with the tool<a class="headerlink" href="#installing-a-track-with-the-tool" title="Permanent link">#</a></h2>
+<p><code>install_music.py</code> in the toolkit&rsquo;s map-tools does all three placements: your local
+copy, the table, and both pak members.</p>
+<div class="hl"><pre><span></span><code>python install_music.py level_my_map --track my_track.wav            dry run
+python install_music.py level_my_map --track my_track.wav --apply    write
+</code></pre></div>
+
+<ul>
+<li>Without <code>--apply</code> it only reports what it would do.</li>
+<li><code>--name</code> sets the slug; left out, it comes from the file name.</li>
+<li><code>--windows</code> takes clock windows as <code>start-end,start-end</code>. Left out, one track is
+  given two windows that cover the whole day.</li>
+<li><code>--skip-pak</code> writes your local copy only, which means the mod is silent for
+  everyone else.</li>
+<li>It does not re-encode. A track that is not 16-bit stereo PCM is reported, not
+  converted.</li>
+</ul>
+<p>See <a href="../80-ai-tools/toolkit.html">The toolkit</a>.</p>
 <h2 id="two-things-that-will-delist-your-map">Two things that will delist your map<a class="headerlink" href="#two-things-that-will-delist-your-map" title="Permanent link">#</a></h2>
 <p>Both come from editing a pak directly, and both fail with no error at all.</p>
 <p><strong>Member names are not all spelled the same way,</strong> and the inconsistency is in
@@ -453,6 +483,10 @@ archive.</strong> On an untouched shipped map, 19 of 31 member names come back a
 Rebuild the pak from those names and the game can no longer find those members.
 The map then vanishes from the level list with no error, no log line and no crash
 dump.</p>
+<p>It does the same when it writes. On Windows, creating a <code>ZipInfo</code> with a name that
+contains a backslash stores a forward slash instead. Set the entry&rsquo;s <code>filename</code>
+after creating it, and take the existing names from the archive&rsquo;s central directory
+rather than from <code>zipfile</code>&rsquo;s own list.</p>
 <p>Level paks are also padded to a multiple of 4096 bytes. One that ends flush is
 not listed.</p></article>
 
@@ -470,6 +504,7 @@ not listed.</p></article>
 <li><a href="#format">Format</a></li>
 <li><a href="#silencing-music-in-one-place">Silencing music in one place</a></li>
 <li><a href="#after-a-repack">After a repack</a></li>
+<li><a href="#installing-a-track-with-the-tool">Installing a track with the tool</a></li>
 <li><a href="#two-things-that-will-delist-your-map">Two things that will delist your map</a></li>
 </ul>
 </div>

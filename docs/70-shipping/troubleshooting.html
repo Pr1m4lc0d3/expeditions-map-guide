@@ -57,6 +57,9 @@
         <li>
           <a href="../00-start/downloads.html">Downloads</a>
         </li>
+        <li>
+          <a href="../00-start/building-order.html">The order to build a map in</a>
+        </li>
       </ul>
     </section>
     <section>
@@ -78,6 +81,9 @@
           <a href="../20-land/water.html">Rivers, lakes and waterfalls</a>
         </li>
         <li>
+          <a href="../20-land/streams-and-ponds.html">Streams, ponds and drainage</a>
+        </li>
+        <li>
           <a href="../20-land/real-terrain.html">Using real-world terrain</a>
         </li>
       </ul>
@@ -89,6 +95,9 @@
           <a href="../30-dressing/models.html">Models, rocks and cliffs</a>
         </li>
         <li>
+          <a href="../30-dressing/built-places.html">Built places - homes, farms, shops and towns</a>
+        </li>
+        <li>
           <a href="../30-dressing/making-models.html">Making and importing your own models</a>
         </li>
         <li>
@@ -96,10 +105,10 @@
         </li>
         <li>
           <a href="../30-dressing/fence-lines.html">Breakable fences and guardrails from a line</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../30-dressing/colour.html">Color and textures</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../30-dressing/sound.html">Music and sound</a>
         </li>
@@ -119,10 +128,10 @@
         </li>
         <li>
           <a href="../40-zones/construction-zones.html">Construction zones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../40-zones/discoverability.html">Hiding and revealing zones</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../40-zones/gateways.html">Gateways between maps</a>
         </li>
@@ -133,7 +142,7 @@
       <ul>
         <li>
           <a href="../50-missions/objective-system-map.html">The objective system map</a>
-<span class="pill pill-draft">draft</span>        </li>
+        </li>
         <li>
           <a href="../50-missions/objectives-overview.html">Objectives in one page</a>
         </li>
@@ -349,8 +358,8 @@
 <p class="lede">Symptom to cause. Find your symptom in the table, then read the section. Most of these fail silently, which is why they are hard.</p>      </div>
       <article class="prose"><p>Map problems are hard to diagnose because almost none of them produce an error
 message. The map loads, or it does not, and the game says nothing either way.</p>
-<p>Find your symptom here first. Guessing is expensive when each test costs a 25
-minute pack.</p>
+<p>Find your symptom here first. Guessing is expensive when each test costs a pack
+of 25 minutes or more.</p>
 <h2 id="symptom-table">Symptom table<a class="headerlink" href="#symptom-table" title="Permanent link">#</a></h2>
 <div class="table-scroll"><table>
 <thead>
@@ -440,6 +449,50 @@ minute pack.</p>
 <td>A ported vehicle is solid black, wheels and all</td>
 <td><a href="#a-ported-vehicle-is-solid-black">its textures are SnowRunner-encoded</a></td>
 </tr>
+<tr>
+<td>The truck is wrecked the moment it deploys</td>
+<td><a href="#the-truck-is-destroyed-as-it-deploys">the deploy zone is too tall</a></td>
+</tr>
+<tr>
+<td>The editor says &ldquo;not responding&rdquo; for an hour during Pack</td>
+<td><a href="#the-pack-looks-frozen">normal: it is converting textures</a></td>
+</tr>
+<tr>
+<td>The game will not launch, nothing happens</td>
+<td><a href="#the-game-will-not-launch">a texture converter is still running</a></td>
+</tr>
+<tr>
+<td>The game crashes seconds into loading, on every launch</td>
+<td><a href="#the-game-crashes-at-launch-after-a-game-pak-was-patched">a game pak was rewritten</a></td>
+</tr>
+<tr>
+<td>A map freezes while loading after you removed mods</td>
+<td><a href="#a-map-freezes-after-mods-were-removed">the save still holds an item from one of them</a></td>
+</tr>
+<tr>
+<td>A pak will not open as a zip</td>
+<td><a href="#a-pak-will-not-open">it was cut short by a full disk</a></td>
+</tr>
+<tr>
+<td>A custom model is a red box in the editor</td>
+<td><a href="#a-custom-model-is-a-red-box-in-the-editor">its name lacks <code>\Media</code>, or it is not installed</a></td>
+</tr>
+<tr>
+<td>Red boxes or missing custom roads on the Deploy screen preview only</td>
+<td><a href="#red-boxes-on-the-deploy-screen-preview">not a fault</a></td>
+</tr>
+<tr>
+<td>The editor crashes when the model library opens</td>
+<td><a href="#the-editor-crashes-opening-the-model-library">empty converted files</a></td>
+</tr>
+<tr>
+<td>Edits made by a tool are undone when the editor opens the map</td>
+<td><a href="#edits-made-outside-the-editor-came-back-undone">the editor&rsquo;s backup was loaded</a></td>
+</tr>
+<tr>
+<td>New paint sits on old ground in the editor</td>
+<td><a href="#new-paint-on-old-ground-in-the-editor">the terrain was not rebuilt</a></td>
+</tr>
 </tbody>
 </table></div>
 <hr />
@@ -453,13 +506,18 @@ goes to a log that retail builds discard. Nothing about the model&rsquo;s files 
 so landmarks, texture fixes, <code>NeedPreload</code>, renaming the files or following Saber&rsquo;s
 guide more closely will not help. Loading the map straight after packing, before the
 fix has run, gives exactly this symptom too. Saber&rsquo;s own sample model fails the same way.</p>
-<p>Run <code>python fix_map_model_brands.py &lt;Level&gt; --apply</code> after every pack, with the game
-closed. The full explanation is in
+<p>Run <code>python after_pack.py</code> after every pack, with the game and the editor closed
+(or <code>python fix_map_model_brands.py &lt;Level&gt; --apply</code> for one map). The full
+explanation is in
 <a href="../30-dressing/models.html#custom-models-in-a-map-the-step-after-every-pack">Custom models in a map</a>.</p>
+<p><strong>If you did run it and the map still drops to the menu,</strong> read the fix&rsquo;s whole
+output again. With the game still open it refuses to write: one line
+starting <code>REFUS</code>, then a normal-looking ending with 0 paks rewritten. Close
+both and run it again; it is safe to run twice.</p>
 <p>If the map has no custom models, or the command reports &ldquo;already&rdquo; for every model
 and the map still returns to the menu, look elsewhere. A save that holds an item from
-a mod you have removed can also stop a map loading; that one leaves an SSL crash dump
-naming <code>CreateInventoryItem</code>.</p>
+a mod you have removed can also stop a map loading; see
+<a href="#a-map-freezes-after-mods-were-removed">A map freezes after mods were removed</a>.</p>
 <hr />
 <h2 id="a-ported-vehicle-is-solid-black">A ported vehicle is solid black<a class="headerlink" href="#a-ported-vehicle-is-solid-black" title="Permanent link">#</a></h2>
 <p>A SnowRunner vehicle brought into Expeditions spawns, drives and steers correctly
@@ -577,8 +635,8 @@ make one.</p>
 <p><strong><code>visitWithDroneOnly</code> is on but <code>mayVisitZoneWithDrone</code> is off.</strong> The first forbids
 trucks. The second is what permits drones. With only the first, nothing can reach it.</p>
 <p>If both are on and it is still unreachable, check the distance from the map edge. The
-default drone cannot fly within 170 m of the edge, and cannot climb more than 30 m above
-the truck.</p>
+default drone cannot fly within 558 ft (170 m) of the edge, and cannot climb more than
+98 ft (30 m) above the truck.</p>
 <h2 id="the-message-never-appears">The message never appears<a class="headerlink" href="#the-message-never-appears" title="Permanent link">#</a></h2>
 <p>You wrote a notification and the player never sees it.</p>
 <p><strong>It is at the wrong level.</strong> For <code>objectConstruction</code> and <code>visitAllZones</code>, the
@@ -608,13 +666,128 @@ vanilla map, and any other map falls back to No Signal.
 placeholder where the map&rsquo;s picture should be.</p>
 <p><img alt="The expedition selection screen with custom maps listed and a NO SIGNAL placeholder as the map picture" src="../assets/shipping/no-signal-preview.jpg" /></p>
 <hr />
+<h2 id="the-truck-is-destroyed-as-it-deploys">The truck is destroyed as it deploys<a class="headerlink" href="#the-truck-is-destroyed-as-it-deploys" title="Permanent link">#</a></h2>
+<p>The map loads, you press Deploy, and the truck arrives wrecked.</p>
+<p><strong>The deploy zone&rsquo;s <code>Height</code> is too large.</strong> A zone with a <code>Height</code> of 15
+destroyed the truck on deploy. Set it to 2, the value on the working maps, and
+pack again. See
+<a href="../40-zones/deploy-zones.html#sit-it-slightly-above-the-ground">Deploy zones and FOBs</a>.</p>
+<p>This usually arrives by copying zone settings from a scratch test map onto a
+real one. Copy from a map that has been deployed on.</p>
+<h2 id="the-pack-looks-frozen">The pack looks frozen<a class="headerlink" href="#the-pack-looks-frozen" title="Permanent link">#</a></h2>
+<p>The editor&rsquo;s title says &ldquo;not responding&rdquo; and its progress stays on stage 7,
+for an hour or more.</p>
+<p><strong>It is converting the map&rsquo;s custom textures, one at a time.</strong> A 4K texture
+takes about 1 to 4 minutes, and one large map took about 80 minutes on its
+first pack. Check that the editor&rsquo;s CPU time and written bytes are still rising
+in Task Manager and that new <code>.pct</code> files keep appearing in
+<code>Media\prebuild\textures\pct\</code>, or run <code>python pack_watch.py &lt;level&gt;</code>, which
+reads all of that for you. If they are, leave it alone. The table is on
+<a href="packing.html#working-or-frozen-how-to-tell">Packing your map</a>.</p>
+<h2 id="the-game-will-not-launch">The game will not launch<a class="headerlink" href="#the-game-will-not-launch" title="Permanent link">#</a></h2>
+<p>You press Launch and nothing happens, or the launcher says the game is running.</p>
+<p><strong>A <code>ResourceConverter.exe</code> or <code>TextureConverter.exe</code> started from the game&rsquo;s
+<code>Bin</code> folder is still running.</strong> The Epic Games launcher counts each of them as
+the game. That is the case during a Pack terrain, and during any tool that
+converts models or textures with the game&rsquo;s converters.</p>
+<p>Look for those two names in Task Manager before suspecting a mod. The launcher
+works again the moment the last one ends. Read from the launcher&rsquo;s log in
+November 2026; other stores were not checked.</p>
+<h2 id="the-game-crashes-at-launch-after-a-game-pak-was-patched">The game crashes at launch after a game pak was patched<a class="headerlink" href="#the-game-crashes-at-launch-after-a-game-pak-was-patched" title="Permanent link">#</a></h2>
+<p>The game crashes about 12 seconds into loading, every time, and the editor
+freezes on startup. The SSL crash dump folder and <code>base\logs</code> are empty.</p>
+<p><strong>A tool rewrote <code>initial.pak</code> whole.</strong> The rewritten file can pass every zip
+test and still be refused by the game. Undoing the change with the same tool
+does not help, because the file keeps its new layout.</p>
+<p>Copy your saved original of the pak back, byte for byte; that is the fix that
+worked. With no copy, the store&rsquo;s file verification is the remaining route,
+which was not tried here. The rule for tools is on
+<a href="packing.html#never-rewrite-initialpak-whole">Packing your map</a>.</p>
+<p>The one record of this crash was in <code>AppData\Local\Saber\CrashDump.dmp</code>: an
+integer divide by zero, from an empty list of the game&rsquo;s own classes.</p>
+<h2 id="a-map-freezes-after-mods-were-removed">A map freezes after mods were removed<a class="headerlink" href="#a-map-freezes-after-mods-were-removed" title="Permanent link">#</a></h2>
+<p>A map that loaded yesterday hangs on the loading screen, after mods were
+deleted or the Mods folder was moved aside.</p>
+<p><strong>The save holds an item that one of those mods defined.</strong> The game tries to
+recreate the item for a storage zone and cannot. The newest file in
+<code>base\ssl_crash_dump</code> names <code>CreateInventoryItem</code> and the item.</p>
+<p>Put the mod back; that was the whole fix when this was seen. Before removing a
+mod for good, search the save file (<code>CompleteSave.dat</code>) for the names of its
+items, and keep the mod while any are there. This is also why a test should never start by clearing
+out the Mods folder; see
+<a href="packing.html#testing-without-losing-your-save">Testing without losing your save</a>.</p>
+<h2 id="a-pak-will-not-open">A pak will not open<a class="headerlink" href="#a-pak-will-not-open" title="Permanent link">#</a></h2>
+<p>A zip tool reports the pak as damaged, or the mod it belongs to has stopped
+working after a tool wrote to it.</p>
+<p><strong>The write was cut short, usually by a full disk.</strong> The end of the file,
+where a zip keeps its directory, is missing. Free some space, then rebuild the
+pak from its source, or restore your copy. If there is neither, the complete
+entries can still be read out; see
+<a href="packing.html#a-full-disk-cuts-files-short">A full disk cuts files short</a>.</p>
+<h2 id="a-custom-model-is-a-red-box-in-the-editor">A custom model is a red box in the editor<a class="headerlink" href="#a-custom-model-is-a-red-box-in-the-editor" title="Permanent link">#</a></h2>
+<p>A model of your own shows as the red missing-model box where it was placed.</p>
+<p>Two causes:</p>
+<ol>
+<li><strong>The model was placed by a script under its bare name.</strong> In a map&rsquo;s Model
+   XML a custom model is written <code>Brand="&lt;name&gt;\Media"</code>. Only the game&rsquo;s own
+   models use the bare name. With a bare custom name the editor shows the red
+   box and never tries to convert the model: there is no log for it and nothing
+   appears in <code>Media\prebuild</code>. Models placed by hand in the editor get the
+   suffix automatically. After a script writes placements, count the Brands
+   that end in <code>\Media</code>.</li>
+<li><strong>The model is no longer installed.</strong> Its files were removed from <code>Media</code>
+   after it was placed. Install its pack again.</li>
+</ol>
+<p>Do not confuse this with a model that is white in the editor, or with the
+packed map dropping to the menu; those are separate faults.</p>
+<h2 id="red-boxes-on-the-deploy-screen-preview">Red boxes on the Deploy screen preview<a class="headerlink" href="#red-boxes-on-the-deploy-screen-preview" title="Permanent link">#</a></h2>
+<p>The 3D preview behind the Deploy screen shows red boxes where your custom
+models stand, or bare roadbeds where your custom road overlays run. In the map
+itself they are fine.</p>
+<p><strong>This is not a naming fault and no rename fixes it.</strong> The preview looks up
+the map&rsquo;s custom classes before the game has registered them; registration
+happens when you press Deploy. Measured in a running game in November 2026.
+Nothing in the map needs changing.</p>
+<h2 id="the-editor-crashes-opening-the-model-library">The editor crashes opening the model library<a class="headerlink" href="#the-editor-crashes-opening-the-model-library" title="Permanent link">#</a></h2>
+<p>The editor closes when the Select Asset window lists models. No crash dump is
+written.</p>
+<p><strong>A converted file in <code>Media\prebuild</code> is empty.</strong> A disk that fills while a
+model is being converted leaves 0-byte meshes and textures. The editor trusts
+any converted file that exists.</p>
+<p>With the editor closed, find the 0-byte files under <code>Media\prebuild</code> and
+delete them. To see which model it stopped on, open
+<code>AppData\Roaming\Expeditions Editor\Log.txt</code>: it lists the models as it loads
+them and ends just before the broken one.</p>
+<h2 id="edits-made-outside-the-editor-came-back-undone">Edits made outside the editor came back undone<a class="headerlink" href="#edits-made-outside-the-editor-came-back-undone" title="Permanent link">#</a></h2>
+<p>A tool changed roads, overlays or placed models while the editor was closed.
+After the next pack the map plays as if some of that never happened, or shows
+the old and the new together.</p>
+<p><strong>The editor&rsquo;s own backup was loaded over the new files.</strong> On opening the map
+it asked &ldquo;You have backup for this level, would you like to load it?&rdquo; and the
+answer was Yes. The backup is the editor&rsquo;s autosave from before the tool ran.</p>
+<p>Answer <strong>No</strong> after any edit made outside the editor. To confirm what happened,
+search the editor&rsquo;s <code>Log.txt</code> for &ldquo;backup for this level&rdquo;. The backups are in
+<code>AppData\Roaming\Expeditions Editor\backup\&lt;level&gt;\</code>, one folder per time
+stamp; compare the newest with the map&rsquo;s source.</p>
+<h2 id="new-paint-on-old-ground-in-the-editor">New paint on old ground in the editor<a class="headerlink" href="#new-paint-on-old-ground-in-the-editor" title="Permanent link">#</a></h2>
+<p>A tool wrote new heights and new paint. In the editor the paint is in the new
+place and the ground under it is the old shape.</p>
+<p><strong>The editor draws the terrain it last built.</strong> Paint is rebuilt when the map
+opens; the ground is not. Click Rebuild Terrain after every height change made
+outside the editor, then save, before judging the result.</p>
+<hr />
 <h2 id="diagnosing-when-the-table-does-not-help">Diagnosing when the table does not help<a class="headerlink" href="#diagnosing-when-the-table-does-not-help" title="Permanent link">#</a></h2>
-<p>Two places the game does record something:</p>
+<p>A few places do record something:</p>
 <p><strong><code>base\logs\ModMapError.txt</code></strong> is written by the game&rsquo;s own validator when you pack.
 Most other logs in that folder are empty, so check this one specifically.</p>
-<p><strong><code>base\ssl_crash_dump\ssl_dump_*.json</code></strong> is written on a crash. The first entry in its
-callstack names the script function that failed, which is usually enough to work out
-which field is at fault.</p>
+<p><strong><code>base\ssl_crash_dump\ssl_dump_*.json</code></strong> is written on a script crash, and on some
+freezes. Read the newest file first. The first entry in its callstack names the script
+function that failed, which is usually enough to work out which field is at fault.</p>
+<p><strong><code>AppData\Local\Saber\CrashDump.dmp</code></strong> is written when the game itself crashes. It
+was the only record of the crash after a game pak was rewritten, when both folders
+above were empty.</p>
+<p><strong><code>AppData\Roaming\Expeditions Editor\Log.txt</code></strong> is the editor&rsquo;s log. It shows the
+backup prompt, and the last model loaded before a library crash.</p>
 <p>Beyond that, the most useful habit is to <strong>inspect the packed file directly</strong> rather than
 the source. It is an ordinary zip archive. Open it and read the JSON inside. What the
 game sees is what is in there, and comparing it against what you <em>think</em> you built
@@ -645,6 +818,17 @@ settles most arguments in about a minute.</p></article>
 <li><a href="#two-objectives-with-the-same-name">Two objectives with the same name</a></li>
 <li><a href="#a-stage-can-never-be-completed">A stage can never be completed</a></li>
 <li><a href="#no-signal-instead-of-a-picture">No Signal instead of a picture</a></li>
+<li><a href="#the-truck-is-destroyed-as-it-deploys">The truck is destroyed as it deploys</a></li>
+<li><a href="#the-pack-looks-frozen">The pack looks frozen</a></li>
+<li><a href="#the-game-will-not-launch">The game will not launch</a></li>
+<li><a href="#the-game-crashes-at-launch-after-a-game-pak-was-patched">The game crashes at launch after a game pak was patched</a></li>
+<li><a href="#a-map-freezes-after-mods-were-removed">A map freezes after mods were removed</a></li>
+<li><a href="#a-pak-will-not-open">A pak will not open</a></li>
+<li><a href="#a-custom-model-is-a-red-box-in-the-editor">A custom model is a red box in the editor</a></li>
+<li><a href="#red-boxes-on-the-deploy-screen-preview">Red boxes on the Deploy screen preview</a></li>
+<li><a href="#the-editor-crashes-opening-the-model-library">The editor crashes opening the model library</a></li>
+<li><a href="#edits-made-outside-the-editor-came-back-undone">Edits made outside the editor came back undone</a></li>
+<li><a href="#new-paint-on-old-ground-in-the-editor">New paint on old ground in the editor</a></li>
 <li><a href="#diagnosing-when-the-table-does-not-help">Diagnosing when the table does not help</a></li>
 </ul>
 </div>
