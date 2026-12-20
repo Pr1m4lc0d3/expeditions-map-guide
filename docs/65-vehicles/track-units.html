@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track units in place of wheels &middot; Expeditions Map Making</title>
+<meta name="description" content="How a truck can run on triangular rubber track units with its steering kept, what the game&#39;s files can and can&#39;t do for it, and how the Doc&#39;s TRAXX tool and plugin add them to stock scouts, scout-class truck mods and your own scout."><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/guide.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🗺️</text></svg>">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (t) document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark">EXP</span>
+    <span class="brand-name">Map Making<span class="brand-sub">for people who have never done it</span></span>
+  </a>
+  <div class="topbar-tools">
+    <div class="search">
+      <label class="vh" for="q">Search the guide</label>
+      <input id="q" type="search" placeholder="Search&hellip;" autocomplete="off" spellcheck="false">
+      <div id="results" role="listbox" hidden></div>
+    </div>
+    <button id="theme" type="button" aria-label="Switch between light and dark">
+      <span aria-hidden="true">◐</span>
+    </button>
+    <button id="menu" type="button" aria-expanded="false" aria-controls="sidebar">Contents</button>
+  </div>
+</header>
+
+<div class="shell">
+
+  <nav class="sidebar" id="sidebar" aria-label="Guide contents">
+    <section>
+      <h2>Start here</h2>
+      <ul>
+        <li>
+          <a href="../00-start/what-you-need.html">What you need</a>
+        </li>
+        <li>
+          <a href="../00-start/where-things-live.html">Where everything lives</a>
+        </li>
+        <li>
+          <a href="../00-start/map-that-loads.html">Make a map that loads</a>
+        </li>
+        <li>
+          <a href="../00-start/downloads.html">Downloads</a>
+        </li>
+        <li>
+          <a href="../00-start/building-order.html">The order to build a map in</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>The land</h2>
+      <ul>
+        <li>
+          <a href="../20-land/terrain.html">How terrain actually works</a>
+        </li>
+        <li>
+          <a href="../20-land/brushes.html">The brushes</a>
+        </li>
+        <li>
+          <a href="../20-land/roads.html">Roads are not carved terrain</a>
+        </li>
+        <li>
+          <a href="../20-land/making-overlays.html">Making your own overlays</a>
+        </li>
+        <li>
+          <a href="../20-land/water.html">Rivers, lakes and waterfalls</a>
+        </li>
+        <li>
+          <a href="../20-land/streams-and-ponds.html">Streams, ponds and drainage</a>
+        </li>
+        <li>
+          <a href="../20-land/real-terrain.html">Using real-world terrain</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Dressing the map</h2>
+      <ul>
+        <li>
+          <a href="../30-dressing/models.html">Models, rocks and cliffs</a>
+        </li>
+        <li>
+          <a href="../30-dressing/built-places.html">Built places - homes, farms, shops and towns</a>
+        </li>
+        <li>
+          <a href="../30-dressing/making-models.html">Making and importing your own models</a>
+        </li>
+        <li>
+          <a href="../30-dressing/vegetation.html">Vegetation and distributions</a>
+        </li>
+        <li>
+          <a href="../30-dressing/fence-lines.html">Breakable fences and guardrails from a line</a>
+        </li>
+        <li>
+          <a href="../30-dressing/colour.html">Color and textures</a>
+        </li>
+        <li>
+          <a href="../30-dressing/sound.html">Music and sound</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Zones</h2>
+      <ul>
+        <li>
+          <a href="../40-zones/what-is-a-zone.html">What a zone is</a>
+        </li>
+        <li>
+          <a href="../40-zones/deploy-zones.html">Deploy zones and FOBs</a>
+        </li>
+        <li>
+          <a href="../40-zones/storage-zones.html">Loot, storage and airdrops</a>
+        </li>
+        <li>
+          <a href="../40-zones/construction-zones.html">Construction zones</a>
+        </li>
+        <li>
+          <a href="../40-zones/discoverability.html">Hiding and revealing zones</a>
+        </li>
+        <li>
+          <a href="../40-zones/gateways.html">Gateways between maps</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Missions</h2>
+      <ul>
+        <li>
+          <a href="../50-missions/objective-system-map.html">The objective system map</a>
+        </li>
+        <li>
+          <a href="../50-missions/objectives-overview.html">Objectives in one page</a>
+        </li>
+        <li>
+          <a href="../50-missions/stages.html">Stages and substages</a>
+        </li>
+        <li>
+          <a href="../50-missions/assignment-types.html">The assignment types</a>
+        </li>
+        <li>
+          <a href="../50-missions/rewards.html">Rewards</a>
+        </li>
+        <li>
+          <a href="../50-missions/building-a-story.html">Building a story</a>
+        </li>
+        <li>
+          <a href="../50-missions/vehicle-unlocks.html">Unlocking trucks and parts</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Custom content</h2>
+      <ul>
+        <li>
+          <a href="../60-custom/specialists.html">Custom specialists</a>
+        </li>
+        <li>
+          <a href="../60-custom/items.html">Custom inventory items</a>
+        </li>
+        <li>
+          <a href="../60-custom/quest-item-pipeline.html">A quest item from start to finish</a>
+        </li>
+        <li>
+          <a href="../60-custom/fob-modules.html">Custom FOB modules</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Vehicles</h2>
+      <ul>
+        <li>
+          <a href="../65-vehicles/vehicles-overview.html">Vehicles, and what this part covers</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/porting-runbook.html">Porting runbook, start to finish</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/porting-a-truck.html">Porting a SnowRunner truck</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/addons-and-wheels.html">Accessories and tires</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/store-and-garage-images.html">Store and garage artwork</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/skins-and-paint.html">Skins and paint</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/rock-lights.html">Rock lights on any truck</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/license-plates.html">Custom license plates</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/sticker-spots.html">Sticker spots on mod trucks</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/ds-nutz.html">D&#39;s Nutz on mod trucks</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/engine-ghost.html">Placing the engine ghost</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/diagnosing.html">Diagnosing a vehicle</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/rc-drones.html">Small RC drones</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/ai-built-parts.html">Building parts with AI</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/tube-parts.html">Tube parts in code</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/addon-slots.html">Add-on slots, dependencies and gear</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/electric-trucks.html">Electric trucks</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/full-size-drones.html">Drone abilities, floating and submersible drones</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/suspension-and-balance.html">Suspension and balance</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/track-units.html" aria-current="page">Track units in place of wheels</a>
+<span class="pill pill-draft">draft</span>        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Shipping</h2>
+      <ul>
+        <li>
+          <a href="../70-shipping/packing.html">Packing your map</a>
+        </li>
+        <li>
+          <a href="../70-shipping/troubleshooting.html">Something is broken</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>AI tools</h2>
+      <ul>
+        <li>
+          <a href="../80-ai-tools/overview.html">Using AI with the editor</a>
+        </li>
+        <li>
+          <a href="../80-ai-tools/skills.html">The skills</a>
+        </li>
+        <li>
+          <a href="../80-ai-tools/toolkit.html">The toolkit</a>
+        </li>
+        <li>
+          <a href="../80-ai-tools/transferable.html">Lessons that transfer to other games</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Appendix A - base modules</h2>
+      <ul>
+        <li>
+          <a href="../60-custom/base-modules-reference.html">Module descriptor reference</a>
+        </li>
+        <li>
+          <a href="../62-modules/index.html">Every base module</a>
+        </li>
+        <li>
+          <a href="../62-modules/gas-station.html">Gas station</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/extra-storage.html">Warehouse</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/double-stock.html">Essentials storage</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/workshop.html">Workshop</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/repair-station.html">Repair station</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/service-station.html">Service station</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/generator.html">Generator</a>
+<span class="pill pill-v-broken">broken</span>        </li>
+        <li>
+          <a href="../62-modules/helicopter.html">Helipad</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/parking.html">Expanded parking</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/drone-base.html">Cargo drone</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/com-center.html">Intelligence center</a>
+<span class="pill pill-v-broken">broken</span>        </li>
+        <li>
+          <a href="../62-modules/evacuator.html">Tow truck</a>
+<span class="pill pill-v-works">works</span>        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Appendix B - specialists</h2>
+      <ul>
+        <li>
+          <a href="../64-specialists/index.html">Every specialist</a>
+        </li>
+        <li>
+          <a href="../64-specialists/mechanic.html">Mechanics</a>
+        </li>
+        <li>
+          <a href="../64-specialists/logistician.html">Logisticians</a>
+        </li>
+        <li>
+          <a href="../64-specialists/hydrologist.html">Hydrologists</a>
+        </li>
+        <li>
+          <a href="../64-specialists/jaeger.html">Jaegers</a>
+        </li>
+        <li>
+          <a href="../64-specialists/operator.html">Operators</a>
+        </li>
+        <li>
+          <a href="../64-specialists/manager.html">Managers</a>
+        </li>
+        <li>
+          <a href="../64-specialists/descriptor.html">Descriptor settings</a>
+        </li>
+        <li>
+          <a href="../64-specialists/modifiers.html">Every ability</a>
+        </li>
+      </ul>
+    </section>
+  </nav>
+
+  <main id="main">
+      <div class="page-head">
+        <p class="eyebrow">Vehicles</p>
+        <h1>Track units in place of wheels</h1>
+<p class="lede">How a truck can run on triangular rubber track units with its steering kept, what the game&#39;s files can and can&#39;t do for it, and how the Doc&#39;s TRAXX tool and plugin add them to stock scouts, scout-class truck mods and your own scout.</p>      </div>
+      <div class="banner">
+        <strong>This page is draft.</strong>
+        It may be incomplete or unverified. Anything marked <em>unverified</em> has not
+        been proven in a running game.
+      </div>
+      <article class="prose"><h1 id="track-units-in-place-of-wheels">Track units in place of wheels<a class="headerlink" href="#track-units-in-place-of-wheels" title="Permanent link">#</a></h1>
+<p>A track conversion swaps each wheel for a triangular rubber track unit: a drive sprocket on the hub, a frame with
+idler and bogie wheels, and a rubber belt around them. The truck keeps its steering. Each unit swivels with the
+knuckle, the way a wheel does. The real units are made for mud and snow, because the belt spreads the truck&rsquo;s weight
+over a long, wide footprint.</p>
+<p>The game has no track units. Its files can give a truck a big wheel that looks like one, but four things need more than
+files. The <a href="https://github.com/Pr1m4lc0d3/expeditions-tools/tree/main/docs-traxx">Doc&rsquo;s TRAXX tool</a> and its plugin add
+them.</p>
+<blockquote>
+<p><strong>Draft.</strong> Verified in game on one stock truck (2026-12-18): no spin, the mud footprint, tilting over rocks and the
+belt moving. Not yet checked in game: the inner wheels turning and the belt on the passenger side. PC only.
+<strong>Not released yet:</strong> the mod has no file on mod.io and the exe comes with the release. Don&rsquo;t run the tool on your game before then: a truck that names a wheel set the game can&rsquo;t find hides its other added wheel sets.</p>
+</blockquote>
+<h2 id="what-the-files-can-do-one-set-one-part">What the files can do: one set, one part<a class="headerlink" href="#what-the-files-can-do-one-set-one-part" title="Permanent link">#</a></h2>
+<p>A truck&rsquo;s wheel choices come from wheel sets (<code>classes/wheels/*.xml</code>). Each set holds tires and rims, and the garage
+lets you mix any tire of a set with any rim of that set. To make the track and its frame one part:</p>
+<ul>
+<li>put the belt, the frame and the inner wheels in <strong>one tire model</strong>;</li>
+<li>give the set <strong>one rim</strong>, a tiny model hidden inside the hub.</li>
+</ul>
+<p>There is then nothing to mix: picking the tire picks the whole unit.</p>
+<p>A stock truck reaches a set in a mod through one line in its own file, <code>&lt;CompatibleWheels Type="&lt;set&gt;_&lt;mod id&gt;" /&gt;</code>.
+The line also carries <code>Scale</code> (the radius in meters, for a set drawn at radius 1) and <code>OffsetZ</code> (meters outward).
+Stock truck files live in the game&rsquo;s <code>initial.pak</code>, so offering the set on a stock truck means adding that line there.
+It&rsquo;s a PC-only change, and a game update puts the file back.</p>
+<p>The 65 Series is a scout-class unit. The tool offers it only on trucks whose file says <code>TruckType="SCOUT"</code>: the 18
+stock scouts, and scout-class trucks from mods. Bigger classes need bigger units of their own.</p>
+<h2 id="what-needs-the-plugin">What needs the plugin<a class="headerlink" href="#what-needs-the-plugin" title="Permanent link">#</a></h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>The real unit</th>
+<th>In the game without help</th>
+<th>What the plugin does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the frame stays upright while the belt drives</td>
+<td>the whole model rolls with the wheel</td>
+<td>draws the unit without the wheel&rsquo;s spin</td>
+</tr>
+<tr>
+<td>a long footprint floats in mud</td>
+<td>a round wheel sinks at one point</td>
+<td>spreads the unit&rsquo;s weight over its length</td>
+</tr>
+<tr>
+<td>the nose lifts over a rock</td>
+<td>the model stays level</td>
+<td>tilts the unit to the slope of the ground it just crossed</td>
+</tr>
+<tr>
+<td>the belt crawls and the inner wheels turn</td>
+<td>nothing moves</td>
+<td>moves each belt link around the frame and turns each wheel by how far the belt moved</td>
+</tr>
+</tbody>
+</table></div>
+<p>The plugin finds track units by a marker in their tire: <code>SoftForceScale="0.117"</code> in <code>&lt;WheelSoftness&gt;</code>. No stock tire
+uses that value.</p>
+<h2 id="the-rule-for-moving-parts-no-rotation-of-their-own">The rule for moving parts: no rotation of their own<a class="headerlink" href="#the-rule-for-moving-parts-no-rotation-of-their-own" title="Permanent link">#</a></h2>
+<p>The game draws a passenger-side wheel mirrored, so its outside faces out. It does this by flipping each part&rsquo;s own
+axes. A part with no rotation of its own, like a frame, comes out right. A part that carries its own rotation, like a
+belt link set at its angle around the loop, gets flipped along the wrong axis: the belt shows its inner face outward.</p>
+<p>So build every moving part in the unit&rsquo;s own space, with no rotation of its own, and let the plugin move it each
+frame. The tool&rsquo;s model build and plugin follow this rule.</p>
+<h2 id="step-by-step">Step by step<a class="headerlink" href="#step-by-step" title="Permanent link">#</a></h2>
+<ol>
+<li>Subscribe to <strong>Doc&rsquo;s TRAXX</strong> on mod.io, start the game once so it downloads, then close the game.</li>
+<li>Run <code>DocsTraxx-for-Expeditions.exe</code> (from the
+   <a href="https://github.com/Pr1m4lc0d3/expeditions-tools/tree/main/docs-traxx">tool&rsquo;s page</a>) and choose <strong>1</strong>. It installs
+   the plugin next to <code>Expeditions.exe</code>, lists the size it gives each stock scout, and asks before writing
+   <code>initial.pak</code>.</li>
+<li>In the garage, pick <strong>Doc&rsquo;s TRAXX 65 Series</strong> under Tires.</li>
+</ol>
+<p>Each truck gets the unit at its own default wheel size × 1.118, the proportion that fits the Scout 800. Drones, the
+raft and the ANK XM75 are left alone.</p>
+<p><strong>Before you unsubscribe from the mod, remove the lines</strong> (menu choice 3, or <code>--vanilla --remove</code>). When a truck names a
+wheel set the game can&rsquo;t find, it also hides the other sets added to that truck.</p>
+<h2 id="on-a-truck-from-a-mod">On a truck from a mod<a class="headerlink" href="#on-a-truck-from-a-mod" title="Permanent link">#</a></h2>
+<p>Menu choice 2, or:</p>
+<div class="hl"><pre><span></span><code>python docs_traxx.py --mod-dir &quot;&lt;...&gt;\.modio\mods\&lt;id&gt;&quot; --truck &lt;truck&gt;
+</code></pre></div>
+
+<p>This adds the same line to that truck&rsquo;s file in the mod&rsquo;s own pak, on your PC only, and keeps a copy beside the pak.
+An update of that mod from mod.io undoes it.</p>
+<h2 id="on-your-own-truck-for-everyone">On your own truck, for everyone<a class="headerlink" href="#on-your-own-truck-for-everyone" title="Permanent link">#</a></h2>
+<p>Truck modders can offer the units on their own truck. Add the line to the truck&rsquo;s source XML before packing:</p>
+<div class="hl"><pre><span></span><code>python docs_traxx.py --xml &quot;&lt;project&gt;\Media\classes\trucks\&lt;truck&gt;.xml&quot; --mod-id 6601686
+</code></pre></div>
+
+<p>Then list Doc&rsquo;s TRAXX as a dependency on the truck&rsquo;s mod.io page. Players still need the plugin for the unit to work.</p>
+<h2 id="keys">Keys<a class="headerlink" href="#keys" title="Permanent link">#</a></h2>
+<p>While the game window is in front: <strong>Ctrl+F4</strong> mud footprint on/off, <strong>Ctrl+F5/F6</strong> footprint stronger/weaker,
+<strong>Ctrl+F8</strong> tilt on/off, <strong>Ctrl+F9</strong> belt and wheel movement on/off. The Skid Steer plugin uses plain F8 and F9, so the two
+can be installed together.</p></article>
+
+      <nav class="seq" aria-label="Previous and next page">
+<a class="seq-prev" href="../65-vehicles/suspension-and-balance.html"><span>Previous</span>Suspension and balance</a><a class="seq-next" href="../70-shipping/packing.html"><span>Next</span>Packing your map</a>      </nav>
+  </main>
+
+  <aside class="onthispage" aria-label="On this page">
+    <p>On this page</p>
+    <div class="toc">
+<ul>
+<li><a href="#what-the-files-can-do-one-set-one-part">What the files can do: one set, one part</a></li>
+<li><a href="#what-needs-the-plugin">What needs the plugin</a></li>
+<li><a href="#the-rule-for-moving-parts-no-rotation-of-their-own">The rule for moving parts: no rotation of their own</a></li>
+<li><a href="#step-by-step">Step by step</a></li>
+<li><a href="#on-a-truck-from-a-mod">On a truck from a mod</a></li>
+<li><a href="#on-your-own-truck-for-everyone">On your own truck, for everyone</a></li>
+<li><a href="#keys">Keys</a></li>
+</ul>
+</div>
+
+  </aside>
+
+</div>
+
+<footer class="sitefoot">
+  <p>
+    A community guide to building maps for <em>Expeditions: A MudRunner Game</em>.
+    Not affiliated with or endorsed by Saber Interactive. Facts here are checked
+    against the editor's own type schema and against working maps; where a claim has
+    not been proven in a running game it says so.
+  </p>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById("theme");
+  btn.addEventListener("click", function () {
+    var cur = root.getAttribute("data-theme");
+    if (!cur) {
+      cur = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    var next = cur === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+
+  var menu = document.getElementById("menu");
+  var side = document.getElementById("sidebar");
+  menu.addEventListener("click", function () {
+    var open = side.classList.toggle("open");
+    menu.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+
+  var q = document.getElementById("q");
+  var out = document.getElementById("results");
+  var idx = null;
+
+  function load() {
+    if (idx) return Promise.resolve(idx);
+    return fetch("../search.json").then(function (r) { return r.json(); })
+      .then(function (j) { idx = j; return j; });
+  }
+  q.addEventListener("focus", load);
+
+  function score(page, terms) {
+    var t = page.t.toLowerCase(), s = (page.s || "").toLowerCase(), x = (page.x || "").toLowerCase();
+    var total = 0;
+    for (var i = 0; i < terms.length; i++) {
+      var k = terms[i];
+      if (!k) continue;
+      var hit = 0;
+      if (t.indexOf(k) > -1) hit += 12;
+      if (s.indexOf(k) > -1) hit += 4;
+      if (x.indexOf(k) > -1) hit += 1;
+      if (!hit) return 0;          // every term must appear somewhere
+      total += hit;
+    }
+    return total;
+  }
+
+  function render(list) {
+    if (!list.length) {
+      out.innerHTML = '<p class="nohit">Nothing matched. Try a shorter word.</p>';
+      out.hidden = false;
+      return;
+    }
+    out.innerHTML = list.map(function (p) {
+      return '<a href="../' + p.u + '"><strong>' + p.t + '</strong>' +
+             '<em>' + p.p + '</em>' + (p.s ? '<span>' + p.s + '</span>' : '') + '</a>';
+    }).join("");
+    out.hidden = false;
+  }
+
+  q.addEventListener("input", function () {
+    var v = q.value.trim().toLowerCase();
+    if (v.length < 2) { out.hidden = true; return; }
+    load().then(function (pages) {
+      var terms = v.split(/\s+/);
+      var hits = pages.map(function (p) { return { p: p, n: score(p, terms) }; })
+                      .filter(function (h) { return h.n > 0; })
+                      .sort(function (a, b) { return b.n - a.n; })
+                      .slice(0, 8)
+                      .map(function (h) { return h.p; });
+      render(hits);
+    });
+  });
+
+  document.addEventListener("click", function (e) {
+    if (!out.contains(e.target) && e.target !== q) out.hidden = true;
+  });
+  q.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { out.hidden = true; q.blur(); }
+  });
+})();
+</script>
+
+
+<script>
+/* Keep the sidebar where the reader left it.
+   Every page is its own HTML file, so the nav is re-created on each
+   navigation and starts at the top. Scrolling back down to pick the next
+   module makes a 14-page appendix tedious. Persist the offset for the tab. */
+(function () {
+  var nav = document.getElementById('sidebar');
+  if (!nav) return;
+  var KEY = 'guide.sidebar.scroll';
+  try {
+    var saved = sessionStorage.getItem(KEY);
+    if (saved !== null) nav.scrollTop = parseInt(saved, 10) || 0;
+  } catch (e) {}
+  var pending = null;
+  nav.addEventListener('scroll', function () {
+    if (pending) return;
+    pending = setTimeout(function () {
+      pending = null;
+      try { sessionStorage.setItem(KEY, String(nav.scrollTop)); } catch (e) {}
+    }, 120);
+  }, {passive: true});
+  /* save immediately on the way out, so a click is never missed */
+  nav.addEventListener('click', function () {
+    try { sessionStorage.setItem(KEY, String(nav.scrollTop)); } catch (e) {}
+  }, true);
+  /* and bring the current page into view if it is off-screen */
+  var cur = nav.querySelector('a[aria-current], a.current, .current a');
+  if (cur && cur.getBoundingClientRect) {
+    var r = cur.getBoundingClientRect(), n = nav.getBoundingClientRect();
+    if (r.top < n.top || r.bottom > n.bottom) {
+      cur.scrollIntoView({block: 'center'});
+    }
+  }
+})();
+</script>
+</body>
+</html>
