@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skid steering &middot; Expeditions Map Making</title>
+<meta name="description" content="How a truck can turn on the spot like a tracked carrier, what the game&#39;s files can and can&#39;t do for it, and how the Skid Steer tool and plugin add it to a truck mod."><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/guide.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🗺️</text></svg>">
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (t) document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark">EXP</span>
+    <span class="brand-name">Map Making<span class="brand-sub">for people who have never done it</span></span>
+  </a>
+  <div class="topbar-tools">
+    <div class="search">
+      <label class="vh" for="q">Search the guide</label>
+      <input id="q" type="search" placeholder="Search&hellip;" autocomplete="off" spellcheck="false">
+      <div id="results" role="listbox" hidden></div>
+    </div>
+    <button id="theme" type="button" aria-label="Switch between light and dark">
+      <span aria-hidden="true">◐</span>
+    </button>
+    <button id="menu" type="button" aria-expanded="false" aria-controls="sidebar">Contents</button>
+  </div>
+</header>
+
+<div class="shell">
+
+  <nav class="sidebar" id="sidebar" aria-label="Guide contents">
+    <section>
+      <h2>Start here</h2>
+      <ul>
+        <li>
+          <a href="../00-start/what-you-need.html">What you need</a>
+        </li>
+        <li>
+          <a href="../00-start/where-things-live.html">Where everything lives</a>
+        </li>
+        <li>
+          <a href="../00-start/map-that-loads.html">Make a map that loads</a>
+        </li>
+        <li>
+          <a href="../00-start/downloads.html">Downloads</a>
+        </li>
+        <li>
+          <a href="../00-start/building-order.html">The order to build a map in</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>The land</h2>
+      <ul>
+        <li>
+          <a href="../20-land/terrain.html">How terrain actually works</a>
+        </li>
+        <li>
+          <a href="../20-land/brushes.html">The brushes</a>
+        </li>
+        <li>
+          <a href="../20-land/roads.html">Roads are not carved terrain</a>
+        </li>
+        <li>
+          <a href="../20-land/making-overlays.html">Making your own overlays</a>
+        </li>
+        <li>
+          <a href="../20-land/water.html">Rivers, lakes and waterfalls</a>
+        </li>
+        <li>
+          <a href="../20-land/streams-and-ponds.html">Streams, ponds and drainage</a>
+        </li>
+        <li>
+          <a href="../20-land/real-terrain.html">Using real-world terrain</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Dressing the map</h2>
+      <ul>
+        <li>
+          <a href="../30-dressing/models.html">Models, rocks and cliffs</a>
+        </li>
+        <li>
+          <a href="../30-dressing/built-places.html">Built places - homes, farms, shops and towns</a>
+        </li>
+        <li>
+          <a href="../30-dressing/making-models.html">Making and importing your own models</a>
+        </li>
+        <li>
+          <a href="../30-dressing/vegetation.html">Vegetation and distributions</a>
+        </li>
+        <li>
+          <a href="../30-dressing/fence-lines.html">Breakable fences and guardrails from a line</a>
+        </li>
+        <li>
+          <a href="../30-dressing/colour.html">Color and textures</a>
+        </li>
+        <li>
+          <a href="../30-dressing/sound.html">Music and sound</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Zones</h2>
+      <ul>
+        <li>
+          <a href="../40-zones/what-is-a-zone.html">What a zone is</a>
+        </li>
+        <li>
+          <a href="../40-zones/deploy-zones.html">Deploy zones and FOBs</a>
+        </li>
+        <li>
+          <a href="../40-zones/storage-zones.html">Loot, storage and airdrops</a>
+        </li>
+        <li>
+          <a href="../40-zones/construction-zones.html">Construction zones</a>
+        </li>
+        <li>
+          <a href="../40-zones/discoverability.html">Hiding and revealing zones</a>
+        </li>
+        <li>
+          <a href="../40-zones/gateways.html">Gateways between maps</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Missions</h2>
+      <ul>
+        <li>
+          <a href="../50-missions/objective-system-map.html">The objective system map</a>
+        </li>
+        <li>
+          <a href="../50-missions/objectives-overview.html">Objectives in one page</a>
+        </li>
+        <li>
+          <a href="../50-missions/stages.html">Stages and substages</a>
+        </li>
+        <li>
+          <a href="../50-missions/assignment-types.html">The assignment types</a>
+        </li>
+        <li>
+          <a href="../50-missions/rewards.html">Rewards</a>
+        </li>
+        <li>
+          <a href="../50-missions/building-a-story.html">Building a story</a>
+        </li>
+        <li>
+          <a href="../50-missions/vehicle-unlocks.html">Unlocking trucks and parts</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Custom content</h2>
+      <ul>
+        <li>
+          <a href="../60-custom/specialists.html">Custom specialists</a>
+        </li>
+        <li>
+          <a href="../60-custom/items.html">Custom inventory items</a>
+        </li>
+        <li>
+          <a href="../60-custom/quest-item-pipeline.html">A quest item from start to finish</a>
+        </li>
+        <li>
+          <a href="../60-custom/fob-modules.html">Custom FOB modules</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Vehicles</h2>
+      <ul>
+        <li>
+          <a href="../65-vehicles/vehicles-overview.html">Vehicles, and what this part covers</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/porting-runbook.html">Porting runbook, start to finish</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/porting-a-truck.html">Porting a SnowRunner truck</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/addons-and-wheels.html">Accessories and tires</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/store-and-garage-images.html">Store and garage artwork</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/skins-and-paint.html">Skins and paint</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/rock-lights.html">Rock lights on any truck</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/license-plates.html">Custom license plates</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/sticker-spots.html">Sticker spots on mod trucks</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/ds-nutz.html">D&#39;s Nutz on mod trucks</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/engine-ghost.html">Placing the engine ghost</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/diagnosing.html">Diagnosing a vehicle</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/rc-drones.html">Small RC drones</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/ai-built-parts.html">Building parts with AI</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/tube-parts.html">Tube parts in code</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/addon-slots.html">Add-on slots, dependencies and gear</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/electric-trucks.html">Electric trucks</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/full-size-drones.html">Drone abilities, floating and submersible drones</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/suspension-and-balance.html">Suspension and balance</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/skid-steer.html" aria-current="page">Skid steering</a>
+        </li>
+        <li>
+          <a href="../65-vehicles/track-units.html">Track units in place of wheels</a>
+<span class="pill pill-draft">draft</span>        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Shipping</h2>
+      <ul>
+        <li>
+          <a href="../70-shipping/packing.html">Packing your map</a>
+        </li>
+        <li>
+          <a href="../70-shipping/troubleshooting.html">Something is broken</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>AI tools</h2>
+      <ul>
+        <li>
+          <a href="../80-ai-tools/overview.html">Using AI with the editor</a>
+        </li>
+        <li>
+          <a href="../80-ai-tools/skills.html">The skills</a>
+        </li>
+        <li>
+          <a href="../80-ai-tools/toolkit.html">The toolkit</a>
+        </li>
+        <li>
+          <a href="../80-ai-tools/transferable.html">Lessons that transfer to other games</a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Appendix A - base modules</h2>
+      <ul>
+        <li>
+          <a href="../60-custom/base-modules-reference.html">Module descriptor reference</a>
+        </li>
+        <li>
+          <a href="../62-modules/index.html">Every base module</a>
+        </li>
+        <li>
+          <a href="../62-modules/gas-station.html">Gas station</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/extra-storage.html">Warehouse</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/double-stock.html">Essentials storage</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/workshop.html">Workshop</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/repair-station.html">Repair station</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/service-station.html">Service station</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/generator.html">Generator</a>
+<span class="pill pill-v-broken">broken</span>        </li>
+        <li>
+          <a href="../62-modules/helicopter.html">Helipad</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/parking.html">Expanded parking</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/drone-base.html">Cargo drone</a>
+<span class="pill pill-v-works">works</span>        </li>
+        <li>
+          <a href="../62-modules/com-center.html">Intelligence center</a>
+<span class="pill pill-v-broken">broken</span>        </li>
+        <li>
+          <a href="../62-modules/evacuator.html">Tow truck</a>
+<span class="pill pill-v-works">works</span>        </li>
+      </ul>
+    </section>
+    <section>
+      <h2>Appendix B - specialists</h2>
+      <ul>
+        <li>
+          <a href="../64-specialists/index.html">Every specialist</a>
+        </li>
+        <li>
+          <a href="../64-specialists/mechanic.html">Mechanics</a>
+        </li>
+        <li>
+          <a href="../64-specialists/logistician.html">Logisticians</a>
+        </li>
+        <li>
+          <a href="../64-specialists/hydrologist.html">Hydrologists</a>
+        </li>
+        <li>
+          <a href="../64-specialists/jaeger.html">Jaegers</a>
+        </li>
+        <li>
+          <a href="../64-specialists/operator.html">Operators</a>
+        </li>
+        <li>
+          <a href="../64-specialists/manager.html">Managers</a>
+        </li>
+        <li>
+          <a href="../64-specialists/descriptor.html">Descriptor settings</a>
+        </li>
+        <li>
+          <a href="../64-specialists/modifiers.html">Every ability</a>
+        </li>
+      </ul>
+    </section>
+  </nav>
+
+  <main id="main">
+      <div class="page-head">
+        <p class="eyebrow">Vehicles</p>
+        <h1>Skid steering</h1>
+<p class="lede">How a truck can turn on the spot like a tracked carrier, what the game&#39;s files can and can&#39;t do for it, and how the Skid Steer tool and plugin add it to a truck mod.</p>      </div>
+      <article class="prose"><h1 id="skid-steering">Skid steering<a class="headerlink" href="#skid-steering" title="Permanent link">#</a></h1>
+<p>A skid-steer vehicle never turns its wheels. It turns by driving the wheels on one side forward and the other side
+back, like a tracked carrier, a skid loader or an eight-wheeled amphibious ATV. Standing still, it pivots on the
+spot.</p>
+<p>The game has no skid steering. Its files can lock a truck&rsquo;s wheels straight, but no setting drives the left and right
+wheels against each other. The <a href="https://github.com/Pr1m4lc0d3/expeditions-tools/tree/main/skid-steer">Skid Steer tool</a>
+adds both parts:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>You want</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a truck from a mod that can switch to skid steering in the garage</td>
+<td>the tool&rsquo;s <strong>add Skid Steer to a truck mod</strong></td>
+</tr>
+<tr>
+<td>the driving itself</td>
+<td>the <strong>Skid Steer plugin</strong>, which the same tool installs next to the game</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Verified in game on one four-wheel truck mod</strong> (2026-12-20): pivots standing still, turns while driving and
+backing up, stops when you let go. The tool applies the same method to any truck mod, and its add and remove were
+tested on a copy of a third-party truck mod, file by file. A third-party truck hasn&rsquo;t been driven in game yet.
+PC only.</p>
+</blockquote>
+<h2 id="why-the-files-alone-cant-do-it">Why the files alone can&rsquo;t do it<a class="headerlink" href="#why-the-files-alone-cant-do-it" title="Permanent link">#</a></h2>
+<p>A truck&rsquo;s wheels steer through <code>SteeringAngle</code> on each <code>&lt;Wheel&gt;</code>. Set it to <code>0</code> and the wheels stay straight, but the
+truck then can&rsquo;t turn at all. The game splits the engine&rsquo;s torque between the wheels through its differentials and
+sends both sides the same way: nothing in the truck, engine, gearbox or suspension files reverses one side. Driving
+one side against the other needs a change to the game&rsquo;s drivetrain while it runs. That&rsquo;s what the plugin does.</p>
+<h2 id="the-garage-option-a-truck-copy-per-suspension">The garage option: a truck copy per suspension<a class="headerlink" href="#the-garage-option-a-truck-copy-per-suspension" title="Permanent link">#</a></h2>
+<p>A suspension set can swap in a whole different truck with <code>TruckReplacement</code>. The game uses this itself: one stock
+truck&rsquo;s High and Crawler suspensions load a copy of the truck from <code>classes/truck_replacements/</code>. The tool uses the
+same mechanism:</p>
+<div class="hl"><pre><span></span><code><span class="cm">&lt;!-- added to the truck&#39;s suspension file, a copy of its default set --&gt;</span>
+<span class="nt">&lt;SuspensionSet</span><span class="w"> </span><span class="na">_template=</span><span class="s">&quot;Normal&quot;</span><span class="w"> </span><span class="na">Name=</span><span class="s">&quot;..._suspension_default_skid&quot;</span><span class="w"> </span><span class="na">TruckReplacement=</span><span class="s">&quot;&lt;truck&gt;_skid&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span>...
+<span class="w">    </span><span class="nt">&lt;GameData</span><span class="w"> </span><span class="na">Price=</span><span class="s">&quot;6000&quot;</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;UiDesc</span><span class="w"> </span><span class="na">UiName=</span><span class="s">&quot;Skid Steer&quot;</span><span class="w"> </span><span class="na">UiDesc=</span><span class="s">&quot;Locks every wheel straight and drives them all. ...&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/GameData&gt;</span>
+<span class="nt">&lt;/SuspensionSet&gt;</span>
+</code></pre></div>
+
+<p><code>classes/truck_replacements/&lt;truck&gt;_skid.xml</code> is a full copy of the truck with two changes on every <code>&lt;Wheel&gt;</code>:</p>
+<ul>
+<li><code>SteeringAngle="0"</code>: the wheels never turn;</li>
+<li><code>Torque="default"</code>: every wheel is always driven (full-time 4x4).</li>
+</ul>
+<p>The truck&rsquo;s other suspensions and its normal steering stay as they were. You switch in the garage like any
+suspension.</p>
+<h3 id="which-torque-value-means-always-driven">Which <code>Torque</code> value means &ldquo;always driven&rdquo;<a class="headerlink" href="#which-torque-value-means-always-driven" title="Permanent link">#</a></h3>
+<p><span class="prov prov-meas">measured in game 2026-12-17</span></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th><code>Torque</code></th>
+<th>Driven in 2WD</th>
+<th>Driven with AWD on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>default</code></td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>full</code></td>
+<td>no</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>A truck copy with every wheel on <code>"full"</code> started and ran but never moved in 2WD, because no wheel was driven. On a
+truck whose front wheels were <code>"full"</code>, a skid-steer turn in 2WD failed: only the rear wheels were driven.</p>
+<h3 id="keep-the-handbrake-skip-the-lockers">Keep the handbrake, skip the lockers<a class="headerlink" href="#keep-the-handbrake-skip-the-lockers" title="Permanent link">#</a></h3>
+<ul>
+<li><strong>Handbrake:</strong> leave <code>ConnectedToHandbrake</code> as the author set it. A test copy without it rolled freely when idle:
+  all four wheels kept turning for about 6 seconds with no throttle and no push.</li>
+<li><strong>Lockers:</strong> a diff lock makes the left and right wheels on an axle turn together, which is the opposite of
+  skid steering. A real skid steer has no axle differential; each side has its own drive.</li>
+</ul>
+<h2 id="the-plugin">The plugin<a class="headerlink" href="#the-plugin" title="Permanent link">#</a></h2>
+<p>The plugin is a <code>version.dll</code> that sits next to <code>Expeditions.exe</code> in <code>Sources\Bin</code>. The game loads a <code>version.dll</code>
+from its own folder before the one in Windows.
+- The plugin forwards Windows&rsquo; 17 version functions to the real DLL.
+- It patches one spot in the drivetrain step, after checking that the game&rsquo;s bytes there are what it expects. On any
+  other build it changes nothing and says so in <code>SherpSkid.log</code>.
+- It works only on a truck whose wheels never turn under full steering. Every other truck drives as usual.</p>
+<p>For each wheel of such a truck, while you steer:</p>
+<div class="hl"><pre><span></span><code>push = side x steer x K x reference torque / number of driven wheels
+</code></pre></div>
+
+<p><code>side</code> is +1 for one side of the truck and -1 for the other. The two sides get equal and opposite pushes, so the
+total adds no forward push and the truck pivots. The reference torque is fixed (<code>TorqueRef</code>, 125000), because a push
+that followed the engine&rsquo;s own torque was strongest in 1st gear and weakest at speed. In reverse, the direction swaps
+so the truck turns like a car backing up.</p>
+<ul>
+<li><strong>Speed limit:</strong> a wheel that runs too far ahead of the truck&rsquo;s average gets no more push, so one side can&rsquo;t spin up
+  and roll the truck. The limit is 2.5 rad/s standing still and rises to 5 as the truck speeds up.</li>
+<li><strong>Hold:</strong> during a turn on the spot, the plugin slows the wheels&rsquo; shared roll so the truck turns about its middle.
+  When you let go, it brakes the wheels for a moment so the turn stops there. Any throttle cancels it.</li>
+<li><strong>Only the truck you drive:</strong> a parked skid steer truck ignores your steering while you drive something else.</li>
+</ul>
+<h3 id="why-a-fixed-push-not-a-speed-controller">Why a fixed push, not a speed controller<a class="headerlink" href="#why-a-fixed-push-not-a-speed-controller" title="Permanent link">#</a></h3>
+<p><span class="prov prov-meas">measured in game 2026-12-17, per-wheel traces</span></p>
+<p>The obvious design measures each wheel&rsquo;s speed and corrects it toward a target many times a second. Four versions of
+that failed:</p>
+<ul>
+<li><strong>A strong correction overshot.</strong> Each wheel&rsquo;s push flipped direction every tenth of a second, and the wheels
+  swung forward and back for a second or two after a turn.</li>
+<li><strong>A gentle one was too weak.</strong> Standing still with full steering, the wheels reached about 1.1 of the 5 rad/s
+  asked for.</li>
+</ul>
+<p>A fixed push, sized by how far you steer, has no loop to overshoot. It was the first version that drove cleanly. The
+hold came later, and it only slows wheels down.</p>
+<h3 id="read-your-input-not-the-wheels">Read your input, not the wheels<a class="headerlink" href="#read-your-input-not-the-wheels" title="Permanent link">#</a></h3>
+<p>The game keeps a truck&rsquo;s steering position and only re-centers it as the truck rolls. A stopped truck can hold 77%
+steering for seconds after you let go. A plugin that reads that position keeps turning a truck nobody is steering.
+The plugin reads your actual input instead: the keyboard (A/D and arrow keys) and an Xbox-style gamepad&rsquo;s left stick.
+A racing wheel and rebound keys aren&rsquo;t seen.</p>
+<h2 id="step-by-step">Step by step<a class="headerlink" href="#step-by-step" title="Permanent link">#</a></h2>
+<ol>
+<li><strong>Close the game.</strong> The tool won&rsquo;t write while it runs.</li>
+<li>Download <strong>SkidSteer-for-Expeditions.exe</strong> from the
+   <a href="https://github.com/Pr1m4lc0d3/expeditions-tools/releases/tag/skid-steer-1.0.0">release</a> and double-click it.</li>
+<li>Choose <strong>install the skid steer plugin</strong>. It puts <code>version.dll</code> and <code>SherpSkid.ini</code> in the game&rsquo;s <code>Sources\Bin</code>.
+   It refuses to overwrite a <code>version.dll</code> that belongs to something else.</li>
+<li>Skip this step if the truck already comes with a Skid Steer suspension. Otherwise, run it again and choose <strong>add
+   Skid Steer to a truck mod</strong>. Pick the mod and the truck. It prints the two
+   files it will write and asks before changing anything. It keeps one backup of the pak (<code>*.skid_bak</code>).</li>
+<li>Start the game, open the truck in the garage and pick <strong>Skid Steer</strong> under Suspension.</li>
+<li>Drive:
+   - Steer to turn. Standing still, the truck pivots.
+   - <strong>F10</strong> stronger, <strong>F11</strong> weaker, <strong>F9</strong> on/off.
+   - <strong>F8</strong> flips the direction if left turns right. To keep that, set <code>Flip</code> in <code>SherpSkid.ini</code>.</li>
+</ol>
+<p><strong>By hand:</strong> the release also has <strong>SkidSteer-plugin-only.zip</strong>. Copy its two files into <code>Sources\Bin</code>, next to
+<code>Expeditions.exe</code>. If a <code>version.dll</code> is already there, stop: it belongs to something else.</p>
+<p><strong>Remove:</strong> the same program has <strong>remove Skid Steer from a truck mod</strong> and <strong>remove the skid steer plugin</strong>.</p>
+<p><strong>Refused:</strong> a truck from the game itself, a truck with no suspension slot, or a truck whose suspension file comes
+from the game or another mod. The tool only changes the mod&rsquo;s own pak.</p>
+<p><strong>After a mod.io update</strong> of the truck, its paks are replaced: run the tool again.</p>
+<h2 id="when-it-goes-wrong">When it goes wrong<a class="headerlink" href="#when-it-goes-wrong" title="Permanent link">#</a></h2>
+<p>Set <code>Trace=1</code> in <code>SherpSkid.ini</code> and drive for a minute. Each drive then writes <code>SherpSkidTrace.csv</code>: for every
+wheel, 10 times a second, it records your input, the game&rsquo;s own torque, the plugin&rsquo;s push, the wheel&rsquo;s spin and its
+brake. <code>SherpSkid.log</code> says whether the hook went in and which trucks it treats as skid trucks.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>You see</th>
+<th>Look at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nothing happens, log says the bytes don&rsquo;t match</td>
+<td>another game build: the plugin stays off on purpose</td>
+</tr>
+<tr>
+<td>Truck creeps off on its own</td>
+<td><code>ConnectedToHandbrake</code> on the copy&rsquo;s wheels</td>
+</tr>
+<tr>
+<td>Won&rsquo;t turn in 2WD</td>
+<td><code>Torque</code> on the copy&rsquo;s wheels: all must be <code>"default"</code></td>
+</tr>
+<tr>
+<td>Turns the wrong way</td>
+<td>F8, then <code>Flip</code> in the ini</td>
+</tr>
+<tr>
+<td>Too slow or too wild</td>
+<td>F10 / F11, then <code>K</code> in the ini</td>
+</tr>
+<tr>
+<td>A turn on the spot wanders or keeps going</td>
+<td>raise <code>Hold</code> in the ini a little</td>
+</tr>
+</tbody>
+</table></div></article>
+
+      <nav class="seq" aria-label="Previous and next page">
+<a class="seq-prev" href="../65-vehicles/suspension-and-balance.html"><span>Previous</span>Suspension and balance</a><a class="seq-next" href="../65-vehicles/track-units.html"><span>Next</span>Track units in place of wheels</a>      </nav>
+  </main>
+
+  <aside class="onthispage" aria-label="On this page">
+    <p>On this page</p>
+    <div class="toc">
+<ul>
+<li><a href="#why-the-files-alone-cant-do-it">Why the files alone can&rsquo;t do it</a></li>
+<li><a href="#the-garage-option-a-truck-copy-per-suspension">The garage option: a truck copy per suspension</a><ul>
+<li><a href="#which-torque-value-means-always-driven">Which Torque value means &ldquo;always driven&rdquo;</a></li>
+<li><a href="#keep-the-handbrake-skip-the-lockers">Keep the handbrake, skip the lockers</a></li>
+</ul>
+</li>
+<li><a href="#the-plugin">The plugin</a><ul>
+<li><a href="#why-a-fixed-push-not-a-speed-controller">Why a fixed push, not a speed controller</a></li>
+<li><a href="#read-your-input-not-the-wheels">Read your input, not the wheels</a></li>
+</ul>
+</li>
+<li><a href="#step-by-step">Step by step</a></li>
+<li><a href="#when-it-goes-wrong">When it goes wrong</a></li>
+</ul>
+</div>
+
+  </aside>
+
+</div>
+
+<footer class="sitefoot">
+  <p>
+    A community guide to building maps for <em>Expeditions: A MudRunner Game</em>.
+    Not affiliated with or endorsed by Saber Interactive. Facts here are checked
+    against the editor's own type schema and against working maps; where a claim has
+    not been proven in a running game it says so.
+  </p>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById("theme");
+  btn.addEventListener("click", function () {
+    var cur = root.getAttribute("data-theme");
+    if (!cur) {
+      cur = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    var next = cur === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+
+  var menu = document.getElementById("menu");
+  var side = document.getElementById("sidebar");
+  menu.addEventListener("click", function () {
+    var open = side.classList.toggle("open");
+    menu.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+
+  var q = document.getElementById("q");
+  var out = document.getElementById("results");
+  var idx = null;
+
+  function load() {
+    if (idx) return Promise.resolve(idx);
+    return fetch("../search.json").then(function (r) { return r.json(); })
+      .then(function (j) { idx = j; return j; });
+  }
+  q.addEventListener("focus", load);
+
+  function score(page, terms) {
+    var t = page.t.toLowerCase(), s = (page.s || "").toLowerCase(), x = (page.x || "").toLowerCase();
+    var total = 0;
+    for (var i = 0; i < terms.length; i++) {
+      var k = terms[i];
+      if (!k) continue;
+      var hit = 0;
+      if (t.indexOf(k) > -1) hit += 12;
+      if (s.indexOf(k) > -1) hit += 4;
+      if (x.indexOf(k) > -1) hit += 1;
+      if (!hit) return 0;          // every term must appear somewhere
+      total += hit;
+    }
+    return total;
+  }
+
+  function render(list) {
+    if (!list.length) {
+      out.innerHTML = '<p class="nohit">Nothing matched. Try a shorter word.</p>';
+      out.hidden = false;
+      return;
+    }
+    out.innerHTML = list.map(function (p) {
+      return '<a href="../' + p.u + '"><strong>' + p.t + '</strong>' +
+             '<em>' + p.p + '</em>' + (p.s ? '<span>' + p.s + '</span>' : '') + '</a>';
+    }).join("");
+    out.hidden = false;
+  }
+
+  q.addEventListener("input", function () {
+    var v = q.value.trim().toLowerCase();
+    if (v.length < 2) { out.hidden = true; return; }
+    load().then(function (pages) {
+      var terms = v.split(/\s+/);
+      var hits = pages.map(function (p) { return { p: p, n: score(p, terms) }; })
+                      .filter(function (h) { return h.n > 0; })
+                      .sort(function (a, b) { return b.n - a.n; })
+                      .slice(0, 8)
+                      .map(function (h) { return h.p; });
+      render(hits);
+    });
+  });
+
+  document.addEventListener("click", function (e) {
+    if (!out.contains(e.target) && e.target !== q) out.hidden = true;
+  });
+  q.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { out.hidden = true; q.blur(); }
+  });
+})();
+</script>
+
+
+<script>
+/* Keep the sidebar where the reader left it.
+   Every page is its own HTML file, so the nav is re-created on each
+   navigation and starts at the top. Scrolling back down to pick the next
+   module makes a 14-page appendix tedious. Persist the offset for the tab. */
+(function () {
+  var nav = document.getElementById('sidebar');
+  if (!nav) return;
+  var KEY = 'guide.sidebar.scroll';
+  try {
+    var saved = sessionStorage.getItem(KEY);
+    if (saved !== null) nav.scrollTop = parseInt(saved, 10) || 0;
+  } catch (e) {}
+  var pending = null;
+  nav.addEventListener('scroll', function () {
+    if (pending) return;
+    pending = setTimeout(function () {
+      pending = null;
+      try { sessionStorage.setItem(KEY, String(nav.scrollTop)); } catch (e) {}
+    }, 120);
+  }, {passive: true});
+  /* save immediately on the way out, so a click is never missed */
+  nav.addEventListener('click', function () {
+    try { sessionStorage.setItem(KEY, String(nav.scrollTop)); } catch (e) {}
+  }, true);
+  /* and bring the current page into view if it is off-screen */
+  var cur = nav.querySelector('a[aria-current], a.current, .current a');
+  if (cur && cur.getBoundingClientRect) {
+    var r = cur.getBoundingClientRect(), n = nav.getBoundingClientRect();
+    if (r.top < n.top || r.bottom > n.bottom) {
+      cur.scrollIntoView({block: 'center'});
+    }
+  }
+})();
+</script>
+</body>
+</html>
